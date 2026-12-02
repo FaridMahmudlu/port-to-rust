@@ -11,6 +11,7 @@ The port is only as trustworthy as the evidence. Use several complementary layer
 6. Normalizers for legitimate non-determinism
 7. Porting existing unit tests
 8. Coverage
+9. Mutation check: prove the evidence can fail
 
 ---
 
@@ -24,6 +25,7 @@ The port is only as trustworthy as the evidence. Use several complementary layer
 | Property tests | Edge cases in pure logic | Pure functions with non-trivial input space |
 | Fuzzing | Crashes, panics, UB, parser divergence | Parsers, decoders, C/C++ ports |
 | Miri | UB in `unsafe` Rust | Any crate containing `unsafe` |
+| Mutation check | Evidence that is too weak to notice a real bug | Once per port, before sign-off |
 
 ## 2. Golden (characterization) tests
 
@@ -168,3 +170,18 @@ with justification. Never normalize away real differences such as float formatti
 Run `cargo llvm-cov --html` and compare against the original's coverage. Rust
 coverage should be ≥ the original on ported modules. Uncovered branches in ported
 code require either a new golden case or a note in the log.
+
+## 9. Mutation check: prove the evidence can fail
+
+Green tests only matter if they would turn red on a wrong port. Before sign-off:
+1. Inject 2–3 plausible semantic bugs into the Rust code, one at a time: an
+   ASCII-only predicate where the original is Unicode-aware, a missing edge in a
+   whitespace set, `$` without the trailing-newline rule, an off-by-one in a slice.
+2. Run the ported/original test suite **and** the differential harness for each.
+3. Restore the code (`git diff` must be empty) and record a table in `MIGRATION_LOG.md`:
+   bug → caught by which layer.
+
+In the case studies (`case-studies/` in the skill's repository) the original suites,
+even at 100% coverage, missed one bug of each port (C `\v` whitespace; Python `$` before
+`\n`); differential testing caught both. Do not skip differential testing because the
+original suite is strong.

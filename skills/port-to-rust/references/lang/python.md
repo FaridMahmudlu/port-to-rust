@@ -114,7 +114,13 @@
 - `str(float)` uses shortest repr (`1e+16` for 1e16, `1e-05`); Rust differs → custom
   formatter. `f"{x:.2f}"` ≈ `format!("{x:.2}")` (both round-half-even on exact binary value).
 - `str.split()` vs `split(sep)`; `strip()` strips Unicode whitespace; `str.lower()`
-  is Unicode-aware; `str.isdigit()` accepts Unicode digits (e.g. `"²"`).
+  is Unicode-aware; `str.isdigit()` accepts Unicode digits (e.g. `"²"`);
+  `str.isdecimal()`, `int()` and regex `\d` accept any Unicode `Nd` digit
+  (`int("١٢") == 12`). Rust `char::is_ascii_digit` and `to_digit(10)` are ASCII-only;
+  generate an `Nd` table from the original's `unicodedata` (record
+  `unicodedata.unidata_version`).
+- `str` ordering is by code point = Rust UTF-8 byte order (safe), but `str` may hold
+  lone surrogates that `&str` cannot (see pitfalls §3).
 - `len(s)` counts code points; slicing `s[a:b]` clamps out-of-range indices silently.
 - `print()` adds `\n`, separates args with spaces, writes to stdout with `str()`.
 - `json.dumps` defaults: `", "`/`": "` separators, `ensure_ascii=True`. See pitfalls §12.
@@ -136,6 +142,25 @@ Strongly recommended for libraries and large apps:
 4. Run the **unchanged** Python test suite. Green = strong equivalence evidence.
 5. Repeat until all modules are native; then (if desired) replace the Python entry
    point with a Rust binary and switch tests to goldens.
+
+Lessons from the python-semver case study:
+- **Profile the shell before choosing the boundary.** Each PyO3 call costs roughly
+  50–150 ns. Moving small helpers to Rust speeds up only the calls the helper
+  dominates (`_nat_cmp` 3.5×). `parse` did not improve because 57% of its time was the
+  Python `__init__` that stayed in Python. For speed, put the boundary around the hot
+  path (often a `#[pyclass]`), not around individual helpers.
+- **Keep the original code as the fallback** (`try: import _native except ImportError`),
+  so the package still works without the extension.
+- Take `&str` arguments and catch `UnicodeEncodeError` in the shell for strings with
+  lone surrogates, then run the original Python code.
+- **Preserve subclass hooks:** call Rust only when the base implementation would run
+  (`cls._REGEX is Base._REGEX`, method not overridden); otherwise keep the Python path.
+- Pass Python ints that may exceed 64 bits as decimal strings or with the `num-bigint`
+  feature, never as `u64`.
+- Coverage gates in the original config (`--cov-fail-under`) drop when the fallback
+  lines stop running; run the suite with `--no-cov` for the hybrid and document it.
+- An upstream optional "native backend" import of a third-party package is a
+  supply-chain risk: do not install unknown packages to satisfy it.
 
 Type conversions: `Vec<T>` ↔ `list`, `HashMap`/`IndexMap` ↔ `dict` (enable the
 `indexmap` feature of PyO3), `num-bigint` ↔ `int` (feature `num-bigint`),

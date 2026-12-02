@@ -155,7 +155,14 @@ Run `bash <skill>/scripts/verify.sh <workspace-root>`. It checks:
 - `cargo audit` (RUSTSEC advisories) and `cargo deny check` (licenses, bans, sources)
 - counts `unsafe`, `unwrap(`, `expect(`, `panic!(`, `todo!(`, `unimplemented!(`
 
+Miri cannot execute foreign calls: pass `--miri-exclude <crate>` for FFI crates and
+run their tests under ASan/UBSan instead (see `unsafe-and-ffi.md`).
+
 Fix every finding or record a justification.
+
+Then run the mutation check (`testing-equivalence.md` §9): inject plausible semantic
+bugs one at a time, confirm the golden/differential evidence catches each, restore,
+and record the table in the log.
 
 ## Phase 7 — Finalize
 
@@ -176,6 +183,6 @@ Fix every finding or record a justification.
 | Original has undefined behavior (C/C++) | Pin down observed behavior with a test on the real target; ask user whether to replicate or define it |
 | No Rust equivalent for a dependency | Options: bind the original via FFI, port the subset used, or pick a crate with a documented behavior diff. Ask user |
 | Dynamic feature with no static equivalent (`eval`, monkey patching, reflection) | List all call sites, enumerate actual runtime uses, model them as an enum or registry |
-| Performance regression | Profile (`cargo flamegraph`) before changing anything; optimize only after equivalence holds |
+| Performance regression | Profile (`cargo flamegraph`; for PyO3/napi hybrids, profile the host-language shell too) before changing anything; optimize only after equivalence holds, keep the faithful version as a test reference, and re-run all evidence |
 | Test passes in original but is flaky | Exclude from gates, document, ask user |
 | Scope creep request mid-port ("also add feature X") | Finish and prove the port first; do new features afterwards |

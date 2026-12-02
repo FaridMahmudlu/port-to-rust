@@ -117,6 +117,24 @@ python3 skills/port-to-rust/scripts/diff_test.py --original "python3 app.py" --r
 bash    skills/port-to-rust/scripts/verify.sh path/to/rust-workspace
 ```
 
+## Tested on real projects
+
+The skill was run end to end on three real open-source projects. Each port has its plan,
+log, harness and Rust code in [`case-studies/`](case-studies/):
+
+| Project | Source | Strategy | Evidence | Performance vs original |
+|---------|--------|----------|----------|-------------------------|
+| [vercel/ms](case-studies/ms/) | TypeScript | full port, crate | 144/144 ported Jest tests; 0 diffs in 11,400 golden + 251,574 stress requests | parse ~3× faster than Node; format slightly slower (32–34 vs 19–31 ns) |
+| [benhoyt/inih](case-studies/inih/) | C | strangler: safe core + drop-in C ABI | **unmodified** C test suite 16/16 against Rust; 1.34M differential parses, 0 diffs; ASan/UBSan clean | C ABI ≈ C; native Rust API 1.7× faster |
+| [python-semver](case-studies/python-semver/) | Python | strangler via PyO3 | **unmodified** pytest suite 599/599 against the hybrid; 1M differential operations, 0 diffs | `compare` 1.7×, `_nat_cmp` 3.5× faster; `parse` unchanged (Python shell dominates) |
+
+Findings that went back into the skill: float shortest-digit ties (Rust vs JS/Python),
+JS `/i` case folding without `u`, C `isspace` and `\v`, Python `$` before a final
+newline, Unicode `Nd` digits and Unicode-version mismatches, lone surrogates, and FFI
+boundary granularity. In two of the three ports, a bug injected for the mutation
+check passed the original suite (100% coverage in python-semver). Only differential
+testing caught it.
+
 ## Honest limits
 
 - No tool can guarantee a bug-free translation. The skill's guarantee is narrower:

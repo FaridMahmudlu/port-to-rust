@@ -2,9 +2,12 @@
 # Run every Rust quality gate for a ported workspace.
 #
 # Usage: bash verify.sh [workspace-root] [--strict] [--no-miri] [--no-audit]
-#   --strict    treat missing optional tools (miri, cargo-audit, cargo-deny) as failures
-#   --no-miri   skip Miri even if unsafe code exists
-#   --no-audit  skip cargo-audit and cargo-deny (e.g. offline)
+#                       [--miri-exclude CRATE]...
+#   --strict        treat missing optional tools (miri, cargo-audit, cargo-deny) as failures
+#   --no-miri       skip Miri even if unsafe code exists
+#   --miri-exclude  skip one crate under Miri (repeatable), e.g. an FFI crate whose tests
+#                   call foreign code Miri cannot run; cover it with ASan/UBSan instead
+#   --no-audit      skip cargo-audit and cargo-deny (e.g. offline)
 #
 # Exit status: 0 when all executed gates pass, 1 otherwise.
 set -uo pipefail
@@ -13,14 +16,19 @@ ROOT="."
 STRICT=0
 MIRI=1
 AUDIT=1
-for arg in "$@"; do
-  case "$arg" in
+MIRI_EXCLUDE=()
+while [ "$#" -gt 0 ]; do
+  case "$1" in
     --strict) STRICT=1 ;;
     --no-miri) MIRI=0 ;;
     --no-audit) AUDIT=0 ;;
-    -h|--help) sed -n '2,10p' "$0"; exit 0 ;;
-    *) ROOT="$arg" ;;
+    --miri-exclude)
+      [ "$#" -ge 2 ] || { echo "error: --miri-exclude needs a crate name" >&2; exit 1; }
+      MIRI_EXCLUDE+=(--exclude "$2"); shift ;;
+    -h|--help) sed -n '2,12p' "$0"; exit 0 ;;
+    *) ROOT="$1" ;;
   esac
+  shift
 done
 
 cd "$ROOT" || { echo "error: cannot cd to $ROOT" >&2; exit 1; }
@@ -90,7 +98,7 @@ fi
 # Miri (only meaningful when unsafe exists)
 if [ "$MIRI" -eq 1 ] && [ "$UNSAFE" -gt 0 ]; then
   if cargo +nightly miri --version >/dev/null 2>&1; then
-    gate "miri" cargo +nightly miri test --workspace
+    gate "miri" cargo +nightly miri test --workspace ${MIRI_EXCLUDE[@]+"${MIRI_EXCLUDE[@]}"}
   else
     skip "miri" "rustup +nightly component add miri"
   fi

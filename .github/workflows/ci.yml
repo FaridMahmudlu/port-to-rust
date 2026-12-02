@@ -34,3 +34,20 @@ jobs:
           mkdir -p /tmp/proj && ./install.sh --project /tmp/proj --agents-md
           test -f /tmp/proj/.agents/skills/port-to-rust/SKILL.md
           test -f /tmp/proj/.claude/skills/port-to-rust/SKILL.md
+
+  case-studies:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        workspace: [case-studies/ms/rust, case-studies/inih/rust, case-studies/python-semver/rust]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - name: Rust gates (format, build, clippy, tests, docs)
+        run: bash skills/port-to-rust/scripts/verify.sh ${{ matrix.workspace }} --no-miri --no-audit

@@ -9,7 +9,11 @@ fn main() {
         if i % 20 == 0 {
             let _ = write!(doc, "[section_{i}]\n; comment line {i}\n");
         }
-        let _ = write!(doc, "key_{i} = value number {} ; inline\n  continued {i}\n", i * 7);
+        let _ = write!(
+            doc,
+            "key_{i} = value number {} ; inline\n  continued {i}\n",
+            i * 7
+        );
         i += 1;
     }
     let config = inih::Config::default();
@@ -18,7 +22,8 @@ fn main() {
         let t = Instant::now();
         let r = inih::parse_string_length(doc.as_bytes(), &config, |e| {
             events += 1;
-            bytes += e.section.len() + e.name.map_or(0, <[u8]>::len) + e.value.map_or(0, <[u8]>::len);
+            bytes +=
+                e.section.len() + e.name.map_or(0, <[u8]>::len) + e.value.map_or(0, <[u8]>::len);
             true
         });
         if r.is_err() {

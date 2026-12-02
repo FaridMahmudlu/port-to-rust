@@ -58,6 +58,11 @@ is UB; JS `|0` wraps modulo 2^32. Replicate deliberately.
 - Rounding: Python `round()` uses banker's rounding (`round(2.5) == 2`); JS
   `Math.round` rounds half up toward +∞ (`Math.round(-2.5) == -2`); Rust `f64::round`
   rounds half away from zero. Use `round_ties_even` for Python.
+- Shortest round-trip digits can **tie**: when two shortest decimals are equally close
+  to the binary value, JS and Python pick the even last digit, Rust `{}`/`{:?}`/`{:e}`
+  may not (`-252687581194786.125`: JS/Python `…786.12`, Rust `…786.13`). Found by
+  differential testing in the `ms` case study. Fix: re-render with `{:.(k-1)e}` (exact
+  half-even) and keep it only if it round-trips; test with random IEEE-754 bit patterns.
 - Summation order changes results. Keep the original loop order; do not switch to
   `iter().sum()` over parallel iterators.
 - C/C++ may use x87 extended precision or `-ffast-math`. Check compiler flags.
@@ -86,6 +91,18 @@ is UB; JS `|0` wraps modulo 2^32. Replicate deliberately.
 - `strip()`/`trim()` whitespace definitions differ slightly (Unicode vs ASCII).
 - Comparison/sorting: byte order (Rust, C `strcmp`) vs UTF-16 order (JS default sort)
   differ for characters outside the BMP. JS `localeCompare` is locale-sensitive.
+- Lone surrogates: Python `str` and JS strings can hold unpaired surrogates
+  (`"\ud800"`); Rust `String` cannot. Decide per boundary: reject with the original's
+  error, use `Vec<u16>`/`wtf8`-style storage, or (in a PyO3/napi strangler) fall back to
+  the original code when the string does not encode as UTF-8.
+- Unicode **version**: Python, Node/ICU, and Rust crates each ship a Unicode database
+  of some version. Category-based behavior (`isdecimal`, `\d`, `\w`, case mapping) can
+  differ on recently added characters. When exactness matters, generate the table
+  from the original runtime (e.g. from Python's `unicodedata`) and record its
+  version.
+- Whitespace sets differ: C `isspace` includes `\v` and `\f`; Rust
+  `u8::is_ascii_whitespace` excludes `\v`; Python `str.strip()` and JS `trim()` are
+  Unicode-aware. Write the exact predicate.
 - Newlines: Windows text mode translates `\r\n` in C/Python; Rust never does.
 
 ## 4. Collections and ordering
@@ -162,7 +179,15 @@ is UB; JS `|0` wraps modulo 2^32. Replicate deliberately.
   `\d` is ASCII only without the `u` flag; Rust `regex` `\d` is Unicode by default →
   use `(?-u:\d)` or `[0-9]` to match JS.
 - `^`/`$` multiline defaults, `.` matching `\n`, `\w` Unicode-ness, `\b` semantics —
-  check each pattern.
+  check each pattern. Python `$` also matches **before a final `\n`**:
+  `re.search(r"(\d+)$", "rc.1\n")` matches. Rust `$` does not; use `\z` and handle
+  the trailing `\n` explicitly. (A 100%-coverage suite missed this in a case study;
+  the differential test caught it.)
+- JS `/i` without the `u` flag folds ASCII-style only: `/s/i` does not match `ſ`
+  (U+017F) and `/k/i` does not match `K` (U+212A). Rust `(?i)` folds Unicode → use
+  `(?i-u)` or explicit `[sS]` classes.
+- Python patterns compiled with `re.ASCII` are ASCII-only; without it `\d`, `\w`,
+  `\s` are Unicode in `str` patterns.
 - Python `re.match` anchors at start only; `re.fullmatch` anchors both ends; JS
   `test` is unanchored; Rust `is_match` is unanchored.
 - JS global regexes keep `lastIndex` state across calls.

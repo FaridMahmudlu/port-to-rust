@@ -30,5 +30,13 @@ Append-only. Newest entries at the bottom of each section.
 | Normalizer | Cases | Justification |
 |------------|-------|---------------|
 
+## Mutation check (evidence catches real bugs)
+| Injected bug | Ported/original tests | Golden | Differential / fuzz |
+|--------------|-----------------------|--------|---------------------|
+
+## Performance (same inputs, same machine)
+| Operation | Original | Rust | Change |
+|-----------|---------:|-----:|-------:|
+
 ## Open questions
 - [ ] <question> — asked YYYY-MM-DD

@@ -3,7 +3,7 @@ name: port-to-rust
 description: Port an existing codebase written in C, C++, Python, TypeScript/JavaScript, or React Native to Rust with provably identical behavior. Use when the user asks to migrate, port, rewrite, convert, or translate a project, module, library, CLI, or service into Rust, or to move performance- or safety-critical logic into a Rust core (including via FFI, PyO3, napi-rs, WASM, or UniFFI). Enforces a test-first, module-by-module workflow with behavior capture, differential testing against the original, unsafe auditing, and quality gates, so no functionality is changed.
 license: MIT
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   languages: "c, cpp, python, typescript, javascript, react-native"
 ---
 
@@ -99,14 +99,22 @@ Full step-by-step instructions: [references/workflow.md](references/workflow.md)
 - Add property-based tests (`proptest`) for pure functions; fuzz parsers and anything
   ported from C/C++ (`cargo fuzz`).
 - Any diff → fix the Rust side (never the expectations), unless the user decides otherwise.
+- Do not skip differential testing because the original suite is strong: in real ports,
+  100%-coverage suites missed semantic bugs that differential testing caught.
 
 ### Phase 6 — Harden
 - `bash scripts/verify.sh` runs: fmt, clippy (pedantic warnings reported), tests,
-  `cargo miri test` (if unsafe exists), `cargo audit`, `cargo deny check`.
+  `cargo miri test` (if unsafe exists; `--miri-exclude <ffi-crate>` for crates that
+  call foreign code), `cargo audit`, `cargo deny check`.
 - Every `unsafe` block has a `// SAFETY:` justification and a test exercising it.
+- Mutation check: inject 2–3 plausible semantic bugs one at a time, confirm the
+  evidence catches each, restore, and log the table
+  ([testing-equivalence.md §9](references/testing-equivalence.md)).
 
 ### Phase 7 — Finalize
-- Benchmark hot paths against the original (`criterion`). Report numbers honestly.
+- Benchmark hot paths against the original (`criterion`). Report numbers honestly:
+  a faithful port can be *slower* (JIT runtimes, FFI call overhead at a fine-grained
+  boundary). Optimize only with equivalence re-proven afterwards.
 - Write the final report from the plan template: what moved, evidence, preserved
   quirks, open questions, unsafe inventory, perf results.
 - Add CI from `templates/ci/rust.yml`.
@@ -120,6 +128,7 @@ Full step-by-step instructions: [references/workflow.md](references/workflow.md)
 - [ ] Differential test: 0 diffs over all fixtures (+ generated inputs where applicable)
 - [ ] No new `unsafe` without `// SAFETY:` comment and test
 - [ ] No `unwrap`/`expect`/`panic!` in non-test code paths (or justified in log)
+- [ ] Mutation check recorded (evidence catches injected bugs)
 - [ ] `MIGRATION_LOG.md` updated (decisions, quirks, open questions)
 
 ## Communication rules

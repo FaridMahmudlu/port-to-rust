@@ -90,6 +90,10 @@ For every pointer, classify:
 | `rand()`/`srand()` | Port the libc PRNG only if outputs depend on it |
 | `getopt` | `clap` or hand-rolled parser reproducing `getopt` permutation rules |
 | bit-fields | explicit masks/shifts or `bitflags`; layout matters only at FFI |
+| `isspace(c)` | `matches!(c, b' ' \| b'\t' \| b'\n' \| b'\x0b' \| b'\x0c' \| b'\r')` — `u8::is_ascii_whitespace` has no `\v` |
+| `strchr(s, c)` | note `strchr(s, '\0')` returns a pointer to the terminator, never NULL |
+| `fgets` + `strlen` | chunks of at most `n-1` bytes; an embedded NUL ends the logical line. Emulate when the original reads with `fgets` |
+| `-DFEATURE=1` compile-time options | a `Config` struct (defaults = C defaults); for a drop-in C ABI, read the same `-D` flags in `build.rs` |
 
 ## 7. Undefined behavior
 The Rust port forces you to define what was undefined. For each UB site found

@@ -9,7 +9,7 @@ Standard library only. Python 3.8+.
 
 Usage:
     python3 analyze_project.py <project-root> [--out REPORT.md] [--json analysis.json]
-                               [--exclude DIR ...] [--top N]
+                               [--exclude DIR ...] [--top N] [--include-aux]
 """
 from __future__ import annotations
 
@@ -64,6 +64,8 @@ RISK_PATTERNS = {
         "varargs": r"\bva_(start|arg|end)\b",
         "unsafe-string-fn": r"\b(strcpy|strcat|sprintf|gets)\s*\(",
         "signals": r"\bsignal\s*\(|\bsigaction\b",
+        "ctype-classification": r"\b(isspace|isdigit|isalpha|isalnum|ispunct|toupper|tolower)\s*\(",
+        "c-string-scan": r"\b(fgets|strlen|strchr|strrchr|strncpy|strtok)\s*\(",
     },
     "cpp": {
         "manual-memory": r"\bnew\b|\bdelete\b",
@@ -91,6 +93,8 @@ RISK_PATTERNS = {
         "c-extension/ctypes": r"\bctypes\b|\bcffi\b|\bcython\b",
         "numpy/pandas": r"\b(numpy|pandas)\b",
         "float-formatting": r"\bround\s*\(|:\.\d+f",
+        "regex": r"\bre\.(compile|match|search|fullmatch|sub|subn|findall|finditer|split)\s*\(",
+        "unicode-categories": r"\.(isdecimal|isdigit|isnumeric|isalpha|isalnum|isspace)\s*\(|\bunicodedata\b",
     },
     "typescript": {
         "any": r":\s*any\b|\bas\s+any\b|<any>",
@@ -105,6 +109,8 @@ RISK_PATTERNS = {
         "number-parsing": r"\bparse(Int|Float)\s*\(|\bNumber\s*\(",
         "bitwise-int-coercion": r"\|\s*0\b|>>>\s*0",
         "json": r"JSON\.(parse|stringify)",
+        "regex": r"new\s+RegExp\s*\(|\.(test|exec|matchAll|match|replace|replaceAll|split)\s*\(\s*/|/[gimsuyd]*\.(test|exec)\s*\(",
+        "number-formatting": r"\.toFixed\s*\(|\.toPrecision\s*\(|\bString\s*\(\s*\w+\s*\)",
         "react/ui": r"from\s+['\"](react|react-native)['\"]",
     },
 }
@@ -123,6 +129,36 @@ def is_test_path(rel: str) -> bool:
     if any(p.lower() in TEST_DIR_NAMES for p in parts[:-1]):
         return True
     return bool(TEST_FILE_RE.match(parts[-1]))
+
+
+# Non-production code: kept out of the porting order, production LOC and risk totals,
+# and listed separately (it is ported only if the plan says so).
+AUX_DIR_ROLES = {
+    "examples": "example", "example": "example", "samples": "example", "sample": "example",
+    "demo": "example", "demos": "example",
+    "fuzz": "fuzzing", "fuzzing": "fuzzing", "fuzzers": "fuzzing",
+    "bench": "benchmark", "benches": "benchmark", "benchmark": "benchmark",
+    "benchmarks": "benchmark",
+    "docs": "docs", "doc": "docs",
+}
+AUX_FILE_RE = [
+    (re.compile(r"^(\.?[\w.-]+\.config|\.\w+rc)\.(c|m)?(j|t)s$", re.I), "config"),
+    (re.compile(r"^(setup|noxfile|fabfile|conftest)\.py$", re.I), "config"),
+    (re.compile(r".*fuzz.*\.(c|cc|cpp|py|(t|j)sx?)$", re.I), "fuzzing"),
+    (re.compile(r".*bench(mark)?s?[_.-].*\.(c|cc|cpp|py|(t|j)sx?)$|^bench(mark)?s?\.\w+$", re.I), "benchmark"),
+]
+
+
+def aux_role(rel: str) -> str | None:
+    parts = rel.replace("\\", "/").split("/")
+    for p in parts[:-1]:
+        role = AUX_DIR_ROLES.get(p.lower())
+        if role:
+            return role
+    for rx, role in AUX_FILE_RE:
+        if rx.match(parts[-1]):
+            return role
+    return None
 
 
 def read_text(path: str) -> str:
@@ -314,7 +350,7 @@ def unit_key(rel: str, lang: str) -> str:
 
 # ---------------------------------------------------------------- main analysis
 
-def analyze(root: str, extra_excludes: list) -> dict:
+def analyze(root: str, extra_excludes: list, include_aux: bool = False) -> dict:
     root = os.path.abspath(root)
     skip = SKIP_DIRS | set(extra_excludes)
     files = {}
@@ -356,6 +392,7 @@ def analyze(root: str, extra_excludes: list) -> dict:
         lang = info["lang"]
         info["loc"] = count_loc(text, lang)
         info["test"] = is_test_path(rel)
+        info["aux"] = None if (info["test"] or include_aux) else aux_role(rel)
         risks = {}
         for name, pat in RISK_PATTERNS.get(lang, {}).items():
             c = len(re.findall(pat, text, re.M))
@@ -391,7 +428,7 @@ def analyze(root: str, extra_excludes: list) -> dict:
             rn = True
     for rel in build_systems.get("pip", []):
         lines = [l.strip() for l in read_text(os.path.join(root, rel)).splitlines()]
-        declared[rel] = {re.split(r"[<>=!~\[; ]", l, 1)[0]: l for l in lines if l and not l.startswith(("#", "-"))}
+        declared[rel] = {re.split(r"[<>=!~\[; ]", l, maxsplit=1)[0]: l for l in lines if l and not l.startswith(("#", "-"))}
     for rel in build_systems.get("pyproject", []):
         text = read_text(os.path.join(root, rel))
         deps = {}
@@ -416,7 +453,7 @@ def analyze(root: str, extra_excludes: list) -> dict:
     # Module graph on porting units (production code only)
     unit_lang, unit_files = {}, defaultdict(list)
     for rel, info in files.items():
-        if info["test"] or info["lang"] == "rust":
+        if info["test"] or info["aux"] or info["lang"] == "rust":
             continue
         u = unit_key(rel, info["lang"])
         unit_files[u].append(rel)
@@ -445,19 +482,23 @@ def analyze(root: str, extra_excludes: list) -> dict:
             "fan_in": sum(fan_in[u] for u in comp),
         })
 
-    lang_stats = defaultdict(lambda: {"files": 0, "loc": 0, "test_files": 0, "test_loc": 0})
+    lang_stats = defaultdict(lambda: {"files": 0, "loc": 0, "test_files": 0, "test_loc": 0,
+                                      "aux_files": 0, "aux_loc": 0})
     for info in files.values():
         s = lang_stats[info["lang"]]
         if info["test"]:
             s["test_files"] += 1
             s["test_loc"] += info["loc"]
+        elif info["aux"]:
+            s["aux_files"] += 1
+            s["aux_loc"] += info["loc"]
         else:
             s["files"] += 1
             s["loc"] += info["loc"]
 
     risk_totals = defaultdict(Counter)
     for info in files.values():
-        if not info["test"]:
+        if not info["test"] and not info["aux"]:
             risk_totals[info["lang"]].update(info["risks"])
 
     total_prod_loc = sum(s["loc"] for l, s in lang_stats.items() if l != "rust")
@@ -487,10 +528,11 @@ def to_markdown(a: dict, top: int) -> str:
         w("React Native detected: **yes** — port logic into a Rust core; UI stays in RN (see `references/lang/react-native.md`).  ")
     w("")
     w("## Languages\n")
-    w("| Language | Files | LOC | Test files | Test LOC |")
-    w("|---|---:|---:|---:|---:|")
+    w("| Language | Files | LOC | Test files | Test LOC | Non-production files | Non-production LOC |")
+    w("|---|---:|---:|---:|---:|---:|---:|")
     for lang, s in sorted(a["languages"].items(), key=lambda kv: -kv[1]["loc"]):
-        w(f"| {lang} | {s['files']} | {s['loc']} | {s['test_files']} | {s['test_loc']} |")
+        w(f"| {lang} | {s['files']} | {s['loc']} | {s['test_files']} | {s['test_loc']} "
+          f"| {s['aux_files']} | {s['aux_loc']} |")
     w("")
     w("## Build systems / manifests\n")
     if a["build_systems"]:
@@ -530,13 +572,25 @@ def to_markdown(a: dict, top: int) -> str:
         w(f"| {i} | {units} | {step['loc']} | {step['risk_markers']} | {step['fan_in']} | {deps or '—'} |")
     w("")
     risky = sorted(
-        ((rel, info) for rel, info in a["files"].items() if not info["test"] and info["risks"]),
+        ((rel, info) for rel, info in a["files"].items()
+         if not info["test"] and not info["aux"] and info["risks"]),
         key=lambda kv: -sum(kv[1]["risks"].values()),
     )[:top]
     if risky:
         w(f"## Highest-risk files (top {top})\n")
         for rel, info in risky:
             w(f"- `{rel}` ({info['loc']} LOC): " + ", ".join(f"{k} ×{v}" for k, v in info["risks"].items()))
+        w("")
+    aux = sorted((rel, info["aux"]) for rel, info in a["files"].items() if info["aux"])
+    if aux:
+        w("## Non-production code (not in the porting order)\n")
+        w("Config, examples, fuzzing drivers, benchmarks and docs. Port them only if the plan "
+          "says so; fuzzing drivers and benchmarks are often reused as harnesses. "
+          "Use `--include-aux` to treat them as production.\n")
+        for rel, role in aux[: top * 2]:
+            w(f"- `{rel}` ({role})")
+        if len(aux) > top * 2:
+            w(f"- … {len(aux) - top * 2} more")
         w("")
     tests = [rel for rel, info in a["files"].items() if info["test"]]
     w("## Existing tests\n")
@@ -559,11 +613,13 @@ def main() -> int:
     p.add_argument("--json", dest="json_out", help="also write machine-readable JSON here")
     p.add_argument("--exclude", nargs="*", default=[], help="extra directory names to skip")
     p.add_argument("--top", type=int, default=15, help="items to show in top-N lists")
+    p.add_argument("--include-aux", action="store_true",
+                   help="treat config, examples, fuzzing, benchmarks and docs as production code")
     args = p.parse_args()
     if not os.path.isdir(args.root):
         print(f"error: not a directory: {args.root}", file=sys.stderr)
         return 2
-    analysis = analyze(args.root, args.exclude)
+    analysis = analyze(args.root, args.exclude, args.include_aux)
     md = to_markdown(analysis, args.top)
     if args.out:
         with open(args.out, "w", encoding="utf-8") as fh:

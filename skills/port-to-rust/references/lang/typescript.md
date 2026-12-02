@@ -113,6 +113,16 @@
 - `localeCompare`, `Intl.*` → `icu` crates; pin locale.
 - `Array.prototype.sort()` without comparator sorts by UTF-16 string value.
 - `==` coercions: never port `==` mechanically; determine the actual types at each site.
+- Shortest-digit ties (pitfalls §2): `String(-252687581194786.125)` is `…786.12` in
+  JS; Rust prints `…786.13`. Differential-test number formatting with random bit
+  patterns, not only "nice" values.
+- Regex literals without `u`: `\d` is ASCII and `/i` folds ASCII-style only
+  (pitfalls §9).
+- Speed: V8's JIT is fast on small string/number code. In the `ms` case study, the
+  faithful port (regex + `format!`) was **slower** than Node. A hand-written recognizer
+  fixed it: parse got 3× faster than Node. The original regex was kept as a test
+  reference, and a property test proved both agree. Always benchmark against the
+  original; never assume Rust wins.
 
 ## 8. Frameworks and runtime APIs
 | Node / browser | Rust |
