@@ -1,33 +1,112 @@
-# port-to-rust
+<div align="center">
 
-**An agent skill that ports existing projects to Rust without changing what they do.**
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/banner-dark.svg">
+  <img alt="port-to-rust: an agent skill that ports projects to Rust and proves nothing changed" src="docs/assets/banner-light.svg">
+</picture>
 
-Supported source languages: **C, C++, Python, TypeScript/JavaScript, React Native,
-Go, Java**.
+[![CI](https://github.com/FaridMahmudlu/port-to-rust/actions/workflows/ci.yml/badge.svg)](https://github.com/FaridMahmudlu/port-to-rust/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/FaridMahmudlu/port-to-rust?color=c2410c&label=release)](https://github.com/FaridMahmudlu/port-to-rust/releases)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6e40c9.svg)](skills/port-to-rust/SKILL.md)
+[![Languages](https://img.shields.io/badge/from-C%20%C2%B7%20C%2B%2B%20%C2%B7%20Python%20%C2%B7%20TS%20%C2%B7%20RN%20%C2%B7%20Go%20%C2%B7%20Java-555.svg)](#supported-languages)
 
-Most "convert this to Rust" attempts fail quietly: floor division rounds differently,
-dictionary order changes, floats print differently, a `strtok` quirk disappears. This
-skill turns an AI coding agent into a careful migration engineer. Before it writes any
-Rust, it records how the original behaves. Then it ports one module at a time, and a
-module counts as done only when tests show it behaves the same as the original.
+**[Why](#why) · [Evidence](#evidence) · [How it works](#how-it-works) · [Install](#installation) · [Usage](#usage) · [Case studies](case-studies/)**
 
-## What the agent does
+</div>
+
+---
+
+## Why
+
+Most "convert this to Rust" attempts fail quietly. Floor division rounds differently,
+dictionary order changes, floats print differently, a `strtok` quirk disappears. The
+code compiles, the happy path works, and the bug ships.
+
+**port-to-rust** turns an AI coding agent into a careful migration engineer. Before it
+writes any Rust, it records how the original behaves. Then it ports one module at a
+time, and a module counts as done only when tests show it behaves exactly like the
+original.
+
+## Evidence
+
+The skill was run end to end on three real open-source projects. Every number below
+comes from the plans, logs and harnesses in [`case-studies/`](case-studies/).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/stats-dark.svg">
+  <img alt="3 real projects, 2.6M differential comparisons, 0 behavior differences, 759 original tests passing on Rust" src="docs/assets/stats-light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/evidence-dark.svg">
+  <img alt="Differential testing: inih 1.34M comparisons, python-semver 1.00M, vercel/ms 263k; 0 differences in each" src="docs/assets/evidence-light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/speed-dark.svg">
+  <img alt="Speed vs the original, log scale: python-semver _nat_cmp 3.5x faster, ms parse 3.4x, compare 1.7x, inih native 1.7x, C ABI and semver parse about the same, ms format 1.3x slower" src="docs/assets/speed-light.svg">
+</picture>
+
+<details>
+<summary><b>Table view of the charts</b></summary>
+
+| Project | Source | Strategy | Proof of equivalence | Performance vs original |
+|---------|--------|----------|----------------------|-------------------------|
+| [vercel/ms](case-studies/ms/) | TypeScript | full port, crate | 144/144 ported Jest tests; 0 diffs in 11,400 golden + 251,574 stress requests | `parse` 3.4× faster than Node; `format` ~1.3× slower (tens of ns either way) |
+| [benhoyt/inih](case-studies/inih/) | C | strangler: safe core + drop-in C ABI | **unmodified** C test suite 16/16 against Rust; 1.34M differential parses, 0 diffs; ASan/UBSan clean | C ABI ≈ C; native Rust API 1.7× faster |
+| [python-semver](case-studies/python-semver/) | Python | strangler via PyO3 | **unmodified** pytest suite 599/599 against the hybrid; 1M differential operations, 0 diffs | `compare` 1.7×, `_nat_cmp` 3.5× faster; `parse` unchanged (Python shell dominates) |
+
+</details>
+
+> [!IMPORTANT]
+> **Mutation check.** In two of the three ports, a bug deliberately injected into the
+> port passed the original test suite, even at 100% line coverage in
+> python-semver. Only differential testing caught it. That is why the skill does not
+> accept "the tests pass" as proof.
+
+Findings that went back into the skill: float shortest-digit ties (Rust vs JS/Python),
+JS `/i` case folding without `u`, C `isspace` and `\v`, Python `$` before a final
+newline, Unicode `Nd` digits and Unicode-version mismatches, lone surrogates, and FFI
+boundary granularity.
+
+## How it works
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/workflow-dark.svg">
+  <img alt="Eight phases: Recon, Capture, Design, Strategy, Translate, Prove, Harden, Finalize; each ends at a gate" src="docs/assets/workflow-light.svg">
+</picture>
 
 | Phase | What happens | Gate |
 |------:|--------------|------|
 | 0 | Analyze the project: languages, dependencies, module graph, risk markers | Report produced |
 | 1 | Freeze behavior: baseline tests plus golden/characterization tests | Original passes 100% |
 | 2 | Map every module, type, error, and dependency to Rust | **User approves the plan** |
-| 3 | Choose a strategy: big-bang, or incremental via FFI / PyO3 / napi-rs / UniFFI | Recorded |
+| 3 | Choose a strategy: big-bang, or incremental via FFI / PyO3 / napi-rs / UniFFI / cgo / JNI | Recorded |
 | 4 | Translate one module, leaves first, with no refactoring | Builds, `clippy -D warnings` clean |
 | 5 | Prove equivalence: golden + differential + property tests, fuzzing | **0 diffs** |
 | 6 | Harden: unsafe audit, Miri, `cargo audit`, `cargo deny` | All checks pass |
 | 7 | Finalize: benchmarks, CI, final report | Delivered |
 
-Ground rules the agent follows: behavior is frozen; no refactoring during
-translation; bugs in the original are preserved and reported, not silently fixed;
-the agent asks instead of guessing; it adds no `unsafe` without a `// SAFETY:`
-justification; and it never deletes the original.
+**Ground rules.** Behavior is frozen. No refactoring during translation. Bugs in the
+original are preserved and reported, not silently fixed. The agent asks instead of
+guessing. No `unsafe` without a `// SAFETY:` justification. The original is never
+deleted.
+
+## Supported languages
+
+| Source | Typical strategy | Language guide |
+|--------|------------------|----------------|
+| C | strangler with a drop-in C ABI, or full port | [`lang/c.md`](skills/port-to-rust/references/lang/c.md) |
+| C++ | `cxx` bridge, module by module | [`lang/cpp.md`](skills/port-to-rust/references/lang/cpp.md) |
+| Python | PyO3 extension behind the existing API | [`lang/python.md`](skills/port-to-rust/references/lang/python.md) |
+| TypeScript / JavaScript | full port, or napi-rs / WebAssembly | [`lang/typescript.md`](skills/port-to-rust/references/lang/typescript.md) |
+| React Native | Rust core via UniFFI; the UI stays in RN | [`lang/react-native.md`](skills/port-to-rust/references/lang/react-native.md) |
+| Go | full port per package, or cgo C ABI | [`lang/go.md`](skills/port-to-rust/references/lang/go.md) |
+| Java | JNI / FFM / UniFFI, class by class | [`lang/java.md`](skills/port-to-rust/references/lang/java.md) |
+
+Each guide lists the language's silent-behavior traps (integer overflow, string
+formatting, map order, Unicode, error messages) with the Rust code that reproduces them.
 
 ## What's inside
 
@@ -116,24 +195,6 @@ python3 skills/port-to-rust/scripts/diff_test.py --original "python3 app.py" --c
 python3 skills/port-to-rust/scripts/diff_test.py --original "python3 app.py" --rust ./target/release/app --cases tests/golden
 bash    skills/port-to-rust/scripts/verify.sh path/to/rust-workspace
 ```
-
-## Tested on real projects
-
-The skill was run end to end on three real open-source projects. Each port has its plan,
-log, harness and Rust code in [`case-studies/`](case-studies/):
-
-| Project | Source | Strategy | Evidence | Performance vs original |
-|---------|--------|----------|----------|-------------------------|
-| [vercel/ms](case-studies/ms/) | TypeScript | full port, crate | 144/144 ported Jest tests; 0 diffs in 11,400 golden + 251,574 stress requests | parse ~3× faster than Node; format slightly slower (32–34 vs 19–31 ns) |
-| [benhoyt/inih](case-studies/inih/) | C | strangler: safe core + drop-in C ABI | **unmodified** C test suite 16/16 against Rust; 1.34M differential parses, 0 diffs; ASan/UBSan clean | C ABI ≈ C; native Rust API 1.7× faster |
-| [python-semver](case-studies/python-semver/) | Python | strangler via PyO3 | **unmodified** pytest suite 599/599 against the hybrid; 1M differential operations, 0 diffs | `compare` 1.7×, `_nat_cmp` 3.5× faster; `parse` unchanged (Python shell dominates) |
-
-Findings that went back into the skill: float shortest-digit ties (Rust vs JS/Python),
-JS `/i` case folding without `u`, C `isspace` and `\v`, Python `$` before a final
-newline, Unicode `Nd` digits and Unicode-version mismatches, lone surrogates, and FFI
-boundary granularity. In two of the three ports, a bug injected for the mutation
-check passed the original suite (100% coverage in python-semver). Only differential
-testing caught it.
 
 ## Honest limits
 
