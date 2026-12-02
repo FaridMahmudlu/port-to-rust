@@ -12,7 +12,10 @@ REPO_URL = "https://github.com/FaridMahmudlu/port-to-rust"
 
 
 def sh(*args, check=True):
-    return subprocess.run(args, check=check, capture_output=True, text=True)
+    r = subprocess.run(args, capture_output=True, text=True)
+    if check and r.returncode != 0:
+        sys.exit(f"command failed ({r.returncode}): {' '.join(args[:3])}\n{r.stderr.strip()}")
+    return r
 
 
 def sections(text):
