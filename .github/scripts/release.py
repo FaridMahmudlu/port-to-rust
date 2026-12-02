@@ -46,7 +46,12 @@ def main():
             continue
         notes = (f"{body}\n\n**Install / update:** see the [README]({REPO_URL}#installation).\n"
                  f"**Full changelog:** [CHANGELOG.md]({REPO_URL}/blob/{tag}/CHANGELOG.md)\n")
-        sh("gh", "release", "create", tag, "--target", sha, "--title", f"port-to-rust {tag}",
+        # Create the tag with git first: the releases API refuses to create tags
+        # for GITHUB_TOKEN in some repositories, but a git push of a tag works.
+        if sh("git", "ls-remote", "--exit-code", "--tags", "origin", tag, check=False).returncode != 0:
+            sh("git", "tag", tag, sha)
+            sh("git", "push", "origin", tag)
+        sh("gh", "release", "create", tag, "--verify-tag", "--title", f"port-to-rust {tag}",
            "--notes", notes, f"--latest={'true' if version == newest else 'false'}")
         print(f"{tag}: created on {sha[:7]}")
 
