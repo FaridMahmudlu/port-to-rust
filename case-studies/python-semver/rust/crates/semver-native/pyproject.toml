@@ -1,0 +1,13 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "semver-native"
+requires-python = ">=3.10"
+dynamic = ["version"]
+description = "Native (Rust) helpers for python-semver's Version class"
+license = "BSD-3-Clause"
+
+[tool.maturin]
+module-name = "semver_native"

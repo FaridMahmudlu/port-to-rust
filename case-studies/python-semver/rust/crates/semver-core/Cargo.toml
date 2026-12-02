@@ -1,0 +1,18 @@
+[package]
+name = "semver-core"
+description = "Rust port of python-semver's version algorithms with identical behavior"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# ASCII-only patterns (the original compiles them with re.ASCII); unicode features off
+regex = { version = "1", default-features = false, features = ["std", "perf"] }
+
+[dev-dependencies]
+proptest = "1"
+
+[lints]
+workspace = true

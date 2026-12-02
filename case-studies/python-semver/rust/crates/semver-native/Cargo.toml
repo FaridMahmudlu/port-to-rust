@@ -1,0 +1,27 @@
+[package]
+name = "semver-native"
+description = "PyO3 bindings: drop-in native helpers for python-semver's Version class"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "semver_native"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+semver-core = { path = "../semver-core" }
+pyo3 = { version = "0.30", features = ["abi3-py310"] }
+
+[lints.rust]
+# PyO3's macros expand to unsafe code; this crate itself contains no `unsafe` blocks
+# (checked by verify.sh's unsafe count).
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
