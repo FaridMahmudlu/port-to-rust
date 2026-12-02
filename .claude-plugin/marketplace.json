@@ -1,8 +1,8 @@
 {
   "name": "port-to-rust",
   "owner": {
-    "name": "FaridMahmudlu",
-    "url": "https://github.com/FaridMahmudlu"
+    "name": "Farid Mahmudlu",
+    "url": "https://faridmahmudlu.dev"
   },
   "metadata": {
     "description": "Agent skill for porting existing projects to Rust without changing behavior."

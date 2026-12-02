@@ -3,6 +3,7 @@ name: port-to-rust
 description: Port an existing codebase written in C, C++, Python, TypeScript/JavaScript, React Native, Go, or Java to Rust with provably identical behavior. Use when the user asks to migrate, port, rewrite, convert, or translate a project, module, library, CLI, or service into Rust, or to move performance- or safety-critical logic into a Rust core (including via FFI, PyO3, napi-rs, WASM, UniFFI, cgo, or JNI). Enforces a test-first, module-by-module workflow with behavior capture, differential testing against the original, unsafe auditing, and quality gates, so no functionality is changed.
 license: MIT
 metadata:
+  author: "Farid Mahmudlu (https://faridmahmudlu.dev)"
   version: "1.2.0"
   languages: "c, cpp, python, typescript, javascript, react-native, go, java"
 ---

@@ -11,6 +11,8 @@
 [![Agent Skills](https://img.shields.io/badge/format-Agent%20Skills-6e40c9.svg)](skills/port-to-rust/SKILL.md)
 [![Languages](https://img.shields.io/badge/from-C%20%C2%B7%20C%2B%2B%20%C2%B7%20Python%20%C2%B7%20TS%20%C2%B7%20RN%20%C2%B7%20Go%20%C2%B7%20Java-555.svg)](#supported-languages)
 
+<sub>by <a href="https://faridmahmudlu.dev">Farid Mahmudlu</a></sub>
+
 **[Why](#why) · [Evidence](#evidence) · [How it works](#how-it-works) · [Install](#installation) · [Usage](#usage) · [Case studies](case-studies/)**
 
 </div>
@@ -212,6 +214,10 @@ bash    skills/port-to-rust/scripts/verify.sh path/to/rust-workspace
 (`evals/evals.json`). CI validates the skill format, checks links, runs the analyzer
 on the fixtures, and checks the goldens. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
+## Author
+
+Created by **[Farid Mahmudlu](https://faridmahmudlu.dev)**.
+
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE) © 2026 Farid Mahmudlu
