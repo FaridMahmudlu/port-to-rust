@@ -1,0 +1,36 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate skill format and links
+        run: python3 tools/validate_skill.py
+      - name: Lint shell scripts
+        run: |
+          bash -n skills/port-to-rust/scripts/verify.sh
+          bash -n install.sh
+      - name: Analyzer runs on every fixture
+        run: |
+          for f in evals/fixtures/*/; do
+            python3 skills/port-to-rust/scripts/analyze_project.py "$f" --json /tmp/a.json > /dev/null
+          done
+      - name: Goldens still match the original fixtures
+        run: |
+          cd evals/fixtures/python-cli
+          python3 ../../../skills/port-to-rust/scripts/diff_test.py --rust "python3 -m stats.cli" --cases golden
+          cd ../c-lib && make
+          python3 ../../../skills/port-to-rust/scripts/diff_test.py --rust ./tok --cases golden
+      - name: Installer smoke test
+        run: |
+          mkdir -p /tmp/proj && ./install.sh --project /tmp/proj --agents-md
+          test -f /tmp/proj/.agents/skills/port-to-rust/SKILL.md
+          test -f /tmp/proj/.claude/skills/port-to-rust/SKILL.md

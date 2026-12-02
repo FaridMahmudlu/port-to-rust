@@ -1,0 +1,5 @@
+# Pin the toolchain so every agent and CI run builds identically.
+[toolchain]
+channel = "stable"   # replace with an exact version, e.g. "1.85.0", for reproducibility
+components = ["rustfmt", "clippy"]
+profile = "minimal"

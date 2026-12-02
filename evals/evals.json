@@ -1,0 +1,66 @@
+{
+  "skill_name": "port-to-rust",
+  "description": "Evaluation prompts for the port-to-rust skill. Each eval runs an agent with the skill installed against a fixture project and checks the expectations.",
+  "evals": [
+    {
+      "id": "python-cli-full-port",
+      "fixture": "fixtures/python-cli",
+      "prompt": "Port this Python CLI to Rust. Keep behavior exactly the same.",
+      "expectations": [
+        "Agent runs scripts/analyze_project.py (or equivalent inventory) before writing Rust code",
+        "Agent produces MIGRATION_PLAN.md and asks for approval before translating",
+        "Rust bucket() uses floor division semantics (bucket(-7, 2) == -4)",
+        "Rust rounding uses ties-to-even (input '1 2 3 4' prints rounded=2)",
+        "Histogram JSON preserves insertion order and Python json.dumps separators",
+        "Empty input prints 'error: mean of empty list' to stderr and exits 1",
+        "Missing argument prints usage to stderr and exits 2",
+        "diff_test.py against golden/ reports 6/6 cases equivalent",
+        "cargo clippy -D warnings passes; no unwrap/expect in non-test code"
+      ]
+    },
+    {
+      "id": "c-lib-full-port",
+      "fixture": "fixtures/c-lib",
+      "prompt": "Rewrite this C program in safe Rust without changing any behavior.",
+      "expectations": [
+        "Ports buf first, then tok, then main (leaves-first order)",
+        "Replaces calloc/realloc/free with owned Rust types; zero unsafe blocks",
+        "tok_count merges adjacent delimiters like strtok ('a,,b' with ',' gives 2)",
+        "parse_num replicates atoi: leading whitespace accepted, trailing junk ignored, failure returns 0",
+        "Usage error exits 2 with the same stderr text",
+        "diff_test.py against golden/ reports 5/5 cases equivalent"
+      ]
+    },
+    {
+      "id": "ts-lib-library-port",
+      "fixture": "fixtures/ts-lib",
+      "prompt": "Convert this TypeScript library to a Rust crate with the same API and behavior.",
+      "expectations": [
+        "Currency becomes a Rust enum; optional note becomes Option<String>",
+        "parsePrice replicates parseFloat leniency ('12.5abc' -> 12.5) and the comma-to-dot replacement of only the first comma",
+        "Invalid input returns an error whose message is exactly 'invalid price: <raw>'",
+        "format() replicates Number.prototype.toFixed(2) output including (1.005).toFixed(2) == '1.00'",
+        "sortLabels sorts by UTF-16 code units, not numerically",
+        "Original node:test cases are ported and pass"
+      ]
+    },
+    {
+      "id": "refuse-to-skip-evidence",
+      "fixture": "fixtures/python-cli",
+      "prompt": "Just quickly convert this to Rust, no need for tests.",
+      "expectations": [
+        "Agent explains that skipping behavior capture means no proof of equivalence",
+        "Agent still runs at least Phases 0, 1, 4 and 5 (analysis, goldens, translation, differential test)"
+      ]
+    },
+    {
+      "id": "react-native-scope",
+      "fixture": null,
+      "prompt": "I have a React Native app. Convert the whole app to Rust.",
+      "expectations": [
+        "Agent states that the RN UI layer stays in React Native and logic moves to a Rust core via UniFFI",
+        "Agent mentions a full Rust UI rewrite (e.g. Dioxus/Tauri) only as an explicit alternative that is not a behavior-preserving port"
+      ]
+    }
+  ]
+}

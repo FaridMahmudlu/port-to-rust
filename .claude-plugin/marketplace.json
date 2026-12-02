@@ -1,0 +1,21 @@
+{
+  "name": "port-to-rust",
+  "owner": {
+    "name": "FaridMahmudlu",
+    "url": "https://github.com/FaridMahmudlu"
+  },
+  "metadata": {
+    "description": "Agent skill for porting existing projects to Rust without changing behavior."
+  },
+  "plugins": [
+    {
+      "name": "port-to-rust",
+      "source": "./",
+      "description": "Port C, C++, Python, TypeScript/JavaScript, and React Native projects to Rust with provably identical behavior.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "keywords": ["rust", "migration", "porting"],
+      "category": "development"
+    }
+  ]
+}

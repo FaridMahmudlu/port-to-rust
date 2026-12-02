@@ -1,0 +1,56 @@
+# Workspace manifest template for a Rust port.
+# Copy to rust/Cargo.toml and adjust members, names, and metadata.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+
+[workspace.package]
+version = "0.1.0"              # keep the original project's version if it is observable
+edition = "2024"
+rust-version = "1.85"          # MSRV; raise deliberately
+license = "MIT OR Apache-2.0"  # MUST match the original project's license
+repository = ""
+
+[workspace.dependencies]
+# Pin shared dependencies once here; crates use `dep = { workspace = true }`.
+thiserror = "2"
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+indexmap = { version = "2", features = ["serde"] }
+# dev
+assert_cmd = "2"
+predicates = "3"
+proptest = "1"
+insta = "1"
+criterion = "0.5"
+
+# Each member crate must opt in with:  [lints] workspace = true
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+missing_debug_implementations = "warn"
+unused_must_use = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+undocumented_unsafe_blocks = "deny"
+multiple_unsafe_ops_per_block = "warn"
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+todo = "deny"
+unimplemented = "deny"
+dbg_macro = "deny"
+print_stdout = "allow"   # CLIs print; set to "warn" for library crates
+cast_possible_truncation = "warn"
+cast_sign_loss = "warn"
+float_cmp = "warn"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+# overflow-checks = true   # enable if the original raised on integer overflow
+# panic = "abort"          # for FFI crates where unwinding must never cross the boundary
+
+[profile.bench]
+debug = true
