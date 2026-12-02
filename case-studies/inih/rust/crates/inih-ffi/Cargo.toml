@@ -1,0 +1,19 @@
+[package]
+name = "inih-ffi"
+description = "Drop-in C ABI for the inih Rust port: same symbols and behavior as ini.c"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+build = "build.rs"
+
+[lib]
+name = "inih_ffi"
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+inih = { path = "../inih" }
+
+[lints]
+workspace = true
