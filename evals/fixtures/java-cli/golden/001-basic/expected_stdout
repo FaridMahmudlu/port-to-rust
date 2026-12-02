@@ -1,0 +1,9 @@
+totals: {date=0.30000000000000004, banana=1.005, cherry=1.0E7, apple=-2.5, elderberry=0.125}
+date 0.9000000000000001 0.30 0
+banana 3.0149999999999997 1.01 1
+cherry 3.0E7 10000000.00 10000000
+apple -7.5 -2.50 -2
+elderberry 0.375 0.13 0
+sum: 9999998.93
+checksum: -1795063960
+overflow: -1294967296

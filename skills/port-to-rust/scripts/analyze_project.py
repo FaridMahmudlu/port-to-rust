@@ -35,6 +35,7 @@ LANG_BY_EXT = {
     ".py": "python", ".pyi": "python", ".pyx": "python",
     ".ts": "typescript", ".tsx": "typescript", ".mts": "typescript", ".cts": "typescript",
     ".js": "javascript", ".jsx": "javascript", ".mjs": "javascript", ".cjs": "javascript",
+    ".go": "go", ".java": "java",
     ".rs": "rust",
 }
 
@@ -49,6 +50,8 @@ BUILD_FILES = {
     "tsconfig.json": "typescript", "app.json": "expo/rn-config", "metro.config.js": "react-native",
     "Podfile": "cocoapods", "build.gradle": "gradle", "build.gradle.kts": "gradle",
     "Cargo.toml": "cargo", "Dockerfile": "docker",
+    "go.mod": "go-modules", "go.work": "go-modules", "pom.xml": "maven",
+    "settings.gradle": "gradle", "settings.gradle.kts": "gradle",
 }
 
 RISK_PATTERNS = {
@@ -114,11 +117,41 @@ RISK_PATTERNS = {
         "react/ui": r"from\s+['\"](react|react-native)['\"]",
     },
 }
+RISK_PATTERNS["go"] = {
+    "goroutines": r"\bgo\s+(func\b|[\w.]+\()",
+    "channels/select": r"\bchan\b|\bselect\s*\{",
+    "unsafe/cgo": r'\bunsafe\.|import\s+"C"',
+    "reflection": r"\breflect\.",
+    "panic/recover": r"\bpanic\(|\brecover\(\)",
+    "defer": r"\bdefer\b",
+    "maps (random iteration order)": r"\bmap\[",
+    "interface{}/any": r"interface\{\}|\bany\b",
+    "init-functions": r"^func\s+init\s*\(",
+    "fmt-formatting": r"\bfmt\.(Sprint|Print|Fprint|Errorf)\w*\(",
+    "json": r"\bjson\.(Marshal|Unmarshal|NewEncoder|NewDecoder)",
+    "sync/atomic": r"\bsync\.\w+|\batomic\.\w+",
+    "numeric-conversions": r"\b(u?int(8|16|32|64)?|float(32|64)|byte|rune)\(",
+}
+RISK_PATTERNS["java"] = {
+    "reflection": r"Class\.forName|getDeclared(Method|Field|Constructor)s?\(|\.invoke\(|Proxy\.newProxyInstance",
+    "inheritance": r"\bextends\s+\w+|\babstract\s+class\b",
+    "concurrency": r"\bsynchronized\b|\bvolatile\b|\bnew\s+Thread\b|\bExecutor\w*|CompletableFuture|\bAtomic[A-Z]\w*",
+    "null-checks": r"[=!]=\s*null\b|@Nullable",
+    "checked-exceptions": r"\bthrows\s+\w+",
+    "hash-collections (iteration order)": r"\bHash(Map|Set)\b",
+    "number-formatting": r"String\.format\(|\.printf\(|\bDouble\.toString\(|DecimalFormat",
+    "locale-sensitive": r"\.to(Upper|Lower)Case\(\s*\)|\bLocale\b|NumberFormat|SimpleDateFormat",
+    "regex/split": r"\.split\(|Pattern\.compile|\.replaceAll\(|\.matches\(",
+    "big-numbers": r"\bBig(Decimal|Integer)\b",
+    "dependency-injection": r"@(Autowired|Inject|Component|Service|Repository|Bean|Configuration)\b",
+    "serialization": r"\bSerializable\b|@Json\w+|ObjectMapper",
+    "native/jni": r"\bnative\s+[\w<>\[\]]+\s+\w+\s*\(",
+}
 RISK_PATTERNS["javascript"] = RISK_PATTERNS["typescript"]
 
 TEST_FILE_RE = re.compile(
     r"(^test_.*\.py$|.*_test\.py$|.*\.(test|spec)\.(t|j)sx?$|.*_test\.(c|cc|cpp)$|"
-    r".*_tests?\.(c|cc|cpp)$|^test.*\.(c|cc|cpp)$)",
+    r".*_tests?\.(c|cc|cpp)$|^test.*\.(c|cc|cpp)$|.*_test\.go$|.*(Test|Tests|IT)\.java$)",
     re.IGNORECASE,
 )
 TEST_DIR_NAMES = {"test", "tests", "__tests__", "spec", "specs", "testing", "unittest", "e2e"}
@@ -144,15 +177,21 @@ AUX_DIR_ROLES = {
 AUX_FILE_RE = [
     (re.compile(r"^(\.?[\w.-]+\.config|\.\w+rc)\.(c|m)?(j|t)s$", re.I), "config"),
     (re.compile(r"^(setup|noxfile|fabfile|conftest)\.py$", re.I), "config"),
-    (re.compile(r".*fuzz.*\.(c|cc|cpp|py|(t|j)sx?)$", re.I), "fuzzing"),
-    (re.compile(r".*bench(mark)?s?[_.-].*\.(c|cc|cpp|py|(t|j)sx?)$|^bench(mark)?s?\.\w+$", re.I), "benchmark"),
+    (re.compile(r".*fuzz.*\.(c|cc|cpp|py|(t|j)sx?|go|java)$", re.I), "fuzzing"),
+    (re.compile(r"^(.*[_.-])?bench(mark)?s?([_.-].*)?\.(c|cc|cpp|py|(t|j)sx?|go|java)$", re.I), "benchmark"),
+    (re.compile(r"^.*[a-z0-9]Bench(mark)?s?\.(go|java|(t|j)sx?)$"), "benchmark"),  # FooBenchmark.java
 ]
 
 
-def aux_role(rel: str) -> str | None:
+def aux_role(rel: str, lang: str = "") -> str | None:
     parts = rel.replace("\\", "/").split("/")
-    for p in parts[:-1]:
+    dirs = parts[:-1]
+    if lang == "java" and "src" in dirs:
+        dirs = dirs[: dirs.index("src")]  # package dirs (com/example/...) are not roles
+    for p in dirs:
         role = AUX_DIR_ROLES.get(p.lower())
+        if role == "docs" and lang in ("go", "java"):
+            continue  # Go/Java code under doc/ is a real package (e.g. cobra/doc)
         if role:
             return role
     for rx, role in AUX_FILE_RE:
@@ -305,6 +344,80 @@ def resolve_c(rel: str, text: str, by_basename: dict, all_files: set) -> tuple[s
     return local, external
 
 
+GO_IMPORT_BLOCK_RE = re.compile(r"^import\s*\(([^)]*)\)", re.M)
+GO_IMPORT_LINE_RE = re.compile(r'^import\s+(?:[\w.]+\s+)?"([^"]+)"', re.M)
+GO_SPEC_RE = re.compile(r'(?:[\w.]+\s+)?"([^"]+)"')
+
+
+def go_module_roots(root: str, build_systems: dict) -> list:
+    """(module path, directory relative to root) for every go.mod, longest dir first."""
+    mods = []
+    for rel in build_systems.get("go-modules", []):
+        if not rel.endswith("go.mod"):
+            continue
+        m = re.search(r"^module\s+(\S+)", read_text(os.path.join(root, rel)), re.M)
+        if m:
+            mods.append((m.group(1), os.path.dirname(rel)))
+    return sorted(mods, key=lambda x: -len(x[1]))
+
+
+def resolve_go(rel: str, text: str, mods: list, go_dirs: dict) -> tuple[set, set]:
+    local, external = set(), set()
+    specs = GO_IMPORT_LINE_RE.findall(text)
+    for block in GO_IMPORT_BLOCK_RE.findall(text):
+        specs += GO_SPEC_RE.findall(block)
+    for spec in specs:
+        hit = None
+        for mod, mdir in mods:
+            if spec == mod or spec.startswith(mod + "/"):
+                d = os.path.normpath(os.path.join(mdir, spec[len(mod):].lstrip("/"))).replace("\\", "/")
+                d = "" if d == "." else d
+                hit = go_dirs.get(d)
+                break
+        if hit:
+            if hit != rel:
+                local.add(hit)
+        elif "." in spec.split("/")[0]:  # third-party (stdlib paths have no dot)
+            external.add("/".join(spec.split("/")[:3]))
+    return local, external
+
+
+JAVA_PACKAGE_RE = re.compile(r"^\s*package\s+([\w.]+)\s*;", re.M)
+JAVA_IMPORT_RE = re.compile(r"^\s*import\s+(static\s+)?([\w.]+)(\.\*)?\s*;", re.M)
+
+
+def resolve_java(rel: str, text: str, java_index: dict, java_pkgs: dict) -> tuple[set, set]:
+    local, external = set(), set()
+    m = JAVA_PACKAGE_RE.search(text)
+    pkg = m.group(1) if m else ""
+    for static, name, star in JAVA_IMPORT_RE.findall(text):
+        hits = []
+        if star and not static:
+            hits = java_pkgs.get(name, [])
+        else:
+            parts = name.split(".")
+            for i in range(len(parts), 0, -1):  # a.b.C.inner / static a.b.C.m -> a.b.C
+                if ".".join(parts[:i]) in java_index:
+                    hits = [java_index[".".join(parts[:i])]]
+                    break
+        if hits:
+            local.update(h for h in hits if h != rel)
+        else:
+            parts = name.split(".")
+            if parts[:2] != ["java", "lang"]:
+                pkg_parts = [x for x in (parts if star else parts[:-1]) if x[:1].islower()] or parts[:1]
+                depth = 2 if parts[0] in ("java", "javax", "jakarta") else 3
+                external.add(".".join(pkg_parts[:depth]))
+    # same-package classes need no import: link by simple name
+    stripped = re.sub(r"//[^\n]*|/\*.*?\*/|\"(?:\\.|[^\"\\])*\"", " ", text, flags=re.S)
+    for other in java_pkgs.get(pkg, []):
+        if other != rel:
+            simple = os.path.splitext(os.path.basename(other))[0]
+            if re.search(r"\b" + re.escape(simple) + r"\b", stripped):
+                local.add(other)
+    return local, external
+
+
 # ---------------------------------------------------------------- graph helpers
 
 def tarjan_scc(nodes, edges):
@@ -342,9 +455,11 @@ def tarjan_scc(nodes, edges):
 
 
 def unit_key(rel: str, lang: str) -> str:
-    """Group C/C++ header+source pairs into one porting unit."""
+    """Group C/C++ header+source pairs, and Go packages (directories), into one unit."""
     if lang in ("c", "cpp", "c-header"):
         return os.path.splitext(rel)[0]
+    if lang == "go":
+        return (os.path.dirname(rel) or ".") + "/"
     return rel
 
 
@@ -386,13 +501,26 @@ def analyze(root: str, extra_excludes: list, include_aux: bool = False) -> dict:
             for i in range(len(parts)):  # register suffixes to tolerate src/ layouts
                 py_index.setdefault(".".join(parts[i:]), rel)
 
+    go_mods = go_module_roots(root, build_systems)
+    go_dirs = {}  # package directory -> one non-test file in it (graph uses unit_key)
+    java_index, java_pkgs = {}, defaultdict(list)
+    for rel, info in files.items():
+        if info["lang"] == "go" and not rel.endswith("_test.go"):
+            go_dirs.setdefault(os.path.dirname(rel), rel)
+        elif info["lang"] == "java":
+            m = JAVA_PACKAGE_RE.search(read_text(os.path.join(root, rel)))
+            pkg = m.group(1) if m else ""
+            java_pkgs[pkg].append(rel)
+            cls = os.path.splitext(os.path.basename(rel))[0]
+            java_index[f"{pkg}.{cls}" if pkg else cls] = rel
+
     external_deps = defaultdict(Counter)
     for rel, info in files.items():
         text = read_text(os.path.join(root, rel))
         lang = info["lang"]
         info["loc"] = count_loc(text, lang)
         info["test"] = is_test_path(rel)
-        info["aux"] = None if (info["test"] or include_aux) else aux_role(rel)
+        info["aux"] = None if (info["test"] or include_aux) else aux_role(rel, lang)
         risks = {}
         for name, pat in RISK_PATTERNS.get(lang, {}).items():
             c = len(re.findall(pat, text, re.M))
@@ -405,6 +533,10 @@ def analyze(root: str, extra_excludes: list, include_aux: bool = False) -> dict:
             local, ext = resolve_js(rel, text, all_files)
         elif lang in ("c", "cpp"):
             local, ext = resolve_c(rel, text, by_basename, all_files)
+        elif lang == "go":
+            local, ext = resolve_go(rel, text, go_mods, go_dirs)
+        elif lang == "java":
+            local, ext = resolve_java(rel, text, java_index, java_pkgs)
         else:
             local, ext = set(), set()
         info["imports"] = sorted(local)
@@ -449,6 +581,43 @@ def analyze(root: str, extra_excludes: list, include_aux: bool = False) -> dict:
         found += re.findall(r"pkg_check_modules\s*\(\s*\w+\s+(?:REQUIRED\s+)?([\w\-]+)", text, re.I)
         if found:
             declared[rel] = {f: "find_package/pkg_check_modules" for f in found}
+
+    for rel in build_systems.get("go-modules", []):
+        if rel.endswith("go.mod"):
+            text = read_text(os.path.join(root, rel))
+            deps = {}
+            for block in re.findall(r"^require\s*\(([^)]*)\)", text, re.M):
+                for line in block.splitlines():
+                    parts = line.split("//")[0].split()
+                    if len(parts) >= 2:
+                        deps[parts[0]] = parts[1] + (" (indirect)" if "indirect" in line else "")
+            for mod, ver in re.findall(r"^require\s+([^\s(]\S*)\s+(\S+)", text, re.M):
+                deps[mod] = ver
+            declared[rel] = deps
+    for rel in build_systems.get("maven", []):
+        text = read_text(os.path.join(root, rel))
+        deps = {}
+        for block in re.findall(r"<dependency>(.*?)</dependency>", text, re.S):
+            g = re.search(r"<groupId>([^<]+)</groupId>", block)
+            a = re.search(r"<artifactId>([^<]+)</artifactId>", block)
+            v = re.search(r"<version>([^<]+)</version>", block)
+            sc = re.search(r"<scope>([^<]+)</scope>", block)
+            if g and a:
+                deps[f"{g.group(1).strip()}:{a.group(1).strip()}"] = (
+                    (v.group(1).strip() if v else "managed") + (f" ({sc.group(1).strip()})" if sc else ""))
+        declared[rel] = deps
+    for rel in build_systems.get("gradle", []):
+        if "settings.gradle" in rel:
+            continue
+        text = read_text(os.path.join(root, rel))
+        deps = {}
+        for conf, coord in re.findall(
+                r"^\s*(implementation|api|compileOnly|runtimeOnly|testImplementation|testRuntimeOnly|annotationProcessor)"
+                r"\s*\(?\s*['\"]([^'\"]+)['\"]", text, re.M):
+            parts = coord.split(":")
+            if len(parts) >= 2:
+                deps[":".join(parts[:2])] = (parts[2] if len(parts) > 2 else "managed") + f" ({conf})"
+        declared[rel] = deps
 
     # Module graph on porting units (production code only)
     unit_lang, unit_files = {}, defaultdict(list)

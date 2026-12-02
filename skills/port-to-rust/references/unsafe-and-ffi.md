@@ -12,6 +12,7 @@ risk lives. Keep the unsafe surface small, documented, and tested.
 5. Rust called from Python (PyO3 + maturin)
 6. Rust called from Node / TypeScript (napi-rs, WASM)
 7. Rust called from mobile (UniFFI)
+7a. Rust called from Go (cgo) and Java (JNI, FFM)
 8. Panics, errors, and ownership across the boundary
 9. Auditing checklist
 
@@ -113,6 +114,17 @@ fn _native(m: &Bound<'_, PyModule>) -> PyResult<()> {
 - For React Native, use a UniFFI-to-TurboModule generator (e.g.
   `uniffi-bindgen-react-native`) so JS/TS calls the Rust core with typed bindings.
 - See `lang/react-native.md` for project layout and build targets.
+
+## 7a. Rust called from Go (cgo) and Java (JNI, FFM)
+
+- **Go:** build a Rust `staticlib` with a C ABI (section 3) and call it through cgo.
+  Pass byte slices as pointer + length; never keep Go pointers after the call.
+  Details: `lang/go.md` §10.
+- **Java:** export `Java_<pkg>_<Class>_<method>` functions with the `jni` crate, or a
+  plain C ABI for the FFM API (JDK 22+). Throw the original exception classes and
+  messages. Details: `lang/java.md` §11.
+- Both runtimes make each crossing expensive compared with a normal call: keep the
+  boundary coarse and benchmark it.
 
 ## 8. Panics, errors, and ownership across the boundary
 

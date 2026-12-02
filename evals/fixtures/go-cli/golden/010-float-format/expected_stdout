@@ -1,0 +1,6 @@
+words: 7
+counts: map[ABC:1 DE:1 FGHI:1 J:1 KLMNO:1 PQ:1 RST:1]
+mean bytes: 2.857142857142857 scaled: 2.8571428571428573e+06
+checksum: -1833152774
+mask: 32
+{"ABC":1,"DE":1,"FGHI":1,"J":1,"KLMNO":1,"PQ":1,"RST":1}

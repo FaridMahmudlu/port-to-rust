@@ -1,7 +1,7 @@
 {
   "name": "port-to-rust",
-  "version": "1.1.0",
-  "description": "Port C, C++, Python, TypeScript/JavaScript, and React Native projects to Rust with provably identical behavior: test-first, module-by-module, differential testing, unsafe auditing, and quality gates.",
+  "version": "1.2.0",
+  "description": "Port C, C++, Python, TypeScript/JavaScript, React Native, Go, and Java projects to Rust with provably identical behavior: test-first, module-by-module, differential testing, unsafe auditing, and quality gates.",
   "author": {
     "name": "FaridMahmudlu",
     "url": "https://github.com/FaridMahmudlu"
@@ -9,5 +9,5 @@
   "homepage": "https://github.com/FaridMahmudlu/port-to-rust",
   "repository": "https://github.com/FaridMahmudlu/port-to-rust",
   "license": "MIT",
-  "keywords": ["rust", "migration", "porting", "c", "cpp", "python", "typescript", "react-native", "ffi", "skill"]
+  "keywords": ["rust", "migration", "porting", "c", "cpp", "python", "typescript", "react-native", "go", "java", "ffi", "skill"]
 }

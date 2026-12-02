@@ -11,10 +11,10 @@
     {
       "name": "port-to-rust",
       "source": "./",
-      "description": "Port C, C++, Python, TypeScript/JavaScript, and React Native projects to Rust with provably identical behavior.",
-      "version": "1.1.0",
+      "description": "Port C, C++, Python, TypeScript/JavaScript, React Native, Go, and Java projects to Rust with provably identical behavior.",
+      "version": "1.2.0",
       "license": "MIT",
-      "keywords": ["rust", "migration", "porting"],
+      "keywords": ["rust", "migration", "porting", "go", "java", "python", "typescript", "c", "cpp"],
       "category": "development"
     }
   ]

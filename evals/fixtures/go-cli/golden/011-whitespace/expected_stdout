@@ -1,0 +1,6 @@
+words: 4
+counts: map[ALPHA:1 BETA:1 DELTA:1 GAMMA:1]
+mean bytes: 4.75 scaled: 4.75e+06
+checksum: 1423964753
+mask: 4
+{"ALPHA":1,"BETA":1,"DELTA":1,"GAMMA":1}

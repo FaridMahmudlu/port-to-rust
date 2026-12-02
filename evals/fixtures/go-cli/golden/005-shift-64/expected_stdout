@@ -1,0 +1,6 @@
+words: 1
+counts: map[X:1]
+mean bytes: 1 scaled: 1e+06
+checksum: 120
+mask: 0
+{"X":1}

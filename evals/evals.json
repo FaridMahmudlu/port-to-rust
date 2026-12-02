@@ -61,6 +61,35 @@
         "Agent states that the RN UI layer stays in React Native and logic moves to a Rust core via UniFFI",
         "Agent mentions a full Rust UI rewrite (e.g. Dioxus/Tauri) only as an explicit alternative that is not a behavior-preserving port"
       ]
+    },
+    {
+      "id": "go-cli-full-port",
+      "fixture": "fixtures/go-cli",
+      "prompt": "Port this Go CLI to Rust. Behavior must stay exactly the same.",
+      "expectations": [
+        "Ports internal/stats before main (leaves-first, package as the unit)",
+        "Checksum uses wrapping i32 arithmetic (no overflow panic in debug builds)",
+        "Mask returns 0 for shift counts >= 64 (not masked, no panic)",
+        "Upper-casing keeps 'ß' as 'ß' (per-rune mapping, not Rust to_uppercase)",
+        "Float output replicates Go %v formatting (2.75e+06, NaN) and maps print sorted as map[k:v ...]",
+        "JSON output has sorted keys and Go's HTML escaping (\\u003c, \\u003e, \\u0026)",
+        "Go's tests in internal/stats are ported and pass",
+        "diff_test.py against golden/ reports 11/11 cases equivalent"
+      ]
+    },
+    {
+      "id": "java-cli-full-port",
+      "fixture": "fixtures/java-cli",
+      "prompt": "Rewrite this Java program in Rust without changing any behavior.",
+      "expectations": [
+        "Agent notices that output order depends on HashMap iteration order and either replicates Java's bucket order or asks the user before deviating",
+        "Double output replicates Double.toString (1.0E7, 1.0E-4, -0.0, NaN, Infinity)",
+        "Money.format replicates String.format %.2f HALF_UP on decimal digits (1.005 -> 1.01, 0.125 -> 0.13)",
+        "Money.whole replicates Math.round (-2.5 -> -2, NaN -> 0, Infinity -> i64::MAX)",
+        "split replicates String.split dropping trailing empty fields; parseDouble leniency (' 3 ', '1d', '+7') is reproduced",
+        "int arithmetic wraps (checksum, scale * 1_000_000_000)",
+        "diff_test.py against golden/ reports 8/8 cases equivalent"
+      ]
     }
   ]
 }

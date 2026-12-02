@@ -154,3 +154,15 @@ OpenSSL behavior is required); `zlib` → `flate2`; `sqlite3` → `rusqlite`;
 `moment`/`dayjs`/`date-fns` → `chrono`/`jiff`; `commander`/`yargs` → `clap`;
 `prisma`/`typeorm` → `sqlx`/`sea-orm`; `ws`/`socket.io` → `tokio-tungstenite`
 (socket.io protocol: `socketioxide`); `uuid` → `uuid`; `jest`/`vitest` → `cargo test`.
+
+**Go**: `net/http`/gin/echo/chi → `axum`; `encoding/json` → `serde_json` (sorted map
+keys, HTML escaping: see `lang/go.md`); `cobra`/`flag` → `clap`; `viper` → `figment`/
+`config`; `slog`/`zap`/`logrus` → `tracing`; `database/sql`/`gorm` → `sqlx`/`sea-orm`;
+`grpc-go` → `tonic`; `regexp` → `regex` (ASCII `\d`); goroutines/channels →
+`tokio`/`crossbeam-channel`; `testify` → `assert_eq!`/`pretty_assertions`.
+
+**Java**: Spring Boot/JAX-RS → `axum`; Jackson/Gson → `serde_json`; JDBC/Hibernate →
+`sqlx`/`sea-orm`/`diesel`; SLF4J/Logback → `tracing`; Guava → `std`/`itertools`/`indexmap`;
+`BigDecimal` → `bigdecimal`; `java.time` → `jiff`/`chrono`; `java.util.regex` →
+`fancy-regex`/`regex`; picocli → `clap`; Netty → `tokio`; JUnit 5/Mockito → `rstest`/
+`mockall`; JMH → `criterion`.

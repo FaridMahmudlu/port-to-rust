@@ -1,0 +1,6 @@
+words: 6
+counts: map[NAÏVE:1 STRASSE:1 STRAßE:2 ß:1 Ÿ:1]
+mean bytes: 5.166666666666667 scaled: 5.166666666666667e+06
+checksum: 605023783
+mask: 1024
+{"NAÏVE":1,"STRASSE":1,"STRAßE":2,"ß":1,"Ÿ":1}

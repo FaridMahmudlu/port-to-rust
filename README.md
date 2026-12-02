@@ -2,8 +2,8 @@
 
 **An agent skill that ports existing projects to Rust without changing what they do.**
 
-Supported source languages: **C, C++, Python, TypeScript/JavaScript, React Native**
-(Go and Java are planned for v2).
+Supported source languages: **C, C++, Python, TypeScript/JavaScript, React Native,
+Go, Java**.
 
 Most "convert this to Rust" attempts fail quietly: floor division rounds differently,
 dictionary order changes, floats print differently, a `strtok` quirk disappears. This
@@ -41,7 +41,7 @@ skills/port-to-rust/
 │   ├── unsafe-and-ffi.md           # strangler-fig migration, C ABI, PyO3, napi-rs, UniFFI
 │   ├── crate-mapping.md            # library → crate equivalents
 │   ├── project-structure.md        # workspace layout, lints, profiles
-│   └── lang/{c,cpp,python,typescript,react-native}.md
+│   └── lang/{c,cpp,python,typescript,react-native,go,java}.md
 ├── scripts/
 │   ├── analyze_project.py          # inventory + dependency graph + porting order
 │   ├── diff_test.py                # original vs Rust: stdout/stderr/exit code

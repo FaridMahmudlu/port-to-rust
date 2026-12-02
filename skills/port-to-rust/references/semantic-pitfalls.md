@@ -31,17 +31,19 @@ to the source language before declaring a module equivalent.
 | JS `number` | IEEE-754 `f64`; integers exact only to 2^53 | `f64`, or `i64` if all values are proven integral and < 2^53 |
 | JS bitwise ops | Operands converted to **i32** | `(x as i64 as i32)` semantics; `>>>` → cast to `u32` |
 | JS `BigInt` | Arbitrary precision | `num-bigint` |
+| Go / Java integer overflow | Wraps silently (defined) | `wrapping_*` or `Wrapping<T>` |
 
 Division and remainder:
-- C/C++/Rust/JS: integer division truncates toward zero; `%` takes the sign of the dividend.
+- C/C++/Rust/JS/Go/Java: integer division truncates toward zero; `%` takes the sign of the dividend.
 - **Python `//` floors and `%` takes the sign of the divisor.** `-7 // 2 == -4`,
   `-7 % 2 == 1`. Use `i64::div_euclid` / `rem_euclid` only for positive divisors;
   in general implement floor division explicitly.
 - Division by zero: C UB, Python raises `ZeroDivisionError`, JS gives `Infinity`/`NaN`,
   Rust integer panics. Map to the original's behavior explicitly.
 
-Shifts: shifting by ≥ bit width is UB in C, masked in JS (`x << 33 == x << 1`),
-panics in debug Rust. Use `wrapping_shl` to match masking behavior.
+Shifts: shifting by ≥ bit width is UB in C, masked in JS and Java (`x << 33 == x << 1`),
+**zero** in Go (`1 << 64 == 0`), panics in debug Rust. Use `wrapping_shl` to match
+masking, `checked_shl(n).unwrap_or(0)` to match Go.
 
 Casts: `as` in Rust saturates float→int and truncates int→int. C float→int out of range
 is UB; JS `|0` wraps modulo 2^32. Replicate deliberately.
@@ -76,6 +78,8 @@ is UB; JS `|0` wraps modulo 2^32. Replicate deliberately.
 | C/C++ `char*`/`std::string` | Bytes (any encoding) | Bytes |
 | Python 3 `str` | Unicode code points | Code points |
 | JS/TS `string` | UTF-16 code units | UTF-16 units |
+| Java `String` | UTF-16 code units | UTF-16 units |
+| Go `string` | Bytes (usually UTF-8, not guaranteed) | Bytes |
 | Rust `String`/`&str` | UTF-8 (guaranteed valid) | Bytes |
 
 - `len()`/`.length` differ: `"é"` may be 1 or 2 code points; `"😀".length == 2` in JS.

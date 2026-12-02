@@ -1,0 +1,6 @@
+words: 4
+counts: map[&:1 <B>:2 X:1]
+mean bytes: 2 scaled: 2e+06
+checksum: 1655868526
+mask: 1
+{"\u0026":1,"\u003cB\u003e":2,"X":1}

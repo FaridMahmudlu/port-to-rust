@@ -1,0 +1,6 @@
+words: 2
+counts: map[X:1 Y:1]
+mean bytes: 1 scaled: 1e+06
+checksum: 116433
+mask: 0
+{"X":1,"Y":1}

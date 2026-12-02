@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.2.0
+- **Go and Java support.** New guides `lang/go.md` and `lang/java.md`: type mapping,
+  zero values/nil and slice aliasing, errors/panic/defer, goroutines and channels,
+  exceptions, null and boxed equality, numeric semantics, `fmt`/`encoding/json` and
+  `Double.toString`/`String.format` rules, `HashMap` order, locale, frameworks, testing,
+  and incremental migration through cgo, JNI, and the FFM API. Every behavior claim was
+  checked against Go 1.24 and OpenJDK 21.
+- Semantic pitfalls, crate mapping, and FFI references now cover Go and Java.
+- `analyze_project.py`:
+  - Go modules and packages (`go.mod`, import paths, package = porting unit).
+  - Java packages, imports, and implicit same-package dependencies.
+  - Dependencies from `go.mod`, `pom.xml`, and Gradle.
+  - Go and Java risk markers and JMH benchmark detection.
+  - Fixed: `com/example/...` package paths were treated as example code.
+- Eval fixtures `go-cli` (11 goldens) and `java-cli` (8 goldens), recorded from the real
+  toolchains, with eval prompts and CI checks.
+- Release workflow: GitHub releases are created from this changelog.
+
 ## 1.1.0
 - Case studies on real projects: vercel/ms (TypeScript), benhoyt/inih (C),
   python-semver (Python via PyO3), with plans, logs, harnesses, and Rust code.

@@ -2,7 +2,7 @@
 
 Contributions are welcome, especially:
 - new entries in `references/semantic-pitfalls.md` (with a minimal reproducing example)
-- new language guides (Go and Java are planned for v2)
+- new language guides (Kotlin, C#, Swift, and others)
 - new eval fixtures with known traps and recorded goldens
 - improvements to the scripts (keep them dependency-free)
 

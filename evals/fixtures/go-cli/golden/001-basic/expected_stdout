@@ -1,0 +1,6 @@
+words: 4
+counts: map[A:2 QUICK:1 TEST:1]
+mean bytes: 2.75 scaled: 2.75e+06
+checksum: 864866117
+mask: 8
+{"A":2,"QUICK":1,"TEST":1}

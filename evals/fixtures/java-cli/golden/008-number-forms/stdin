@@ -1,0 +1,8 @@
+a,0x10
+b,1_000
+c,+7
+d,-0
+e,NaN
+f,Infinity
+g,1d
+h,.5

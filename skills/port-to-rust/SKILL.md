@@ -1,10 +1,10 @@
 ---
 name: port-to-rust
-description: Port an existing codebase written in C, C++, Python, TypeScript/JavaScript, or React Native to Rust with provably identical behavior. Use when the user asks to migrate, port, rewrite, convert, or translate a project, module, library, CLI, or service into Rust, or to move performance- or safety-critical logic into a Rust core (including via FFI, PyO3, napi-rs, WASM, or UniFFI). Enforces a test-first, module-by-module workflow with behavior capture, differential testing against the original, unsafe auditing, and quality gates, so no functionality is changed.
+description: Port an existing codebase written in C, C++, Python, TypeScript/JavaScript, React Native, Go, or Java to Rust with provably identical behavior. Use when the user asks to migrate, port, rewrite, convert, or translate a project, module, library, CLI, or service into Rust, or to move performance- or safety-critical logic into a Rust core (including via FFI, PyO3, napi-rs, WASM, UniFFI, cgo, or JNI). Enforces a test-first, module-by-module workflow with behavior capture, differential testing against the original, unsafe auditing, and quality gates, so no functionality is changed.
 license: MIT
 metadata:
-  version: "1.1.0"
-  languages: "c, cpp, python, typescript, javascript, react-native"
+  version: "1.2.0"
+  languages: "c, cpp, python, typescript, javascript, react-native, go, java"
 ---
 
 # Port to Rust
@@ -60,6 +60,8 @@ Full step-by-step instructions: [references/workflow.md](references/workflow.md)
   - Python → [references/lang/python.md](references/lang/python.md)
   - TypeScript / JavaScript → [references/lang/typescript.md](references/lang/typescript.md)
   - React Native → [references/lang/react-native.md](references/lang/react-native.md)
+  - Go → [references/lang/go.md](references/lang/go.md)
+  - Java → [references/lang/java.md](references/lang/java.md)
 - Always read [references/semantic-pitfalls.md](references/semantic-pitfalls.md). Most
   failed ports break on something listed there.
 
