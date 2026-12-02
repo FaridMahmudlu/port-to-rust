@@ -1,0 +1,36 @@
+[package]
+name = "ms"
+version = "4.0.0"          # same version as the ported package
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"            # same license as vercel/ms
+description = "Rust port of vercel/ms: millisecond conversion utility with identical behavior"
+publish = false
+
+[dependencies]
+
+[dev-dependencies]
+proptest = "1"
+# reference implementation of the original regex, used to prove the hand-written recognizer
+regex = { version = "1", default-features = false, features = ["std", "perf"] }
+
+[[bin]]
+name = "ms-oracle"
+path = "src/bin/ms_oracle.rs"
+required-features = ["oracle"]
+
+[features]
+oracle = ["dep:serde_json"]
+
+[dependencies.serde_json]
+version = "1"
+optional = true
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

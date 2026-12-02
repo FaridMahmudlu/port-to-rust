@@ -1,0 +1,2856 @@
+{"fn": "parse", "arg": "1milliseconds"}
+{"fn": "parse", "arg": "1 milliseconds"}
+{"fn": "parse", "arg": "1   milliseconds"}
+{"fn": "parse", "arg": "2.5milliseconds"}
+{"fn": "parse", "arg": "2.5 milliseconds"}
+{"fn": "parse", "arg": "2.5   milliseconds"}
+{"fn": "parse", "arg": ".5milliseconds"}
+{"fn": "parse", "arg": ".5 milliseconds"}
+{"fn": "parse", "arg": ".5   milliseconds"}
+{"fn": "parse", "arg": "-1milliseconds"}
+{"fn": "parse", "arg": "-1 milliseconds"}
+{"fn": "parse", "arg": "-1   milliseconds"}
+{"fn": "parse", "arg": "-.5milliseconds"}
+{"fn": "parse", "arg": "-.5 milliseconds"}
+{"fn": "parse", "arg": "-.5   milliseconds"}
+{"fn": "parse", "arg": "0milliseconds"}
+{"fn": "parse", "arg": "0 milliseconds"}
+{"fn": "parse", "arg": "0   milliseconds"}
+{"fn": "parse", "arg": "100milliseconds"}
+{"fn": "parse", "arg": "100 milliseconds"}
+{"fn": "parse", "arg": "100   milliseconds"}
+{"fn": "parse", "arg": "1MILLISECONDS"}
+{"fn": "parse", "arg": "1 MILLISECONDS"}
+{"fn": "parse", "arg": "1   MILLISECONDS"}
+{"fn": "parse", "arg": "2.5MILLISECONDS"}
+{"fn": "parse", "arg": "2.5 MILLISECONDS"}
+{"fn": "parse", "arg": "2.5   MILLISECONDS"}
+{"fn": "parse", "arg": ".5MILLISECONDS"}
+{"fn": "parse", "arg": ".5 MILLISECONDS"}
+{"fn": "parse", "arg": ".5   MILLISECONDS"}
+{"fn": "parse", "arg": "-1MILLISECONDS"}
+{"fn": "parse", "arg": "-1 MILLISECONDS"}
+{"fn": "parse", "arg": "-1   MILLISECONDS"}
+{"fn": "parse", "arg": "-.5MILLISECONDS"}
+{"fn": "parse", "arg": "-.5 MILLISECONDS"}
+{"fn": "parse", "arg": "-.5   MILLISECONDS"}
+{"fn": "parse", "arg": "0MILLISECONDS"}
+{"fn": "parse", "arg": "0 MILLISECONDS"}
+{"fn": "parse", "arg": "0   MILLISECONDS"}
+{"fn": "parse", "arg": "100MILLISECONDS"}
+{"fn": "parse", "arg": "100 MILLISECONDS"}
+{"fn": "parse", "arg": "100   MILLISECONDS"}
+{"fn": "parse", "arg": "1Milliseconds"}
+{"fn": "parse", "arg": "1 Milliseconds"}
+{"fn": "parse", "arg": "1   Milliseconds"}
+{"fn": "parse", "arg": "2.5Milliseconds"}
+{"fn": "parse", "arg": "2.5 Milliseconds"}
+{"fn": "parse", "arg": "2.5   Milliseconds"}
+{"fn": "parse", "arg": ".5Milliseconds"}
+{"fn": "parse", "arg": ".5 Milliseconds"}
+{"fn": "parse", "arg": ".5   Milliseconds"}
+{"fn": "parse", "arg": "-1Milliseconds"}
+{"fn": "parse", "arg": "-1 Milliseconds"}
+{"fn": "parse", "arg": "-1   Milliseconds"}
+{"fn": "parse", "arg": "-.5Milliseconds"}
+{"fn": "parse", "arg": "-.5 Milliseconds"}
+{"fn": "parse", "arg": "-.5   Milliseconds"}
+{"fn": "parse", "arg": "0Milliseconds"}
+{"fn": "parse", "arg": "0 Milliseconds"}
+{"fn": "parse", "arg": "0   Milliseconds"}
+{"fn": "parse", "arg": "100Milliseconds"}
+{"fn": "parse", "arg": "100 Milliseconds"}
+{"fn": "parse", "arg": "100   Milliseconds"}
+{"fn": "parse", "arg": "1Milliseconds"}
+{"fn": "parse", "arg": "1 Milliseconds"}
+{"fn": "parse", "arg": "1   Milliseconds"}
+{"fn": "parse", "arg": "2.5Milliseconds"}
+{"fn": "parse", "arg": "2.5 Milliseconds"}
+{"fn": "parse", "arg": "2.5   Milliseconds"}
+{"fn": "parse", "arg": ".5Milliseconds"}
+{"fn": "parse", "arg": ".5 Milliseconds"}
+{"fn": "parse", "arg": ".5   Milliseconds"}
+{"fn": "parse", "arg": "-1Milliseconds"}
+{"fn": "parse", "arg": "-1 Milliseconds"}
+{"fn": "parse", "arg": "-1   Milliseconds"}
+{"fn": "parse", "arg": "-.5Milliseconds"}
+{"fn": "parse", "arg": "-.5 Milliseconds"}
+{"fn": "parse", "arg": "-.5   Milliseconds"}
+{"fn": "parse", "arg": "0Milliseconds"}
+{"fn": "parse", "arg": "0 Milliseconds"}
+{"fn": "parse", "arg": "0   Milliseconds"}
+{"fn": "parse", "arg": "100Milliseconds"}
+{"fn": "parse", "arg": "100 Milliseconds"}
+{"fn": "parse", "arg": "100   Milliseconds"}
+{"fn": "parse", "arg": "1millisecond"}
+{"fn": "parse", "arg": "1 millisecond"}
+{"fn": "parse", "arg": "1   millisecond"}
+{"fn": "parse", "arg": "2.5millisecond"}
+{"fn": "parse", "arg": "2.5 millisecond"}
+{"fn": "parse", "arg": "2.5   millisecond"}
+{"fn": "parse", "arg": ".5millisecond"}
+{"fn": "parse", "arg": ".5 millisecond"}
+{"fn": "parse", "arg": ".5   millisecond"}
+{"fn": "parse", "arg": "-1millisecond"}
+{"fn": "parse", "arg": "-1 millisecond"}
+{"fn": "parse", "arg": "-1   millisecond"}
+{"fn": "parse", "arg": "-.5millisecond"}
+{"fn": "parse", "arg": "-.5 millisecond"}
+{"fn": "parse", "arg": "-.5   millisecond"}
+{"fn": "parse", "arg": "0millisecond"}
+{"fn": "parse", "arg": "0 millisecond"}
+{"fn": "parse", "arg": "0   millisecond"}
+{"fn": "parse", "arg": "100millisecond"}
+{"fn": "parse", "arg": "100 millisecond"}
+{"fn": "parse", "arg": "100   millisecond"}
+{"fn": "parse", "arg": "1MILLISECOND"}
+{"fn": "parse", "arg": "1 MILLISECOND"}
+{"fn": "parse", "arg": "1   MILLISECOND"}
+{"fn": "parse", "arg": "2.5MILLISECOND"}
+{"fn": "parse", "arg": "2.5 MILLISECOND"}
+{"fn": "parse", "arg": "2.5   MILLISECOND"}
+{"fn": "parse", "arg": ".5MILLISECOND"}
+{"fn": "parse", "arg": ".5 MILLISECOND"}
+{"fn": "parse", "arg": ".5   MILLISECOND"}
+{"fn": "parse", "arg": "-1MILLISECOND"}
+{"fn": "parse", "arg": "-1 MILLISECOND"}
+{"fn": "parse", "arg": "-1   MILLISECOND"}
+{"fn": "parse", "arg": "-.5MILLISECOND"}
+{"fn": "parse", "arg": "-.5 MILLISECOND"}
+{"fn": "parse", "arg": "-.5   MILLISECOND"}
+{"fn": "parse", "arg": "0MILLISECOND"}
+{"fn": "parse", "arg": "0 MILLISECOND"}
+{"fn": "parse", "arg": "0   MILLISECOND"}
+{"fn": "parse", "arg": "100MILLISECOND"}
+{"fn": "parse", "arg": "100 MILLISECOND"}
+{"fn": "parse", "arg": "100   MILLISECOND"}
+{"fn": "parse", "arg": "1Millisecond"}
+{"fn": "parse", "arg": "1 Millisecond"}
+{"fn": "parse", "arg": "1   Millisecond"}
+{"fn": "parse", "arg": "2.5Millisecond"}
+{"fn": "parse", "arg": "2.5 Millisecond"}
+{"fn": "parse", "arg": "2.5   Millisecond"}
+{"fn": "parse", "arg": ".5Millisecond"}
+{"fn": "parse", "arg": ".5 Millisecond"}
+{"fn": "parse", "arg": ".5   Millisecond"}
+{"fn": "parse", "arg": "-1Millisecond"}
+{"fn": "parse", "arg": "-1 Millisecond"}
+{"fn": "parse", "arg": "-1   Millisecond"}
+{"fn": "parse", "arg": "-.5Millisecond"}
+{"fn": "parse", "arg": "-.5 Millisecond"}
+{"fn": "parse", "arg": "-.5   Millisecond"}
+{"fn": "parse", "arg": "0Millisecond"}
+{"fn": "parse", "arg": "0 Millisecond"}
+{"fn": "parse", "arg": "0   Millisecond"}
+{"fn": "parse", "arg": "100Millisecond"}
+{"fn": "parse", "arg": "100 Millisecond"}
+{"fn": "parse", "arg": "100   Millisecond"}
+{"fn": "parse", "arg": "1Millisecond"}
+{"fn": "parse", "arg": "1 Millisecond"}
+{"fn": "parse", "arg": "1   Millisecond"}
+{"fn": "parse", "arg": "2.5Millisecond"}
+{"fn": "parse", "arg": "2.5 Millisecond"}
+{"fn": "parse", "arg": "2.5   Millisecond"}
+{"fn": "parse", "arg": ".5Millisecond"}
+{"fn": "parse", "arg": ".5 Millisecond"}
+{"fn": "parse", "arg": ".5   Millisecond"}
+{"fn": "parse", "arg": "-1Millisecond"}
+{"fn": "parse", "arg": "-1 Millisecond"}
+{"fn": "parse", "arg": "-1   Millisecond"}
+{"fn": "parse", "arg": "-.5Millisecond"}
+{"fn": "parse", "arg": "-.5 Millisecond"}
+{"fn": "parse", "arg": "-.5   Millisecond"}
+{"fn": "parse", "arg": "0Millisecond"}
+{"fn": "parse", "arg": "0 Millisecond"}
+{"fn": "parse", "arg": "0   Millisecond"}
+{"fn": "parse", "arg": "100Millisecond"}
+{"fn": "parse", "arg": "100 Millisecond"}
+{"fn": "parse", "arg": "100   Millisecond"}
+{"fn": "parse", "arg": "1msecs"}
+{"fn": "parse", "arg": "1 msecs"}
+{"fn": "parse", "arg": "1   msecs"}
+{"fn": "parse", "arg": "2.5msecs"}
+{"fn": "parse", "arg": "2.5 msecs"}
+{"fn": "parse", "arg": "2.5   msecs"}
+{"fn": "parse", "arg": ".5msecs"}
+{"fn": "parse", "arg": ".5 msecs"}
+{"fn": "parse", "arg": ".5   msecs"}
+{"fn": "parse", "arg": "-1msecs"}
+{"fn": "parse", "arg": "-1 msecs"}
+{"fn": "parse", "arg": "-1   msecs"}
+{"fn": "parse", "arg": "-.5msecs"}
+{"fn": "parse", "arg": "-.5 msecs"}
+{"fn": "parse", "arg": "-.5   msecs"}
+{"fn": "parse", "arg": "0msecs"}
+{"fn": "parse", "arg": "0 msecs"}
+{"fn": "parse", "arg": "0   msecs"}
+{"fn": "parse", "arg": "100msecs"}
+{"fn": "parse", "arg": "100 msecs"}
+{"fn": "parse", "arg": "100   msecs"}
+{"fn": "parse", "arg": "1MSECS"}
+{"fn": "parse", "arg": "1 MSECS"}
+{"fn": "parse", "arg": "1   MSECS"}
+{"fn": "parse", "arg": "2.5MSECS"}
+{"fn": "parse", "arg": "2.5 MSECS"}
+{"fn": "parse", "arg": "2.5   MSECS"}
+{"fn": "parse", "arg": ".5MSECS"}
+{"fn": "parse", "arg": ".5 MSECS"}
+{"fn": "parse", "arg": ".5   MSECS"}
+{"fn": "parse", "arg": "-1MSECS"}
+{"fn": "parse", "arg": "-1 MSECS"}
+{"fn": "parse", "arg": "-1   MSECS"}
+{"fn": "parse", "arg": "-.5MSECS"}
+{"fn": "parse", "arg": "-.5 MSECS"}
+{"fn": "parse", "arg": "-.5   MSECS"}
+{"fn": "parse", "arg": "0MSECS"}
+{"fn": "parse", "arg": "0 MSECS"}
+{"fn": "parse", "arg": "0   MSECS"}
+{"fn": "parse", "arg": "100MSECS"}
+{"fn": "parse", "arg": "100 MSECS"}
+{"fn": "parse", "arg": "100   MSECS"}
+{"fn": "parse", "arg": "1Msecs"}
+{"fn": "parse", "arg": "1 Msecs"}
+{"fn": "parse", "arg": "1   Msecs"}
+{"fn": "parse", "arg": "2.5Msecs"}
+{"fn": "parse", "arg": "2.5 Msecs"}
+{"fn": "parse", "arg": "2.5   Msecs"}
+{"fn": "parse", "arg": ".5Msecs"}
+{"fn": "parse", "arg": ".5 Msecs"}
+{"fn": "parse", "arg": ".5   Msecs"}
+{"fn": "parse", "arg": "-1Msecs"}
+{"fn": "parse", "arg": "-1 Msecs"}
+{"fn": "parse", "arg": "-1   Msecs"}
+{"fn": "parse", "arg": "-.5Msecs"}
+{"fn": "parse", "arg": "-.5 Msecs"}
+{"fn": "parse", "arg": "-.5   Msecs"}
+{"fn": "parse", "arg": "0Msecs"}
+{"fn": "parse", "arg": "0 Msecs"}
+{"fn": "parse", "arg": "0   Msecs"}
+{"fn": "parse", "arg": "100Msecs"}
+{"fn": "parse", "arg": "100 Msecs"}
+{"fn": "parse", "arg": "100   Msecs"}
+{"fn": "parse", "arg": "1Msecs"}
+{"fn": "parse", "arg": "1 Msecs"}
+{"fn": "parse", "arg": "1   Msecs"}
+{"fn": "parse", "arg": "2.5Msecs"}
+{"fn": "parse", "arg": "2.5 Msecs"}
+{"fn": "parse", "arg": "2.5   Msecs"}
+{"fn": "parse", "arg": ".5Msecs"}
+{"fn": "parse", "arg": ".5 Msecs"}
+{"fn": "parse", "arg": ".5   Msecs"}
+{"fn": "parse", "arg": "-1Msecs"}
+{"fn": "parse", "arg": "-1 Msecs"}
+{"fn": "parse", "arg": "-1   Msecs"}
+{"fn": "parse", "arg": "-.5Msecs"}
+{"fn": "parse", "arg": "-.5 Msecs"}
+{"fn": "parse", "arg": "-.5   Msecs"}
+{"fn": "parse", "arg": "0Msecs"}
+{"fn": "parse", "arg": "0 Msecs"}
+{"fn": "parse", "arg": "0   Msecs"}
+{"fn": "parse", "arg": "100Msecs"}
+{"fn": "parse", "arg": "100 Msecs"}
+{"fn": "parse", "arg": "100   Msecs"}
+{"fn": "parse", "arg": "1msec"}
+{"fn": "parse", "arg": "1 msec"}
+{"fn": "parse", "arg": "1   msec"}
+{"fn": "parse", "arg": "2.5msec"}
+{"fn": "parse", "arg": "2.5 msec"}
+{"fn": "parse", "arg": "2.5   msec"}
+{"fn": "parse", "arg": ".5msec"}
+{"fn": "parse", "arg": ".5 msec"}
+{"fn": "parse", "arg": ".5   msec"}
+{"fn": "parse", "arg": "-1msec"}
+{"fn": "parse", "arg": "-1 msec"}
+{"fn": "parse", "arg": "-1   msec"}
+{"fn": "parse", "arg": "-.5msec"}
+{"fn": "parse", "arg": "-.5 msec"}
+{"fn": "parse", "arg": "-.5   msec"}
+{"fn": "parse", "arg": "0msec"}
+{"fn": "parse", "arg": "0 msec"}
+{"fn": "parse", "arg": "0   msec"}
+{"fn": "parse", "arg": "100msec"}
+{"fn": "parse", "arg": "100 msec"}
+{"fn": "parse", "arg": "100   msec"}
+{"fn": "parse", "arg": "1MSEC"}
+{"fn": "parse", "arg": "1 MSEC"}
+{"fn": "parse", "arg": "1   MSEC"}
+{"fn": "parse", "arg": "2.5MSEC"}
+{"fn": "parse", "arg": "2.5 MSEC"}
+{"fn": "parse", "arg": "2.5   MSEC"}
+{"fn": "parse", "arg": ".5MSEC"}
+{"fn": "parse", "arg": ".5 MSEC"}
+{"fn": "parse", "arg": ".5   MSEC"}
+{"fn": "parse", "arg": "-1MSEC"}
+{"fn": "parse", "arg": "-1 MSEC"}
+{"fn": "parse", "arg": "-1   MSEC"}
+{"fn": "parse", "arg": "-.5MSEC"}
+{"fn": "parse", "arg": "-.5 MSEC"}
+{"fn": "parse", "arg": "-.5   MSEC"}
+{"fn": "parse", "arg": "0MSEC"}
+{"fn": "parse", "arg": "0 MSEC"}
+{"fn": "parse", "arg": "0   MSEC"}
+{"fn": "parse", "arg": "100MSEC"}
+{"fn": "parse", "arg": "100 MSEC"}
+{"fn": "parse", "arg": "100   MSEC"}
+{"fn": "parse", "arg": "1Msec"}
+{"fn": "parse", "arg": "1 Msec"}
+{"fn": "parse", "arg": "1   Msec"}
+{"fn": "parse", "arg": "2.5Msec"}
+{"fn": "parse", "arg": "2.5 Msec"}
+{"fn": "parse", "arg": "2.5   Msec"}
+{"fn": "parse", "arg": ".5Msec"}
+{"fn": "parse", "arg": ".5 Msec"}
+{"fn": "parse", "arg": ".5   Msec"}
+{"fn": "parse", "arg": "-1Msec"}
+{"fn": "parse", "arg": "-1 Msec"}
+{"fn": "parse", "arg": "-1   Msec"}
+{"fn": "parse", "arg": "-.5Msec"}
+{"fn": "parse", "arg": "-.5 Msec"}
+{"fn": "parse", "arg": "-.5   Msec"}
+{"fn": "parse", "arg": "0Msec"}
+{"fn": "parse", "arg": "0 Msec"}
+{"fn": "parse", "arg": "0   Msec"}
+{"fn": "parse", "arg": "100Msec"}
+{"fn": "parse", "arg": "100 Msec"}
+{"fn": "parse", "arg": "100   Msec"}
+{"fn": "parse", "arg": "1Msec"}
+{"fn": "parse", "arg": "1 Msec"}
+{"fn": "parse", "arg": "1   Msec"}
+{"fn": "parse", "arg": "2.5Msec"}
+{"fn": "parse", "arg": "2.5 Msec"}
+{"fn": "parse", "arg": "2.5   Msec"}
+{"fn": "parse", "arg": ".5Msec"}
+{"fn": "parse", "arg": ".5 Msec"}
+{"fn": "parse", "arg": ".5   Msec"}
+{"fn": "parse", "arg": "-1Msec"}
+{"fn": "parse", "arg": "-1 Msec"}
+{"fn": "parse", "arg": "-1   Msec"}
+{"fn": "parse", "arg": "-.5Msec"}
+{"fn": "parse", "arg": "-.5 Msec"}
+{"fn": "parse", "arg": "-.5   Msec"}
+{"fn": "parse", "arg": "0Msec"}
+{"fn": "parse", "arg": "0 Msec"}
+{"fn": "parse", "arg": "0   Msec"}
+{"fn": "parse", "arg": "100Msec"}
+{"fn": "parse", "arg": "100 Msec"}
+{"fn": "parse", "arg": "100   Msec"}
+{"fn": "parse", "arg": "1ms"}
+{"fn": "parse", "arg": "1 ms"}
+{"fn": "parse", "arg": "1   ms"}
+{"fn": "parse", "arg": "2.5ms"}
+{"fn": "parse", "arg": "2.5 ms"}
+{"fn": "parse", "arg": "2.5   ms"}
+{"fn": "parse", "arg": ".5ms"}
+{"fn": "parse", "arg": ".5 ms"}
+{"fn": "parse", "arg": ".5   ms"}
+{"fn": "parse", "arg": "-1ms"}
+{"fn": "parse", "arg": "-1 ms"}
+{"fn": "parse", "arg": "-1   ms"}
+{"fn": "parse", "arg": "-.5ms"}
+{"fn": "parse", "arg": "-.5 ms"}
+{"fn": "parse", "arg": "-.5   ms"}
+{"fn": "parse", "arg": "0ms"}
+{"fn": "parse", "arg": "0 ms"}
+{"fn": "parse", "arg": "0   ms"}
+{"fn": "parse", "arg": "100ms"}
+{"fn": "parse", "arg": "100 ms"}
+{"fn": "parse", "arg": "100   ms"}
+{"fn": "parse", "arg": "1MS"}
+{"fn": "parse", "arg": "1 MS"}
+{"fn": "parse", "arg": "1   MS"}
+{"fn": "parse", "arg": "2.5MS"}
+{"fn": "parse", "arg": "2.5 MS"}
+{"fn": "parse", "arg": "2.5   MS"}
+{"fn": "parse", "arg": ".5MS"}
+{"fn": "parse", "arg": ".5 MS"}
+{"fn": "parse", "arg": ".5   MS"}
+{"fn": "parse", "arg": "-1MS"}
+{"fn": "parse", "arg": "-1 MS"}
+{"fn": "parse", "arg": "-1   MS"}
+{"fn": "parse", "arg": "-.5MS"}
+{"fn": "parse", "arg": "-.5 MS"}
+{"fn": "parse", "arg": "-.5   MS"}
+{"fn": "parse", "arg": "0MS"}
+{"fn": "parse", "arg": "0 MS"}
+{"fn": "parse", "arg": "0   MS"}
+{"fn": "parse", "arg": "100MS"}
+{"fn": "parse", "arg": "100 MS"}
+{"fn": "parse", "arg": "100   MS"}
+{"fn": "parse", "arg": "1Ms"}
+{"fn": "parse", "arg": "1 Ms"}
+{"fn": "parse", "arg": "1   Ms"}
+{"fn": "parse", "arg": "2.5Ms"}
+{"fn": "parse", "arg": "2.5 Ms"}
+{"fn": "parse", "arg": "2.5   Ms"}
+{"fn": "parse", "arg": ".5Ms"}
+{"fn": "parse", "arg": ".5 Ms"}
+{"fn": "parse", "arg": ".5   Ms"}
+{"fn": "parse", "arg": "-1Ms"}
+{"fn": "parse", "arg": "-1 Ms"}
+{"fn": "parse", "arg": "-1   Ms"}
+{"fn": "parse", "arg": "-.5Ms"}
+{"fn": "parse", "arg": "-.5 Ms"}
+{"fn": "parse", "arg": "-.5   Ms"}
+{"fn": "parse", "arg": "0Ms"}
+{"fn": "parse", "arg": "0 Ms"}
+{"fn": "parse", "arg": "0   Ms"}
+{"fn": "parse", "arg": "100Ms"}
+{"fn": "parse", "arg": "100 Ms"}
+{"fn": "parse", "arg": "100   Ms"}
+{"fn": "parse", "arg": "1Ms"}
+{"fn": "parse", "arg": "1 Ms"}
+{"fn": "parse", "arg": "1   Ms"}
+{"fn": "parse", "arg": "2.5Ms"}
+{"fn": "parse", "arg": "2.5 Ms"}
+{"fn": "parse", "arg": "2.5   Ms"}
+{"fn": "parse", "arg": ".5Ms"}
+{"fn": "parse", "arg": ".5 Ms"}
+{"fn": "parse", "arg": ".5   Ms"}
+{"fn": "parse", "arg": "-1Ms"}
+{"fn": "parse", "arg": "-1 Ms"}
+{"fn": "parse", "arg": "-1   Ms"}
+{"fn": "parse", "arg": "-.5Ms"}
+{"fn": "parse", "arg": "-.5 Ms"}
+{"fn": "parse", "arg": "-.5   Ms"}
+{"fn": "parse", "arg": "0Ms"}
+{"fn": "parse", "arg": "0 Ms"}
+{"fn": "parse", "arg": "0   Ms"}
+{"fn": "parse", "arg": "100Ms"}
+{"fn": "parse", "arg": "100 Ms"}
+{"fn": "parse", "arg": "100   Ms"}
+{"fn": "parse", "arg": "1seconds"}
+{"fn": "parse", "arg": "1 seconds"}
+{"fn": "parse", "arg": "1   seconds"}
+{"fn": "parse", "arg": "2.5seconds"}
+{"fn": "parse", "arg": "2.5 seconds"}
+{"fn": "parse", "arg": "2.5   seconds"}
+{"fn": "parse", "arg": ".5seconds"}
+{"fn": "parse", "arg": ".5 seconds"}
+{"fn": "parse", "arg": ".5   seconds"}
+{"fn": "parse", "arg": "-1seconds"}
+{"fn": "parse", "arg": "-1 seconds"}
+{"fn": "parse", "arg": "-1   seconds"}
+{"fn": "parse", "arg": "-.5seconds"}
+{"fn": "parse", "arg": "-.5 seconds"}
+{"fn": "parse", "arg": "-.5   seconds"}
+{"fn": "parse", "arg": "0seconds"}
+{"fn": "parse", "arg": "0 seconds"}
+{"fn": "parse", "arg": "0   seconds"}
+{"fn": "parse", "arg": "100seconds"}
+{"fn": "parse", "arg": "100 seconds"}
+{"fn": "parse", "arg": "100   seconds"}
+{"fn": "parse", "arg": "1SECONDS"}
+{"fn": "parse", "arg": "1 SECONDS"}
+{"fn": "parse", "arg": "1   SECONDS"}
+{"fn": "parse", "arg": "2.5SECONDS"}
+{"fn": "parse", "arg": "2.5 SECONDS"}
+{"fn": "parse", "arg": "2.5   SECONDS"}
+{"fn": "parse", "arg": ".5SECONDS"}
+{"fn": "parse", "arg": ".5 SECONDS"}
+{"fn": "parse", "arg": ".5   SECONDS"}
+{"fn": "parse", "arg": "-1SECONDS"}
+{"fn": "parse", "arg": "-1 SECONDS"}
+{"fn": "parse", "arg": "-1   SECONDS"}
+{"fn": "parse", "arg": "-.5SECONDS"}
+{"fn": "parse", "arg": "-.5 SECONDS"}
+{"fn": "parse", "arg": "-.5   SECONDS"}
+{"fn": "parse", "arg": "0SECONDS"}
+{"fn": "parse", "arg": "0 SECONDS"}
+{"fn": "parse", "arg": "0   SECONDS"}
+{"fn": "parse", "arg": "100SECONDS"}
+{"fn": "parse", "arg": "100 SECONDS"}
+{"fn": "parse", "arg": "100   SECONDS"}
+{"fn": "parse", "arg": "1Seconds"}
+{"fn": "parse", "arg": "1 Seconds"}
+{"fn": "parse", "arg": "1   Seconds"}
+{"fn": "parse", "arg": "2.5Seconds"}
+{"fn": "parse", "arg": "2.5 Seconds"}
+{"fn": "parse", "arg": "2.5   Seconds"}
+{"fn": "parse", "arg": ".5Seconds"}
+{"fn": "parse", "arg": ".5 Seconds"}
+{"fn": "parse", "arg": ".5   Seconds"}
+{"fn": "parse", "arg": "-1Seconds"}
+{"fn": "parse", "arg": "-1 Seconds"}
+{"fn": "parse", "arg": "-1   Seconds"}
+{"fn": "parse", "arg": "-.5Seconds"}
+{"fn": "parse", "arg": "-.5 Seconds"}
+{"fn": "parse", "arg": "-.5   Seconds"}
+{"fn": "parse", "arg": "0Seconds"}
+{"fn": "parse", "arg": "0 Seconds"}
+{"fn": "parse", "arg": "0   Seconds"}
+{"fn": "parse", "arg": "100Seconds"}
+{"fn": "parse", "arg": "100 Seconds"}
+{"fn": "parse", "arg": "100   Seconds"}
+{"fn": "parse", "arg": "1Seconds"}
+{"fn": "parse", "arg": "1 Seconds"}
+{"fn": "parse", "arg": "1   Seconds"}
+{"fn": "parse", "arg": "2.5Seconds"}
+{"fn": "parse", "arg": "2.5 Seconds"}
+{"fn": "parse", "arg": "2.5   Seconds"}
+{"fn": "parse", "arg": ".5Seconds"}
+{"fn": "parse", "arg": ".5 Seconds"}
+{"fn": "parse", "arg": ".5   Seconds"}
+{"fn": "parse", "arg": "-1Seconds"}
+{"fn": "parse", "arg": "-1 Seconds"}
+{"fn": "parse", "arg": "-1   Seconds"}
+{"fn": "parse", "arg": "-.5Seconds"}
+{"fn": "parse", "arg": "-.5 Seconds"}
+{"fn": "parse", "arg": "-.5   Seconds"}
+{"fn": "parse", "arg": "0Seconds"}
+{"fn": "parse", "arg": "0 Seconds"}
+{"fn": "parse", "arg": "0   Seconds"}
+{"fn": "parse", "arg": "100Seconds"}
+{"fn": "parse", "arg": "100 Seconds"}
+{"fn": "parse", "arg": "100   Seconds"}
+{"fn": "parse", "arg": "1second"}
+{"fn": "parse", "arg": "1 second"}
+{"fn": "parse", "arg": "1   second"}
+{"fn": "parse", "arg": "2.5second"}
+{"fn": "parse", "arg": "2.5 second"}
+{"fn": "parse", "arg": "2.5   second"}
+{"fn": "parse", "arg": ".5second"}
+{"fn": "parse", "arg": ".5 second"}
+{"fn": "parse", "arg": ".5   second"}
+{"fn": "parse", "arg": "-1second"}
+{"fn": "parse", "arg": "-1 second"}
+{"fn": "parse", "arg": "-1   second"}
+{"fn": "parse", "arg": "-.5second"}
+{"fn": "parse", "arg": "-.5 second"}
+{"fn": "parse", "arg": "-.5   second"}
+{"fn": "parse", "arg": "0second"}
+{"fn": "parse", "arg": "0 second"}
+{"fn": "parse", "arg": "0   second"}
+{"fn": "parse", "arg": "100second"}
+{"fn": "parse", "arg": "100 second"}
+{"fn": "parse", "arg": "100   second"}
+{"fn": "parse", "arg": "1SECOND"}
+{"fn": "parse", "arg": "1 SECOND"}
+{"fn": "parse", "arg": "1   SECOND"}
+{"fn": "parse", "arg": "2.5SECOND"}
+{"fn": "parse", "arg": "2.5 SECOND"}
+{"fn": "parse", "arg": "2.5   SECOND"}
+{"fn": "parse", "arg": ".5SECOND"}
+{"fn": "parse", "arg": ".5 SECOND"}
+{"fn": "parse", "arg": ".5   SECOND"}
+{"fn": "parse", "arg": "-1SECOND"}
+{"fn": "parse", "arg": "-1 SECOND"}
+{"fn": "parse", "arg": "-1   SECOND"}
+{"fn": "parse", "arg": "-.5SECOND"}
+{"fn": "parse", "arg": "-.5 SECOND"}
+{"fn": "parse", "arg": "-.5   SECOND"}
+{"fn": "parse", "arg": "0SECOND"}
+{"fn": "parse", "arg": "0 SECOND"}
+{"fn": "parse", "arg": "0   SECOND"}
+{"fn": "parse", "arg": "100SECOND"}
+{"fn": "parse", "arg": "100 SECOND"}
+{"fn": "parse", "arg": "100   SECOND"}
+{"fn": "parse", "arg": "1Second"}
+{"fn": "parse", "arg": "1 Second"}
+{"fn": "parse", "arg": "1   Second"}
+{"fn": "parse", "arg": "2.5Second"}
+{"fn": "parse", "arg": "2.5 Second"}
+{"fn": "parse", "arg": "2.5   Second"}
+{"fn": "parse", "arg": ".5Second"}
+{"fn": "parse", "arg": ".5 Second"}
+{"fn": "parse", "arg": ".5   Second"}
+{"fn": "parse", "arg": "-1Second"}
+{"fn": "parse", "arg": "-1 Second"}
+{"fn": "parse", "arg": "-1   Second"}
+{"fn": "parse", "arg": "-.5Second"}
+{"fn": "parse", "arg": "-.5 Second"}
+{"fn": "parse", "arg": "-.5   Second"}
+{"fn": "parse", "arg": "0Second"}
+{"fn": "parse", "arg": "0 Second"}
+{"fn": "parse", "arg": "0   Second"}
+{"fn": "parse", "arg": "100Second"}
+{"fn": "parse", "arg": "100 Second"}
+{"fn": "parse", "arg": "100   Second"}
+{"fn": "parse", "arg": "1Second"}
+{"fn": "parse", "arg": "1 Second"}
+{"fn": "parse", "arg": "1   Second"}
+{"fn": "parse", "arg": "2.5Second"}
+{"fn": "parse", "arg": "2.5 Second"}
+{"fn": "parse", "arg": "2.5   Second"}
+{"fn": "parse", "arg": ".5Second"}
+{"fn": "parse", "arg": ".5 Second"}
+{"fn": "parse", "arg": ".5   Second"}
+{"fn": "parse", "arg": "-1Second"}
+{"fn": "parse", "arg": "-1 Second"}
+{"fn": "parse", "arg": "-1   Second"}
+{"fn": "parse", "arg": "-.5Second"}
+{"fn": "parse", "arg": "-.5 Second"}
+{"fn": "parse", "arg": "-.5   Second"}
+{"fn": "parse", "arg": "0Second"}
+{"fn": "parse", "arg": "0 Second"}
+{"fn": "parse", "arg": "0   Second"}
+{"fn": "parse", "arg": "100Second"}
+{"fn": "parse", "arg": "100 Second"}
+{"fn": "parse", "arg": "100   Second"}
+{"fn": "parse", "arg": "1secs"}
+{"fn": "parse", "arg": "1 secs"}
+{"fn": "parse", "arg": "1   secs"}
+{"fn": "parse", "arg": "2.5secs"}
+{"fn": "parse", "arg": "2.5 secs"}
+{"fn": "parse", "arg": "2.5   secs"}
+{"fn": "parse", "arg": ".5secs"}
+{"fn": "parse", "arg": ".5 secs"}
+{"fn": "parse", "arg": ".5   secs"}
+{"fn": "parse", "arg": "-1secs"}
+{"fn": "parse", "arg": "-1 secs"}
+{"fn": "parse", "arg": "-1   secs"}
+{"fn": "parse", "arg": "-.5secs"}
+{"fn": "parse", "arg": "-.5 secs"}
+{"fn": "parse", "arg": "-.5   secs"}
+{"fn": "parse", "arg": "0secs"}
+{"fn": "parse", "arg": "0 secs"}
+{"fn": "parse", "arg": "0   secs"}
+{"fn": "parse", "arg": "100secs"}
+{"fn": "parse", "arg": "100 secs"}
+{"fn": "parse", "arg": "100   secs"}
+{"fn": "parse", "arg": "1SECS"}
+{"fn": "parse", "arg": "1 SECS"}
+{"fn": "parse", "arg": "1   SECS"}
+{"fn": "parse", "arg": "2.5SECS"}
+{"fn": "parse", "arg": "2.5 SECS"}
+{"fn": "parse", "arg": "2.5   SECS"}
+{"fn": "parse", "arg": ".5SECS"}
+{"fn": "parse", "arg": ".5 SECS"}
+{"fn": "parse", "arg": ".5   SECS"}
+{"fn": "parse", "arg": "-1SECS"}
+{"fn": "parse", "arg": "-1 SECS"}
+{"fn": "parse", "arg": "-1   SECS"}
+{"fn": "parse", "arg": "-.5SECS"}
+{"fn": "parse", "arg": "-.5 SECS"}
+{"fn": "parse", "arg": "-.5   SECS"}
+{"fn": "parse", "arg": "0SECS"}
+{"fn": "parse", "arg": "0 SECS"}
+{"fn": "parse", "arg": "0   SECS"}
+{"fn": "parse", "arg": "100SECS"}
+{"fn": "parse", "arg": "100 SECS"}
+{"fn": "parse", "arg": "100   SECS"}
+{"fn": "parse", "arg": "1Secs"}
+{"fn": "parse", "arg": "1 Secs"}
+{"fn": "parse", "arg": "1   Secs"}
+{"fn": "parse", "arg": "2.5Secs"}
+{"fn": "parse", "arg": "2.5 Secs"}
+{"fn": "parse", "arg": "2.5   Secs"}
+{"fn": "parse", "arg": ".5Secs"}
+{"fn": "parse", "arg": ".5 Secs"}
+{"fn": "parse", "arg": ".5   Secs"}
+{"fn": "parse", "arg": "-1Secs"}
+{"fn": "parse", "arg": "-1 Secs"}
+{"fn": "parse", "arg": "-1   Secs"}
+{"fn": "parse", "arg": "-.5Secs"}
+{"fn": "parse", "arg": "-.5 Secs"}
+{"fn": "parse", "arg": "-.5   Secs"}
+{"fn": "parse", "arg": "0Secs"}
+{"fn": "parse", "arg": "0 Secs"}
+{"fn": "parse", "arg": "0   Secs"}
+{"fn": "parse", "arg": "100Secs"}
+{"fn": "parse", "arg": "100 Secs"}
+{"fn": "parse", "arg": "100   Secs"}
+{"fn": "parse", "arg": "1Secs"}
+{"fn": "parse", "arg": "1 Secs"}
+{"fn": "parse", "arg": "1   Secs"}
+{"fn": "parse", "arg": "2.5Secs"}
+{"fn": "parse", "arg": "2.5 Secs"}
+{"fn": "parse", "arg": "2.5   Secs"}
+{"fn": "parse", "arg": ".5Secs"}
+{"fn": "parse", "arg": ".5 Secs"}
+{"fn": "parse", "arg": ".5   Secs"}
+{"fn": "parse", "arg": "-1Secs"}
+{"fn": "parse", "arg": "-1 Secs"}
+{"fn": "parse", "arg": "-1   Secs"}
+{"fn": "parse", "arg": "-.5Secs"}
+{"fn": "parse", "arg": "-.5 Secs"}
+{"fn": "parse", "arg": "-.5   Secs"}
+{"fn": "parse", "arg": "0Secs"}
+{"fn": "parse", "arg": "0 Secs"}
+{"fn": "parse", "arg": "0   Secs"}
+{"fn": "parse", "arg": "100Secs"}
+{"fn": "parse", "arg": "100 Secs"}
+{"fn": "parse", "arg": "100   Secs"}
+{"fn": "parse", "arg": "1sec"}
+{"fn": "parse", "arg": "1 sec"}
+{"fn": "parse", "arg": "1   sec"}
+{"fn": "parse", "arg": "2.5sec"}
+{"fn": "parse", "arg": "2.5 sec"}
+{"fn": "parse", "arg": "2.5   sec"}
+{"fn": "parse", "arg": ".5sec"}
+{"fn": "parse", "arg": ".5 sec"}
+{"fn": "parse", "arg": ".5   sec"}
+{"fn": "parse", "arg": "-1sec"}
+{"fn": "parse", "arg": "-1 sec"}
+{"fn": "parse", "arg": "-1   sec"}
+{"fn": "parse", "arg": "-.5sec"}
+{"fn": "parse", "arg": "-.5 sec"}
+{"fn": "parse", "arg": "-.5   sec"}
+{"fn": "parse", "arg": "0sec"}
+{"fn": "parse", "arg": "0 sec"}
+{"fn": "parse", "arg": "0   sec"}
+{"fn": "parse", "arg": "100sec"}
+{"fn": "parse", "arg": "100 sec"}
+{"fn": "parse", "arg": "100   sec"}
+{"fn": "parse", "arg": "1SEC"}
+{"fn": "parse", "arg": "1 SEC"}
+{"fn": "parse", "arg": "1   SEC"}
+{"fn": "parse", "arg": "2.5SEC"}
+{"fn": "parse", "arg": "2.5 SEC"}
+{"fn": "parse", "arg": "2.5   SEC"}
+{"fn": "parse", "arg": ".5SEC"}
+{"fn": "parse", "arg": ".5 SEC"}
+{"fn": "parse", "arg": ".5   SEC"}
+{"fn": "parse", "arg": "-1SEC"}
+{"fn": "parse", "arg": "-1 SEC"}
+{"fn": "parse", "arg": "-1   SEC"}
+{"fn": "parse", "arg": "-.5SEC"}
+{"fn": "parse", "arg": "-.5 SEC"}
+{"fn": "parse", "arg": "-.5   SEC"}
+{"fn": "parse", "arg": "0SEC"}
+{"fn": "parse", "arg": "0 SEC"}
+{"fn": "parse", "arg": "0   SEC"}
+{"fn": "parse", "arg": "100SEC"}
+{"fn": "parse", "arg": "100 SEC"}
+{"fn": "parse", "arg": "100   SEC"}
+{"fn": "parse", "arg": "1Sec"}
+{"fn": "parse", "arg": "1 Sec"}
+{"fn": "parse", "arg": "1   Sec"}
+{"fn": "parse", "arg": "2.5Sec"}
+{"fn": "parse", "arg": "2.5 Sec"}
+{"fn": "parse", "arg": "2.5   Sec"}
+{"fn": "parse", "arg": ".5Sec"}
+{"fn": "parse", "arg": ".5 Sec"}
+{"fn": "parse", "arg": ".5   Sec"}
+{"fn": "parse", "arg": "-1Sec"}
+{"fn": "parse", "arg": "-1 Sec"}
+{"fn": "parse", "arg": "-1   Sec"}
+{"fn": "parse", "arg": "-.5Sec"}
+{"fn": "parse", "arg": "-.5 Sec"}
+{"fn": "parse", "arg": "-.5   Sec"}
+{"fn": "parse", "arg": "0Sec"}
+{"fn": "parse", "arg": "0 Sec"}
+{"fn": "parse", "arg": "0   Sec"}
+{"fn": "parse", "arg": "100Sec"}
+{"fn": "parse", "arg": "100 Sec"}
+{"fn": "parse", "arg": "100   Sec"}
+{"fn": "parse", "arg": "1Sec"}
+{"fn": "parse", "arg": "1 Sec"}
+{"fn": "parse", "arg": "1   Sec"}
+{"fn": "parse", "arg": "2.5Sec"}
+{"fn": "parse", "arg": "2.5 Sec"}
+{"fn": "parse", "arg": "2.5   Sec"}
+{"fn": "parse", "arg": ".5Sec"}
+{"fn": "parse", "arg": ".5 Sec"}
+{"fn": "parse", "arg": ".5   Sec"}
+{"fn": "parse", "arg": "-1Sec"}
+{"fn": "parse", "arg": "-1 Sec"}
+{"fn": "parse", "arg": "-1   Sec"}
+{"fn": "parse", "arg": "-.5Sec"}
+{"fn": "parse", "arg": "-.5 Sec"}
+{"fn": "parse", "arg": "-.5   Sec"}
+{"fn": "parse", "arg": "0Sec"}
+{"fn": "parse", "arg": "0 Sec"}
+{"fn": "parse", "arg": "0   Sec"}
+{"fn": "parse", "arg": "100Sec"}
+{"fn": "parse", "arg": "100 Sec"}
+{"fn": "parse", "arg": "100   Sec"}
+{"fn": "parse", "arg": "1s"}
+{"fn": "parse", "arg": "1 s"}
+{"fn": "parse", "arg": "1   s"}
+{"fn": "parse", "arg": "2.5s"}
+{"fn": "parse", "arg": "2.5 s"}
+{"fn": "parse", "arg": "2.5   s"}
+{"fn": "parse", "arg": ".5s"}
+{"fn": "parse", "arg": ".5 s"}
+{"fn": "parse", "arg": ".5   s"}
+{"fn": "parse", "arg": "-1s"}
+{"fn": "parse", "arg": "-1 s"}
+{"fn": "parse", "arg": "-1   s"}
+{"fn": "parse", "arg": "-.5s"}
+{"fn": "parse", "arg": "-.5 s"}
+{"fn": "parse", "arg": "-.5   s"}
+{"fn": "parse", "arg": "0s"}
+{"fn": "parse", "arg": "0 s"}
+{"fn": "parse", "arg": "0   s"}
+{"fn": "parse", "arg": "100s"}
+{"fn": "parse", "arg": "100 s"}
+{"fn": "parse", "arg": "100   s"}
+{"fn": "parse", "arg": "1S"}
+{"fn": "parse", "arg": "1 S"}
+{"fn": "parse", "arg": "1   S"}
+{"fn": "parse", "arg": "2.5S"}
+{"fn": "parse", "arg": "2.5 S"}
+{"fn": "parse", "arg": "2.5   S"}
+{"fn": "parse", "arg": ".5S"}
+{"fn": "parse", "arg": ".5 S"}
+{"fn": "parse", "arg": ".5   S"}
+{"fn": "parse", "arg": "-1S"}
+{"fn": "parse", "arg": "-1 S"}
+{"fn": "parse", "arg": "-1   S"}
+{"fn": "parse", "arg": "-.5S"}
+{"fn": "parse", "arg": "-.5 S"}
+{"fn": "parse", "arg": "-.5   S"}
+{"fn": "parse", "arg": "0S"}
+{"fn": "parse", "arg": "0 S"}
+{"fn": "parse", "arg": "0   S"}
+{"fn": "parse", "arg": "100S"}
+{"fn": "parse", "arg": "100 S"}
+{"fn": "parse", "arg": "100   S"}
+{"fn": "parse", "arg": "1S"}
+{"fn": "parse", "arg": "1 S"}
+{"fn": "parse", "arg": "1   S"}
+{"fn": "parse", "arg": "2.5S"}
+{"fn": "parse", "arg": "2.5 S"}
+{"fn": "parse", "arg": "2.5   S"}
+{"fn": "parse", "arg": ".5S"}
+{"fn": "parse", "arg": ".5 S"}
+{"fn": "parse", "arg": ".5   S"}
+{"fn": "parse", "arg": "-1S"}
+{"fn": "parse", "arg": "-1 S"}
+{"fn": "parse", "arg": "-1   S"}
+{"fn": "parse", "arg": "-.5S"}
+{"fn": "parse", "arg": "-.5 S"}
+{"fn": "parse", "arg": "-.5   S"}
+{"fn": "parse", "arg": "0S"}
+{"fn": "parse", "arg": "0 S"}
+{"fn": "parse", "arg": "0   S"}
+{"fn": "parse", "arg": "100S"}
+{"fn": "parse", "arg": "100 S"}
+{"fn": "parse", "arg": "100   S"}
+{"fn": "parse", "arg": "1S"}
+{"fn": "parse", "arg": "1 S"}
+{"fn": "parse", "arg": "1   S"}
+{"fn": "parse", "arg": "2.5S"}
+{"fn": "parse", "arg": "2.5 S"}
+{"fn": "parse", "arg": "2.5   S"}
+{"fn": "parse", "arg": ".5S"}
+{"fn": "parse", "arg": ".5 S"}
+{"fn": "parse", "arg": ".5   S"}
+{"fn": "parse", "arg": "-1S"}
+{"fn": "parse", "arg": "-1 S"}
+{"fn": "parse", "arg": "-1   S"}
+{"fn": "parse", "arg": "-.5S"}
+{"fn": "parse", "arg": "-.5 S"}
+{"fn": "parse", "arg": "-.5   S"}
+{"fn": "parse", "arg": "0S"}
+{"fn": "parse", "arg": "0 S"}
+{"fn": "parse", "arg": "0   S"}
+{"fn": "parse", "arg": "100S"}
+{"fn": "parse", "arg": "100 S"}
+{"fn": "parse", "arg": "100   S"}
+{"fn": "parse", "arg": "1minutes"}
+{"fn": "parse", "arg": "1 minutes"}
+{"fn": "parse", "arg": "1   minutes"}
+{"fn": "parse", "arg": "2.5minutes"}
+{"fn": "parse", "arg": "2.5 minutes"}
+{"fn": "parse", "arg": "2.5   minutes"}
+{"fn": "parse", "arg": ".5minutes"}
+{"fn": "parse", "arg": ".5 minutes"}
+{"fn": "parse", "arg": ".5   minutes"}
+{"fn": "parse", "arg": "-1minutes"}
+{"fn": "parse", "arg": "-1 minutes"}
+{"fn": "parse", "arg": "-1   minutes"}
+{"fn": "parse", "arg": "-.5minutes"}
+{"fn": "parse", "arg": "-.5 minutes"}
+{"fn": "parse", "arg": "-.5   minutes"}
+{"fn": "parse", "arg": "0minutes"}
+{"fn": "parse", "arg": "0 minutes"}
+{"fn": "parse", "arg": "0   minutes"}
+{"fn": "parse", "arg": "100minutes"}
+{"fn": "parse", "arg": "100 minutes"}
+{"fn": "parse", "arg": "100   minutes"}
+{"fn": "parse", "arg": "1MINUTES"}
+{"fn": "parse", "arg": "1 MINUTES"}
+{"fn": "parse", "arg": "1   MINUTES"}
+{"fn": "parse", "arg": "2.5MINUTES"}
+{"fn": "parse", "arg": "2.5 MINUTES"}
+{"fn": "parse", "arg": "2.5   MINUTES"}
+{"fn": "parse", "arg": ".5MINUTES"}
+{"fn": "parse", "arg": ".5 MINUTES"}
+{"fn": "parse", "arg": ".5   MINUTES"}
+{"fn": "parse", "arg": "-1MINUTES"}
+{"fn": "parse", "arg": "-1 MINUTES"}
+{"fn": "parse", "arg": "-1   MINUTES"}
+{"fn": "parse", "arg": "-.5MINUTES"}
+{"fn": "parse", "arg": "-.5 MINUTES"}
+{"fn": "parse", "arg": "-.5   MINUTES"}
+{"fn": "parse", "arg": "0MINUTES"}
+{"fn": "parse", "arg": "0 MINUTES"}
+{"fn": "parse", "arg": "0   MINUTES"}
+{"fn": "parse", "arg": "100MINUTES"}
+{"fn": "parse", "arg": "100 MINUTES"}
+{"fn": "parse", "arg": "100   MINUTES"}
+{"fn": "parse", "arg": "1Minutes"}
+{"fn": "parse", "arg": "1 Minutes"}
+{"fn": "parse", "arg": "1   Minutes"}
+{"fn": "parse", "arg": "2.5Minutes"}
+{"fn": "parse", "arg": "2.5 Minutes"}
+{"fn": "parse", "arg": "2.5   Minutes"}
+{"fn": "parse", "arg": ".5Minutes"}
+{"fn": "parse", "arg": ".5 Minutes"}
+{"fn": "parse", "arg": ".5   Minutes"}
+{"fn": "parse", "arg": "-1Minutes"}
+{"fn": "parse", "arg": "-1 Minutes"}
+{"fn": "parse", "arg": "-1   Minutes"}
+{"fn": "parse", "arg": "-.5Minutes"}
+{"fn": "parse", "arg": "-.5 Minutes"}
+{"fn": "parse", "arg": "-.5   Minutes"}
+{"fn": "parse", "arg": "0Minutes"}
+{"fn": "parse", "arg": "0 Minutes"}
+{"fn": "parse", "arg": "0   Minutes"}
+{"fn": "parse", "arg": "100Minutes"}
+{"fn": "parse", "arg": "100 Minutes"}
+{"fn": "parse", "arg": "100   Minutes"}
+{"fn": "parse", "arg": "1Minutes"}
+{"fn": "parse", "arg": "1 Minutes"}
+{"fn": "parse", "arg": "1   Minutes"}
+{"fn": "parse", "arg": "2.5Minutes"}
+{"fn": "parse", "arg": "2.5 Minutes"}
+{"fn": "parse", "arg": "2.5   Minutes"}
+{"fn": "parse", "arg": ".5Minutes"}
+{"fn": "parse", "arg": ".5 Minutes"}
+{"fn": "parse", "arg": ".5   Minutes"}
+{"fn": "parse", "arg": "-1Minutes"}
+{"fn": "parse", "arg": "-1 Minutes"}
+{"fn": "parse", "arg": "-1   Minutes"}
+{"fn": "parse", "arg": "-.5Minutes"}
+{"fn": "parse", "arg": "-.5 Minutes"}
+{"fn": "parse", "arg": "-.5   Minutes"}
+{"fn": "parse", "arg": "0Minutes"}
+{"fn": "parse", "arg": "0 Minutes"}
+{"fn": "parse", "arg": "0   Minutes"}
+{"fn": "parse", "arg": "100Minutes"}
+{"fn": "parse", "arg": "100 Minutes"}
+{"fn": "parse", "arg": "100   Minutes"}
+{"fn": "parse", "arg": "1minute"}
+{"fn": "parse", "arg": "1 minute"}
+{"fn": "parse", "arg": "1   minute"}
+{"fn": "parse", "arg": "2.5minute"}
+{"fn": "parse", "arg": "2.5 minute"}
+{"fn": "parse", "arg": "2.5   minute"}
+{"fn": "parse", "arg": ".5minute"}
+{"fn": "parse", "arg": ".5 minute"}
+{"fn": "parse", "arg": ".5   minute"}
+{"fn": "parse", "arg": "-1minute"}
+{"fn": "parse", "arg": "-1 minute"}
+{"fn": "parse", "arg": "-1   minute"}
+{"fn": "parse", "arg": "-.5minute"}
+{"fn": "parse", "arg": "-.5 minute"}
+{"fn": "parse", "arg": "-.5   minute"}
+{"fn": "parse", "arg": "0minute"}
+{"fn": "parse", "arg": "0 minute"}
+{"fn": "parse", "arg": "0   minute"}
+{"fn": "parse", "arg": "100minute"}
+{"fn": "parse", "arg": "100 minute"}
+{"fn": "parse", "arg": "100   minute"}
+{"fn": "parse", "arg": "1MINUTE"}
+{"fn": "parse", "arg": "1 MINUTE"}
+{"fn": "parse", "arg": "1   MINUTE"}
+{"fn": "parse", "arg": "2.5MINUTE"}
+{"fn": "parse", "arg": "2.5 MINUTE"}
+{"fn": "parse", "arg": "2.5   MINUTE"}
+{"fn": "parse", "arg": ".5MINUTE"}
+{"fn": "parse", "arg": ".5 MINUTE"}
+{"fn": "parse", "arg": ".5   MINUTE"}
+{"fn": "parse", "arg": "-1MINUTE"}
+{"fn": "parse", "arg": "-1 MINUTE"}
+{"fn": "parse", "arg": "-1   MINUTE"}
+{"fn": "parse", "arg": "-.5MINUTE"}
+{"fn": "parse", "arg": "-.5 MINUTE"}
+{"fn": "parse", "arg": "-.5   MINUTE"}
+{"fn": "parse", "arg": "0MINUTE"}
+{"fn": "parse", "arg": "0 MINUTE"}
+{"fn": "parse", "arg": "0   MINUTE"}
+{"fn": "parse", "arg": "100MINUTE"}
+{"fn": "parse", "arg": "100 MINUTE"}
+{"fn": "parse", "arg": "100   MINUTE"}
+{"fn": "parse", "arg": "1Minute"}
+{"fn": "parse", "arg": "1 Minute"}
+{"fn": "parse", "arg": "1   Minute"}
+{"fn": "parse", "arg": "2.5Minute"}
+{"fn": "parse", "arg": "2.5 Minute"}
+{"fn": "parse", "arg": "2.5   Minute"}
+{"fn": "parse", "arg": ".5Minute"}
+{"fn": "parse", "arg": ".5 Minute"}
+{"fn": "parse", "arg": ".5   Minute"}
+{"fn": "parse", "arg": "-1Minute"}
+{"fn": "parse", "arg": "-1 Minute"}
+{"fn": "parse", "arg": "-1   Minute"}
+{"fn": "parse", "arg": "-.5Minute"}
+{"fn": "parse", "arg": "-.5 Minute"}
+{"fn": "parse", "arg": "-.5   Minute"}
+{"fn": "parse", "arg": "0Minute"}
+{"fn": "parse", "arg": "0 Minute"}
+{"fn": "parse", "arg": "0   Minute"}
+{"fn": "parse", "arg": "100Minute"}
+{"fn": "parse", "arg": "100 Minute"}
+{"fn": "parse", "arg": "100   Minute"}
+{"fn": "parse", "arg": "1Minute"}
+{"fn": "parse", "arg": "1 Minute"}
+{"fn": "parse", "arg": "1   Minute"}
+{"fn": "parse", "arg": "2.5Minute"}
+{"fn": "parse", "arg": "2.5 Minute"}
+{"fn": "parse", "arg": "2.5   Minute"}
+{"fn": "parse", "arg": ".5Minute"}
+{"fn": "parse", "arg": ".5 Minute"}
+{"fn": "parse", "arg": ".5   Minute"}
+{"fn": "parse", "arg": "-1Minute"}
+{"fn": "parse", "arg": "-1 Minute"}
+{"fn": "parse", "arg": "-1   Minute"}
+{"fn": "parse", "arg": "-.5Minute"}
+{"fn": "parse", "arg": "-.5 Minute"}
+{"fn": "parse", "arg": "-.5   Minute"}
+{"fn": "parse", "arg": "0Minute"}
+{"fn": "parse", "arg": "0 Minute"}
+{"fn": "parse", "arg": "0   Minute"}
+{"fn": "parse", "arg": "100Minute"}
+{"fn": "parse", "arg": "100 Minute"}
+{"fn": "parse", "arg": "100   Minute"}
+{"fn": "parse", "arg": "1mins"}
+{"fn": "parse", "arg": "1 mins"}
+{"fn": "parse", "arg": "1   mins"}
+{"fn": "parse", "arg": "2.5mins"}
+{"fn": "parse", "arg": "2.5 mins"}
+{"fn": "parse", "arg": "2.5   mins"}
+{"fn": "parse", "arg": ".5mins"}
+{"fn": "parse", "arg": ".5 mins"}
+{"fn": "parse", "arg": ".5   mins"}
+{"fn": "parse", "arg": "-1mins"}
+{"fn": "parse", "arg": "-1 mins"}
+{"fn": "parse", "arg": "-1   mins"}
+{"fn": "parse", "arg": "-.5mins"}
+{"fn": "parse", "arg": "-.5 mins"}
+{"fn": "parse", "arg": "-.5   mins"}
+{"fn": "parse", "arg": "0mins"}
+{"fn": "parse", "arg": "0 mins"}
+{"fn": "parse", "arg": "0   mins"}
+{"fn": "parse", "arg": "100mins"}
+{"fn": "parse", "arg": "100 mins"}
+{"fn": "parse", "arg": "100   mins"}
+{"fn": "parse", "arg": "1MINS"}
+{"fn": "parse", "arg": "1 MINS"}
+{"fn": "parse", "arg": "1   MINS"}
+{"fn": "parse", "arg": "2.5MINS"}
+{"fn": "parse", "arg": "2.5 MINS"}
+{"fn": "parse", "arg": "2.5   MINS"}
+{"fn": "parse", "arg": ".5MINS"}
+{"fn": "parse", "arg": ".5 MINS"}
+{"fn": "parse", "arg": ".5   MINS"}
+{"fn": "parse", "arg": "-1MINS"}
+{"fn": "parse", "arg": "-1 MINS"}
+{"fn": "parse", "arg": "-1   MINS"}
+{"fn": "parse", "arg": "-.5MINS"}
+{"fn": "parse", "arg": "-.5 MINS"}
+{"fn": "parse", "arg": "-.5   MINS"}
+{"fn": "parse", "arg": "0MINS"}
+{"fn": "parse", "arg": "0 MINS"}
+{"fn": "parse", "arg": "0   MINS"}
+{"fn": "parse", "arg": "100MINS"}
+{"fn": "parse", "arg": "100 MINS"}
+{"fn": "parse", "arg": "100   MINS"}
+{"fn": "parse", "arg": "1Mins"}
+{"fn": "parse", "arg": "1 Mins"}
+{"fn": "parse", "arg": "1   Mins"}
+{"fn": "parse", "arg": "2.5Mins"}
+{"fn": "parse", "arg": "2.5 Mins"}
+{"fn": "parse", "arg": "2.5   Mins"}
+{"fn": "parse", "arg": ".5Mins"}
+{"fn": "parse", "arg": ".5 Mins"}
+{"fn": "parse", "arg": ".5   Mins"}
+{"fn": "parse", "arg": "-1Mins"}
+{"fn": "parse", "arg": "-1 Mins"}
+{"fn": "parse", "arg": "-1   Mins"}
+{"fn": "parse", "arg": "-.5Mins"}
+{"fn": "parse", "arg": "-.5 Mins"}
+{"fn": "parse", "arg": "-.5   Mins"}
+{"fn": "parse", "arg": "0Mins"}
+{"fn": "parse", "arg": "0 Mins"}
+{"fn": "parse", "arg": "0   Mins"}
+{"fn": "parse", "arg": "100Mins"}
+{"fn": "parse", "arg": "100 Mins"}
+{"fn": "parse", "arg": "100   Mins"}
+{"fn": "parse", "arg": "1Mins"}
+{"fn": "parse", "arg": "1 Mins"}
+{"fn": "parse", "arg": "1   Mins"}
+{"fn": "parse", "arg": "2.5Mins"}
+{"fn": "parse", "arg": "2.5 Mins"}
+{"fn": "parse", "arg": "2.5   Mins"}
+{"fn": "parse", "arg": ".5Mins"}
+{"fn": "parse", "arg": ".5 Mins"}
+{"fn": "parse", "arg": ".5   Mins"}
+{"fn": "parse", "arg": "-1Mins"}
+{"fn": "parse", "arg": "-1 Mins"}
+{"fn": "parse", "arg": "-1   Mins"}
+{"fn": "parse", "arg": "-.5Mins"}
+{"fn": "parse", "arg": "-.5 Mins"}
+{"fn": "parse", "arg": "-.5   Mins"}
+{"fn": "parse", "arg": "0Mins"}
+{"fn": "parse", "arg": "0 Mins"}
+{"fn": "parse", "arg": "0   Mins"}
+{"fn": "parse", "arg": "100Mins"}
+{"fn": "parse", "arg": "100 Mins"}
+{"fn": "parse", "arg": "100   Mins"}
+{"fn": "parse", "arg": "1min"}
+{"fn": "parse", "arg": "1 min"}
+{"fn": "parse", "arg": "1   min"}
+{"fn": "parse", "arg": "2.5min"}
+{"fn": "parse", "arg": "2.5 min"}
+{"fn": "parse", "arg": "2.5   min"}
+{"fn": "parse", "arg": ".5min"}
+{"fn": "parse", "arg": ".5 min"}
+{"fn": "parse", "arg": ".5   min"}
+{"fn": "parse", "arg": "-1min"}
+{"fn": "parse", "arg": "-1 min"}
+{"fn": "parse", "arg": "-1   min"}
+{"fn": "parse", "arg": "-.5min"}
+{"fn": "parse", "arg": "-.5 min"}
+{"fn": "parse", "arg": "-.5   min"}
+{"fn": "parse", "arg": "0min"}
+{"fn": "parse", "arg": "0 min"}
+{"fn": "parse", "arg": "0   min"}
+{"fn": "parse", "arg": "100min"}
+{"fn": "parse", "arg": "100 min"}
+{"fn": "parse", "arg": "100   min"}
+{"fn": "parse", "arg": "1MIN"}
+{"fn": "parse", "arg": "1 MIN"}
+{"fn": "parse", "arg": "1   MIN"}
+{"fn": "parse", "arg": "2.5MIN"}
+{"fn": "parse", "arg": "2.5 MIN"}
+{"fn": "parse", "arg": "2.5   MIN"}
+{"fn": "parse", "arg": ".5MIN"}
+{"fn": "parse", "arg": ".5 MIN"}
+{"fn": "parse", "arg": ".5   MIN"}
+{"fn": "parse", "arg": "-1MIN"}
+{"fn": "parse", "arg": "-1 MIN"}
+{"fn": "parse", "arg": "-1   MIN"}
+{"fn": "parse", "arg": "-.5MIN"}
+{"fn": "parse", "arg": "-.5 MIN"}
+{"fn": "parse", "arg": "-.5   MIN"}
+{"fn": "parse", "arg": "0MIN"}
+{"fn": "parse", "arg": "0 MIN"}
+{"fn": "parse", "arg": "0   MIN"}
+{"fn": "parse", "arg": "100MIN"}
+{"fn": "parse", "arg": "100 MIN"}
+{"fn": "parse", "arg": "100   MIN"}
+{"fn": "parse", "arg": "1Min"}
+{"fn": "parse", "arg": "1 Min"}
+{"fn": "parse", "arg": "1   Min"}
+{"fn": "parse", "arg": "2.5Min"}
+{"fn": "parse", "arg": "2.5 Min"}
+{"fn": "parse", "arg": "2.5   Min"}
+{"fn": "parse", "arg": ".5Min"}
+{"fn": "parse", "arg": ".5 Min"}
+{"fn": "parse", "arg": ".5   Min"}
+{"fn": "parse", "arg": "-1Min"}
+{"fn": "parse", "arg": "-1 Min"}
+{"fn": "parse", "arg": "-1   Min"}
+{"fn": "parse", "arg": "-.5Min"}
+{"fn": "parse", "arg": "-.5 Min"}
+{"fn": "parse", "arg": "-.5   Min"}
+{"fn": "parse", "arg": "0Min"}
+{"fn": "parse", "arg": "0 Min"}
+{"fn": "parse", "arg": "0   Min"}
+{"fn": "parse", "arg": "100Min"}
+{"fn": "parse", "arg": "100 Min"}
+{"fn": "parse", "arg": "100   Min"}
+{"fn": "parse", "arg": "1Min"}
+{"fn": "parse", "arg": "1 Min"}
+{"fn": "parse", "arg": "1   Min"}
+{"fn": "parse", "arg": "2.5Min"}
+{"fn": "parse", "arg": "2.5 Min"}
+{"fn": "parse", "arg": "2.5   Min"}
+{"fn": "parse", "arg": ".5Min"}
+{"fn": "parse", "arg": ".5 Min"}
+{"fn": "parse", "arg": ".5   Min"}
+{"fn": "parse", "arg": "-1Min"}
+{"fn": "parse", "arg": "-1 Min"}
+{"fn": "parse", "arg": "-1   Min"}
+{"fn": "parse", "arg": "-.5Min"}
+{"fn": "parse", "arg": "-.5 Min"}
+{"fn": "parse", "arg": "-.5   Min"}
+{"fn": "parse", "arg": "0Min"}
+{"fn": "parse", "arg": "0 Min"}
+{"fn": "parse", "arg": "0   Min"}
+{"fn": "parse", "arg": "100Min"}
+{"fn": "parse", "arg": "100 Min"}
+{"fn": "parse", "arg": "100   Min"}
+{"fn": "parse", "arg": "1m"}
+{"fn": "parse", "arg": "1 m"}
+{"fn": "parse", "arg": "1   m"}
+{"fn": "parse", "arg": "2.5m"}
+{"fn": "parse", "arg": "2.5 m"}
+{"fn": "parse", "arg": "2.5   m"}
+{"fn": "parse", "arg": ".5m"}
+{"fn": "parse", "arg": ".5 m"}
+{"fn": "parse", "arg": ".5   m"}
+{"fn": "parse", "arg": "-1m"}
+{"fn": "parse", "arg": "-1 m"}
+{"fn": "parse", "arg": "-1   m"}
+{"fn": "parse", "arg": "-.5m"}
+{"fn": "parse", "arg": "-.5 m"}
+{"fn": "parse", "arg": "-.5   m"}
+{"fn": "parse", "arg": "0m"}
+{"fn": "parse", "arg": "0 m"}
+{"fn": "parse", "arg": "0   m"}
+{"fn": "parse", "arg": "100m"}
+{"fn": "parse", "arg": "100 m"}
+{"fn": "parse", "arg": "100   m"}
+{"fn": "parse", "arg": "1M"}
+{"fn": "parse", "arg": "1 M"}
+{"fn": "parse", "arg": "1   M"}
+{"fn": "parse", "arg": "2.5M"}
+{"fn": "parse", "arg": "2.5 M"}
+{"fn": "parse", "arg": "2.5   M"}
+{"fn": "parse", "arg": ".5M"}
+{"fn": "parse", "arg": ".5 M"}
+{"fn": "parse", "arg": ".5   M"}
+{"fn": "parse", "arg": "-1M"}
+{"fn": "parse", "arg": "-1 M"}
+{"fn": "parse", "arg": "-1   M"}
+{"fn": "parse", "arg": "-.5M"}
+{"fn": "parse", "arg": "-.5 M"}
+{"fn": "parse", "arg": "-.5   M"}
+{"fn": "parse", "arg": "0M"}
+{"fn": "parse", "arg": "0 M"}
+{"fn": "parse", "arg": "0   M"}
+{"fn": "parse", "arg": "100M"}
+{"fn": "parse", "arg": "100 M"}
+{"fn": "parse", "arg": "100   M"}
+{"fn": "parse", "arg": "1M"}
+{"fn": "parse", "arg": "1 M"}
+{"fn": "parse", "arg": "1   M"}
+{"fn": "parse", "arg": "2.5M"}
+{"fn": "parse", "arg": "2.5 M"}
+{"fn": "parse", "arg": "2.5   M"}
+{"fn": "parse", "arg": ".5M"}
+{"fn": "parse", "arg": ".5 M"}
+{"fn": "parse", "arg": ".5   M"}
+{"fn": "parse", "arg": "-1M"}
+{"fn": "parse", "arg": "-1 M"}
+{"fn": "parse", "arg": "-1   M"}
+{"fn": "parse", "arg": "-.5M"}
+{"fn": "parse", "arg": "-.5 M"}
+{"fn": "parse", "arg": "-.5   M"}
+{"fn": "parse", "arg": "0M"}
+{"fn": "parse", "arg": "0 M"}
+{"fn": "parse", "arg": "0   M"}
+{"fn": "parse", "arg": "100M"}
+{"fn": "parse", "arg": "100 M"}
+{"fn": "parse", "arg": "100   M"}
+{"fn": "parse", "arg": "1M"}
+{"fn": "parse", "arg": "1 M"}
+{"fn": "parse", "arg": "1   M"}
+{"fn": "parse", "arg": "2.5M"}
+{"fn": "parse", "arg": "2.5 M"}
+{"fn": "parse", "arg": "2.5   M"}
+{"fn": "parse", "arg": ".5M"}
+{"fn": "parse", "arg": ".5 M"}
+{"fn": "parse", "arg": ".5   M"}
+{"fn": "parse", "arg": "-1M"}
+{"fn": "parse", "arg": "-1 M"}
+{"fn": "parse", "arg": "-1   M"}
+{"fn": "parse", "arg": "-.5M"}
+{"fn": "parse", "arg": "-.5 M"}
+{"fn": "parse", "arg": "-.5   M"}
+{"fn": "parse", "arg": "0M"}
+{"fn": "parse", "arg": "0 M"}
+{"fn": "parse", "arg": "0   M"}
+{"fn": "parse", "arg": "100M"}
+{"fn": "parse", "arg": "100 M"}
+{"fn": "parse", "arg": "100   M"}
+{"fn": "parse", "arg": "1hours"}
+{"fn": "parse", "arg": "1 hours"}
+{"fn": "parse", "arg": "1   hours"}
+{"fn": "parse", "arg": "2.5hours"}
+{"fn": "parse", "arg": "2.5 hours"}
+{"fn": "parse", "arg": "2.5   hours"}
+{"fn": "parse", "arg": ".5hours"}
+{"fn": "parse", "arg": ".5 hours"}
+{"fn": "parse", "arg": ".5   hours"}
+{"fn": "parse", "arg": "-1hours"}
+{"fn": "parse", "arg": "-1 hours"}
+{"fn": "parse", "arg": "-1   hours"}
+{"fn": "parse", "arg": "-.5hours"}
+{"fn": "parse", "arg": "-.5 hours"}
+{"fn": "parse", "arg": "-.5   hours"}
+{"fn": "parse", "arg": "0hours"}
+{"fn": "parse", "arg": "0 hours"}
+{"fn": "parse", "arg": "0   hours"}
+{"fn": "parse", "arg": "100hours"}
+{"fn": "parse", "arg": "100 hours"}
+{"fn": "parse", "arg": "100   hours"}
+{"fn": "parse", "arg": "1HOURS"}
+{"fn": "parse", "arg": "1 HOURS"}
+{"fn": "parse", "arg": "1   HOURS"}
+{"fn": "parse", "arg": "2.5HOURS"}
+{"fn": "parse", "arg": "2.5 HOURS"}
+{"fn": "parse", "arg": "2.5   HOURS"}
+{"fn": "parse", "arg": ".5HOURS"}
+{"fn": "parse", "arg": ".5 HOURS"}
+{"fn": "parse", "arg": ".5   HOURS"}
+{"fn": "parse", "arg": "-1HOURS"}
+{"fn": "parse", "arg": "-1 HOURS"}
+{"fn": "parse", "arg": "-1   HOURS"}
+{"fn": "parse", "arg": "-.5HOURS"}
+{"fn": "parse", "arg": "-.5 HOURS"}
+{"fn": "parse", "arg": "-.5   HOURS"}
+{"fn": "parse", "arg": "0HOURS"}
+{"fn": "parse", "arg": "0 HOURS"}
+{"fn": "parse", "arg": "0   HOURS"}
+{"fn": "parse", "arg": "100HOURS"}
+{"fn": "parse", "arg": "100 HOURS"}
+{"fn": "parse", "arg": "100   HOURS"}
+{"fn": "parse", "arg": "1Hours"}
+{"fn": "parse", "arg": "1 Hours"}
+{"fn": "parse", "arg": "1   Hours"}
+{"fn": "parse", "arg": "2.5Hours"}
+{"fn": "parse", "arg": "2.5 Hours"}
+{"fn": "parse", "arg": "2.5   Hours"}
+{"fn": "parse", "arg": ".5Hours"}
+{"fn": "parse", "arg": ".5 Hours"}
+{"fn": "parse", "arg": ".5   Hours"}
+{"fn": "parse", "arg": "-1Hours"}
+{"fn": "parse", "arg": "-1 Hours"}
+{"fn": "parse", "arg": "-1   Hours"}
+{"fn": "parse", "arg": "-.5Hours"}
+{"fn": "parse", "arg": "-.5 Hours"}
+{"fn": "parse", "arg": "-.5   Hours"}
+{"fn": "parse", "arg": "0Hours"}
+{"fn": "parse", "arg": "0 Hours"}
+{"fn": "parse", "arg": "0   Hours"}
+{"fn": "parse", "arg": "100Hours"}
+{"fn": "parse", "arg": "100 Hours"}
+{"fn": "parse", "arg": "100   Hours"}
+{"fn": "parse", "arg": "1Hours"}
+{"fn": "parse", "arg": "1 Hours"}
+{"fn": "parse", "arg": "1   Hours"}
+{"fn": "parse", "arg": "2.5Hours"}
+{"fn": "parse", "arg": "2.5 Hours"}
+{"fn": "parse", "arg": "2.5   Hours"}
+{"fn": "parse", "arg": ".5Hours"}
+{"fn": "parse", "arg": ".5 Hours"}
+{"fn": "parse", "arg": ".5   Hours"}
+{"fn": "parse", "arg": "-1Hours"}
+{"fn": "parse", "arg": "-1 Hours"}
+{"fn": "parse", "arg": "-1   Hours"}
+{"fn": "parse", "arg": "-.5Hours"}
+{"fn": "parse", "arg": "-.5 Hours"}
+{"fn": "parse", "arg": "-.5   Hours"}
+{"fn": "parse", "arg": "0Hours"}
+{"fn": "parse", "arg": "0 Hours"}
+{"fn": "parse", "arg": "0   Hours"}
+{"fn": "parse", "arg": "100Hours"}
+{"fn": "parse", "arg": "100 Hours"}
+{"fn": "parse", "arg": "100   Hours"}
+{"fn": "parse", "arg": "1hour"}
+{"fn": "parse", "arg": "1 hour"}
+{"fn": "parse", "arg": "1   hour"}
+{"fn": "parse", "arg": "2.5hour"}
+{"fn": "parse", "arg": "2.5 hour"}
+{"fn": "parse", "arg": "2.5   hour"}
+{"fn": "parse", "arg": ".5hour"}
+{"fn": "parse", "arg": ".5 hour"}
+{"fn": "parse", "arg": ".5   hour"}
+{"fn": "parse", "arg": "-1hour"}
+{"fn": "parse", "arg": "-1 hour"}
+{"fn": "parse", "arg": "-1   hour"}
+{"fn": "parse", "arg": "-.5hour"}
+{"fn": "parse", "arg": "-.5 hour"}
+{"fn": "parse", "arg": "-.5   hour"}
+{"fn": "parse", "arg": "0hour"}
+{"fn": "parse", "arg": "0 hour"}
+{"fn": "parse", "arg": "0   hour"}
+{"fn": "parse", "arg": "100hour"}
+{"fn": "parse", "arg": "100 hour"}
+{"fn": "parse", "arg": "100   hour"}
+{"fn": "parse", "arg": "1HOUR"}
+{"fn": "parse", "arg": "1 HOUR"}
+{"fn": "parse", "arg": "1   HOUR"}
+{"fn": "parse", "arg": "2.5HOUR"}
+{"fn": "parse", "arg": "2.5 HOUR"}
+{"fn": "parse", "arg": "2.5   HOUR"}
+{"fn": "parse", "arg": ".5HOUR"}
+{"fn": "parse", "arg": ".5 HOUR"}
+{"fn": "parse", "arg": ".5   HOUR"}
+{"fn": "parse", "arg": "-1HOUR"}
+{"fn": "parse", "arg": "-1 HOUR"}
+{"fn": "parse", "arg": "-1   HOUR"}
+{"fn": "parse", "arg": "-.5HOUR"}
+{"fn": "parse", "arg": "-.5 HOUR"}
+{"fn": "parse", "arg": "-.5   HOUR"}
+{"fn": "parse", "arg": "0HOUR"}
+{"fn": "parse", "arg": "0 HOUR"}
+{"fn": "parse", "arg": "0   HOUR"}
+{"fn": "parse", "arg": "100HOUR"}
+{"fn": "parse", "arg": "100 HOUR"}
+{"fn": "parse", "arg": "100   HOUR"}
+{"fn": "parse", "arg": "1Hour"}
+{"fn": "parse", "arg": "1 Hour"}
+{"fn": "parse", "arg": "1   Hour"}
+{"fn": "parse", "arg": "2.5Hour"}
+{"fn": "parse", "arg": "2.5 Hour"}
+{"fn": "parse", "arg": "2.5   Hour"}
+{"fn": "parse", "arg": ".5Hour"}
+{"fn": "parse", "arg": ".5 Hour"}
+{"fn": "parse", "arg": ".5   Hour"}
+{"fn": "parse", "arg": "-1Hour"}
+{"fn": "parse", "arg": "-1 Hour"}
+{"fn": "parse", "arg": "-1   Hour"}
+{"fn": "parse", "arg": "-.5Hour"}
+{"fn": "parse", "arg": "-.5 Hour"}
+{"fn": "parse", "arg": "-.5   Hour"}
+{"fn": "parse", "arg": "0Hour"}
+{"fn": "parse", "arg": "0 Hour"}
+{"fn": "parse", "arg": "0   Hour"}
+{"fn": "parse", "arg": "100Hour"}
+{"fn": "parse", "arg": "100 Hour"}
+{"fn": "parse", "arg": "100   Hour"}
+{"fn": "parse", "arg": "1Hour"}
+{"fn": "parse", "arg": "1 Hour"}
+{"fn": "parse", "arg": "1   Hour"}
+{"fn": "parse", "arg": "2.5Hour"}
+{"fn": "parse", "arg": "2.5 Hour"}
+{"fn": "parse", "arg": "2.5   Hour"}
+{"fn": "parse", "arg": ".5Hour"}
+{"fn": "parse", "arg": ".5 Hour"}
+{"fn": "parse", "arg": ".5   Hour"}
+{"fn": "parse", "arg": "-1Hour"}
+{"fn": "parse", "arg": "-1 Hour"}
+{"fn": "parse", "arg": "-1   Hour"}
+{"fn": "parse", "arg": "-.5Hour"}
+{"fn": "parse", "arg": "-.5 Hour"}
+{"fn": "parse", "arg": "-.5   Hour"}
+{"fn": "parse", "arg": "0Hour"}
+{"fn": "parse", "arg": "0 Hour"}
+{"fn": "parse", "arg": "0   Hour"}
+{"fn": "parse", "arg": "100Hour"}
+{"fn": "parse", "arg": "100 Hour"}
+{"fn": "parse", "arg": "100   Hour"}
+{"fn": "parse", "arg": "1hrs"}
+{"fn": "parse", "arg": "1 hrs"}
+{"fn": "parse", "arg": "1   hrs"}
+{"fn": "parse", "arg": "2.5hrs"}
+{"fn": "parse", "arg": "2.5 hrs"}
+{"fn": "parse", "arg": "2.5   hrs"}
+{"fn": "parse", "arg": ".5hrs"}
+{"fn": "parse", "arg": ".5 hrs"}
+{"fn": "parse", "arg": ".5   hrs"}
+{"fn": "parse", "arg": "-1hrs"}
+{"fn": "parse", "arg": "-1 hrs"}
+{"fn": "parse", "arg": "-1   hrs"}
+{"fn": "parse", "arg": "-.5hrs"}
+{"fn": "parse", "arg": "-.5 hrs"}
+{"fn": "parse", "arg": "-.5   hrs"}
+{"fn": "parse", "arg": "0hrs"}
+{"fn": "parse", "arg": "0 hrs"}
+{"fn": "parse", "arg": "0   hrs"}
+{"fn": "parse", "arg": "100hrs"}
+{"fn": "parse", "arg": "100 hrs"}
+{"fn": "parse", "arg": "100   hrs"}
+{"fn": "parse", "arg": "1HRS"}
+{"fn": "parse", "arg": "1 HRS"}
+{"fn": "parse", "arg": "1   HRS"}
+{"fn": "parse", "arg": "2.5HRS"}
+{"fn": "parse", "arg": "2.5 HRS"}
+{"fn": "parse", "arg": "2.5   HRS"}
+{"fn": "parse", "arg": ".5HRS"}
+{"fn": "parse", "arg": ".5 HRS"}
+{"fn": "parse", "arg": ".5   HRS"}
+{"fn": "parse", "arg": "-1HRS"}
+{"fn": "parse", "arg": "-1 HRS"}
+{"fn": "parse", "arg": "-1   HRS"}
+{"fn": "parse", "arg": "-.5HRS"}
+{"fn": "parse", "arg": "-.5 HRS"}
+{"fn": "parse", "arg": "-.5   HRS"}
+{"fn": "parse", "arg": "0HRS"}
+{"fn": "parse", "arg": "0 HRS"}
+{"fn": "parse", "arg": "0   HRS"}
+{"fn": "parse", "arg": "100HRS"}
+{"fn": "parse", "arg": "100 HRS"}
+{"fn": "parse", "arg": "100   HRS"}
+{"fn": "parse", "arg": "1Hrs"}
+{"fn": "parse", "arg": "1 Hrs"}
+{"fn": "parse", "arg": "1   Hrs"}
+{"fn": "parse", "arg": "2.5Hrs"}
+{"fn": "parse", "arg": "2.5 Hrs"}
+{"fn": "parse", "arg": "2.5   Hrs"}
+{"fn": "parse", "arg": ".5Hrs"}
+{"fn": "parse", "arg": ".5 Hrs"}
+{"fn": "parse", "arg": ".5   Hrs"}
+{"fn": "parse", "arg": "-1Hrs"}
+{"fn": "parse", "arg": "-1 Hrs"}
+{"fn": "parse", "arg": "-1   Hrs"}
+{"fn": "parse", "arg": "-.5Hrs"}
+{"fn": "parse", "arg": "-.5 Hrs"}
+{"fn": "parse", "arg": "-.5   Hrs"}
+{"fn": "parse", "arg": "0Hrs"}
+{"fn": "parse", "arg": "0 Hrs"}
+{"fn": "parse", "arg": "0   Hrs"}
+{"fn": "parse", "arg": "100Hrs"}
+{"fn": "parse", "arg": "100 Hrs"}
+{"fn": "parse", "arg": "100   Hrs"}
+{"fn": "parse", "arg": "1Hrs"}
+{"fn": "parse", "arg": "1 Hrs"}
+{"fn": "parse", "arg": "1   Hrs"}
+{"fn": "parse", "arg": "2.5Hrs"}
+{"fn": "parse", "arg": "2.5 Hrs"}
+{"fn": "parse", "arg": "2.5   Hrs"}
+{"fn": "parse", "arg": ".5Hrs"}
+{"fn": "parse", "arg": ".5 Hrs"}
+{"fn": "parse", "arg": ".5   Hrs"}
+{"fn": "parse", "arg": "-1Hrs"}
+{"fn": "parse", "arg": "-1 Hrs"}
+{"fn": "parse", "arg": "-1   Hrs"}
+{"fn": "parse", "arg": "-.5Hrs"}
+{"fn": "parse", "arg": "-.5 Hrs"}
+{"fn": "parse", "arg": "-.5   Hrs"}
+{"fn": "parse", "arg": "0Hrs"}
+{"fn": "parse", "arg": "0 Hrs"}
+{"fn": "parse", "arg": "0   Hrs"}
+{"fn": "parse", "arg": "100Hrs"}
+{"fn": "parse", "arg": "100 Hrs"}
+{"fn": "parse", "arg": "100   Hrs"}
+{"fn": "parse", "arg": "1hr"}
+{"fn": "parse", "arg": "1 hr"}
+{"fn": "parse", "arg": "1   hr"}
+{"fn": "parse", "arg": "2.5hr"}
+{"fn": "parse", "arg": "2.5 hr"}
+{"fn": "parse", "arg": "2.5   hr"}
+{"fn": "parse", "arg": ".5hr"}
+{"fn": "parse", "arg": ".5 hr"}
+{"fn": "parse", "arg": ".5   hr"}
+{"fn": "parse", "arg": "-1hr"}
+{"fn": "parse", "arg": "-1 hr"}
+{"fn": "parse", "arg": "-1   hr"}
+{"fn": "parse", "arg": "-.5hr"}
+{"fn": "parse", "arg": "-.5 hr"}
+{"fn": "parse", "arg": "-.5   hr"}
+{"fn": "parse", "arg": "0hr"}
+{"fn": "parse", "arg": "0 hr"}
+{"fn": "parse", "arg": "0   hr"}
+{"fn": "parse", "arg": "100hr"}
+{"fn": "parse", "arg": "100 hr"}
+{"fn": "parse", "arg": "100   hr"}
+{"fn": "parse", "arg": "1HR"}
+{"fn": "parse", "arg": "1 HR"}
+{"fn": "parse", "arg": "1   HR"}
+{"fn": "parse", "arg": "2.5HR"}
+{"fn": "parse", "arg": "2.5 HR"}
+{"fn": "parse", "arg": "2.5   HR"}
+{"fn": "parse", "arg": ".5HR"}
+{"fn": "parse", "arg": ".5 HR"}
+{"fn": "parse", "arg": ".5   HR"}
+{"fn": "parse", "arg": "-1HR"}
+{"fn": "parse", "arg": "-1 HR"}
+{"fn": "parse", "arg": "-1   HR"}
+{"fn": "parse", "arg": "-.5HR"}
+{"fn": "parse", "arg": "-.5 HR"}
+{"fn": "parse", "arg": "-.5   HR"}
+{"fn": "parse", "arg": "0HR"}
+{"fn": "parse", "arg": "0 HR"}
+{"fn": "parse", "arg": "0   HR"}
+{"fn": "parse", "arg": "100HR"}
+{"fn": "parse", "arg": "100 HR"}
+{"fn": "parse", "arg": "100   HR"}
+{"fn": "parse", "arg": "1Hr"}
+{"fn": "parse", "arg": "1 Hr"}
+{"fn": "parse", "arg": "1   Hr"}
+{"fn": "parse", "arg": "2.5Hr"}
+{"fn": "parse", "arg": "2.5 Hr"}
+{"fn": "parse", "arg": "2.5   Hr"}
+{"fn": "parse", "arg": ".5Hr"}
+{"fn": "parse", "arg": ".5 Hr"}
+{"fn": "parse", "arg": ".5   Hr"}
+{"fn": "parse", "arg": "-1Hr"}
+{"fn": "parse", "arg": "-1 Hr"}
+{"fn": "parse", "arg": "-1   Hr"}
+{"fn": "parse", "arg": "-.5Hr"}
+{"fn": "parse", "arg": "-.5 Hr"}
+{"fn": "parse", "arg": "-.5   Hr"}
+{"fn": "parse", "arg": "0Hr"}
+{"fn": "parse", "arg": "0 Hr"}
+{"fn": "parse", "arg": "0   Hr"}
+{"fn": "parse", "arg": "100Hr"}
+{"fn": "parse", "arg": "100 Hr"}
+{"fn": "parse", "arg": "100   Hr"}
+{"fn": "parse", "arg": "1Hr"}
+{"fn": "parse", "arg": "1 Hr"}
+{"fn": "parse", "arg": "1   Hr"}
+{"fn": "parse", "arg": "2.5Hr"}
+{"fn": "parse", "arg": "2.5 Hr"}
+{"fn": "parse", "arg": "2.5   Hr"}
+{"fn": "parse", "arg": ".5Hr"}
+{"fn": "parse", "arg": ".5 Hr"}
+{"fn": "parse", "arg": ".5   Hr"}
+{"fn": "parse", "arg": "-1Hr"}
+{"fn": "parse", "arg": "-1 Hr"}
+{"fn": "parse", "arg": "-1   Hr"}
+{"fn": "parse", "arg": "-.5Hr"}
+{"fn": "parse", "arg": "-.5 Hr"}
+{"fn": "parse", "arg": "-.5   Hr"}
+{"fn": "parse", "arg": "0Hr"}
+{"fn": "parse", "arg": "0 Hr"}
+{"fn": "parse", "arg": "0   Hr"}
+{"fn": "parse", "arg": "100Hr"}
+{"fn": "parse", "arg": "100 Hr"}
+{"fn": "parse", "arg": "100   Hr"}
+{"fn": "parse", "arg": "1h"}
+{"fn": "parse", "arg": "1 h"}
+{"fn": "parse", "arg": "1   h"}
+{"fn": "parse", "arg": "2.5h"}
+{"fn": "parse", "arg": "2.5 h"}
+{"fn": "parse", "arg": "2.5   h"}
+{"fn": "parse", "arg": ".5h"}
+{"fn": "parse", "arg": ".5 h"}
+{"fn": "parse", "arg": ".5   h"}
+{"fn": "parse", "arg": "-1h"}
+{"fn": "parse", "arg": "-1 h"}
+{"fn": "parse", "arg": "-1   h"}
+{"fn": "parse", "arg": "-.5h"}
+{"fn": "parse", "arg": "-.5 h"}
+{"fn": "parse", "arg": "-.5   h"}
+{"fn": "parse", "arg": "0h"}
+{"fn": "parse", "arg": "0 h"}
+{"fn": "parse", "arg": "0   h"}
+{"fn": "parse", "arg": "100h"}
+{"fn": "parse", "arg": "100 h"}
+{"fn": "parse", "arg": "100   h"}
+{"fn": "parse", "arg": "1H"}
+{"fn": "parse", "arg": "1 H"}
+{"fn": "parse", "arg": "1   H"}
+{"fn": "parse", "arg": "2.5H"}
+{"fn": "parse", "arg": "2.5 H"}
+{"fn": "parse", "arg": "2.5   H"}
+{"fn": "parse", "arg": ".5H"}
+{"fn": "parse", "arg": ".5 H"}
+{"fn": "parse", "arg": ".5   H"}
+{"fn": "parse", "arg": "-1H"}
+{"fn": "parse", "arg": "-1 H"}
+{"fn": "parse", "arg": "-1   H"}
+{"fn": "parse", "arg": "-.5H"}
+{"fn": "parse", "arg": "-.5 H"}
+{"fn": "parse", "arg": "-.5   H"}
+{"fn": "parse", "arg": "0H"}
+{"fn": "parse", "arg": "0 H"}
+{"fn": "parse", "arg": "0   H"}
+{"fn": "parse", "arg": "100H"}
+{"fn": "parse", "arg": "100 H"}
+{"fn": "parse", "arg": "100   H"}
+{"fn": "parse", "arg": "1H"}
+{"fn": "parse", "arg": "1 H"}
+{"fn": "parse", "arg": "1   H"}
+{"fn": "parse", "arg": "2.5H"}
+{"fn": "parse", "arg": "2.5 H"}
+{"fn": "parse", "arg": "2.5   H"}
+{"fn": "parse", "arg": ".5H"}
+{"fn": "parse", "arg": ".5 H"}
+{"fn": "parse", "arg": ".5   H"}
+{"fn": "parse", "arg": "-1H"}
+{"fn": "parse", "arg": "-1 H"}
+{"fn": "parse", "arg": "-1   H"}
+{"fn": "parse", "arg": "-.5H"}
+{"fn": "parse", "arg": "-.5 H"}
+{"fn": "parse", "arg": "-.5   H"}
+{"fn": "parse", "arg": "0H"}
+{"fn": "parse", "arg": "0 H"}
+{"fn": "parse", "arg": "0   H"}
+{"fn": "parse", "arg": "100H"}
+{"fn": "parse", "arg": "100 H"}
+{"fn": "parse", "arg": "100   H"}
+{"fn": "parse", "arg": "1H"}
+{"fn": "parse", "arg": "1 H"}
+{"fn": "parse", "arg": "1   H"}
+{"fn": "parse", "arg": "2.5H"}
+{"fn": "parse", "arg": "2.5 H"}
+{"fn": "parse", "arg": "2.5   H"}
+{"fn": "parse", "arg": ".5H"}
+{"fn": "parse", "arg": ".5 H"}
+{"fn": "parse", "arg": ".5   H"}
+{"fn": "parse", "arg": "-1H"}
+{"fn": "parse", "arg": "-1 H"}
+{"fn": "parse", "arg": "-1   H"}
+{"fn": "parse", "arg": "-.5H"}
+{"fn": "parse", "arg": "-.5 H"}
+{"fn": "parse", "arg": "-.5   H"}
+{"fn": "parse", "arg": "0H"}
+{"fn": "parse", "arg": "0 H"}
+{"fn": "parse", "arg": "0   H"}
+{"fn": "parse", "arg": "100H"}
+{"fn": "parse", "arg": "100 H"}
+{"fn": "parse", "arg": "100   H"}
+{"fn": "parse", "arg": "1days"}
+{"fn": "parse", "arg": "1 days"}
+{"fn": "parse", "arg": "1   days"}
+{"fn": "parse", "arg": "2.5days"}
+{"fn": "parse", "arg": "2.5 days"}
+{"fn": "parse", "arg": "2.5   days"}
+{"fn": "parse", "arg": ".5days"}
+{"fn": "parse", "arg": ".5 days"}
+{"fn": "parse", "arg": ".5   days"}
+{"fn": "parse", "arg": "-1days"}
+{"fn": "parse", "arg": "-1 days"}
+{"fn": "parse", "arg": "-1   days"}
+{"fn": "parse", "arg": "-.5days"}
+{"fn": "parse", "arg": "-.5 days"}
+{"fn": "parse", "arg": "-.5   days"}
+{"fn": "parse", "arg": "0days"}
+{"fn": "parse", "arg": "0 days"}
+{"fn": "parse", "arg": "0   days"}
+{"fn": "parse", "arg": "100days"}
+{"fn": "parse", "arg": "100 days"}
+{"fn": "parse", "arg": "100   days"}
+{"fn": "parse", "arg": "1DAYS"}
+{"fn": "parse", "arg": "1 DAYS"}
+{"fn": "parse", "arg": "1   DAYS"}
+{"fn": "parse", "arg": "2.5DAYS"}
+{"fn": "parse", "arg": "2.5 DAYS"}
+{"fn": "parse", "arg": "2.5   DAYS"}
+{"fn": "parse", "arg": ".5DAYS"}
+{"fn": "parse", "arg": ".5 DAYS"}
+{"fn": "parse", "arg": ".5   DAYS"}
+{"fn": "parse", "arg": "-1DAYS"}
+{"fn": "parse", "arg": "-1 DAYS"}
+{"fn": "parse", "arg": "-1   DAYS"}
+{"fn": "parse", "arg": "-.5DAYS"}
+{"fn": "parse", "arg": "-.5 DAYS"}
+{"fn": "parse", "arg": "-.5   DAYS"}
+{"fn": "parse", "arg": "0DAYS"}
+{"fn": "parse", "arg": "0 DAYS"}
+{"fn": "parse", "arg": "0   DAYS"}
+{"fn": "parse", "arg": "100DAYS"}
+{"fn": "parse", "arg": "100 DAYS"}
+{"fn": "parse", "arg": "100   DAYS"}
+{"fn": "parse", "arg": "1Days"}
+{"fn": "parse", "arg": "1 Days"}
+{"fn": "parse", "arg": "1   Days"}
+{"fn": "parse", "arg": "2.5Days"}
+{"fn": "parse", "arg": "2.5 Days"}
+{"fn": "parse", "arg": "2.5   Days"}
+{"fn": "parse", "arg": ".5Days"}
+{"fn": "parse", "arg": ".5 Days"}
+{"fn": "parse", "arg": ".5   Days"}
+{"fn": "parse", "arg": "-1Days"}
+{"fn": "parse", "arg": "-1 Days"}
+{"fn": "parse", "arg": "-1   Days"}
+{"fn": "parse", "arg": "-.5Days"}
+{"fn": "parse", "arg": "-.5 Days"}
+{"fn": "parse", "arg": "-.5   Days"}
+{"fn": "parse", "arg": "0Days"}
+{"fn": "parse", "arg": "0 Days"}
+{"fn": "parse", "arg": "0   Days"}
+{"fn": "parse", "arg": "100Days"}
+{"fn": "parse", "arg": "100 Days"}
+{"fn": "parse", "arg": "100   Days"}
+{"fn": "parse", "arg": "1Days"}
+{"fn": "parse", "arg": "1 Days"}
+{"fn": "parse", "arg": "1   Days"}
+{"fn": "parse", "arg": "2.5Days"}
+{"fn": "parse", "arg": "2.5 Days"}
+{"fn": "parse", "arg": "2.5   Days"}
+{"fn": "parse", "arg": ".5Days"}
+{"fn": "parse", "arg": ".5 Days"}
+{"fn": "parse", "arg": ".5   Days"}
+{"fn": "parse", "arg": "-1Days"}
+{"fn": "parse", "arg": "-1 Days"}
+{"fn": "parse", "arg": "-1   Days"}
+{"fn": "parse", "arg": "-.5Days"}
+{"fn": "parse", "arg": "-.5 Days"}
+{"fn": "parse", "arg": "-.5   Days"}
+{"fn": "parse", "arg": "0Days"}
+{"fn": "parse", "arg": "0 Days"}
+{"fn": "parse", "arg": "0   Days"}
+{"fn": "parse", "arg": "100Days"}
+{"fn": "parse", "arg": "100 Days"}
+{"fn": "parse", "arg": "100   Days"}
+{"fn": "parse", "arg": "1day"}
+{"fn": "parse", "arg": "1 day"}
+{"fn": "parse", "arg": "1   day"}
+{"fn": "parse", "arg": "2.5day"}
+{"fn": "parse", "arg": "2.5 day"}
+{"fn": "parse", "arg": "2.5   day"}
+{"fn": "parse", "arg": ".5day"}
+{"fn": "parse", "arg": ".5 day"}
+{"fn": "parse", "arg": ".5   day"}
+{"fn": "parse", "arg": "-1day"}
+{"fn": "parse", "arg": "-1 day"}
+{"fn": "parse", "arg": "-1   day"}
+{"fn": "parse", "arg": "-.5day"}
+{"fn": "parse", "arg": "-.5 day"}
+{"fn": "parse", "arg": "-.5   day"}
+{"fn": "parse", "arg": "0day"}
+{"fn": "parse", "arg": "0 day"}
+{"fn": "parse", "arg": "0   day"}
+{"fn": "parse", "arg": "100day"}
+{"fn": "parse", "arg": "100 day"}
+{"fn": "parse", "arg": "100   day"}
+{"fn": "parse", "arg": "1DAY"}
+{"fn": "parse", "arg": "1 DAY"}
+{"fn": "parse", "arg": "1   DAY"}
+{"fn": "parse", "arg": "2.5DAY"}
+{"fn": "parse", "arg": "2.5 DAY"}
+{"fn": "parse", "arg": "2.5   DAY"}
+{"fn": "parse", "arg": ".5DAY"}
+{"fn": "parse", "arg": ".5 DAY"}
+{"fn": "parse", "arg": ".5   DAY"}
+{"fn": "parse", "arg": "-1DAY"}
+{"fn": "parse", "arg": "-1 DAY"}
+{"fn": "parse", "arg": "-1   DAY"}
+{"fn": "parse", "arg": "-.5DAY"}
+{"fn": "parse", "arg": "-.5 DAY"}
+{"fn": "parse", "arg": "-.5   DAY"}
+{"fn": "parse", "arg": "0DAY"}
+{"fn": "parse", "arg": "0 DAY"}
+{"fn": "parse", "arg": "0   DAY"}
+{"fn": "parse", "arg": "100DAY"}
+{"fn": "parse", "arg": "100 DAY"}
+{"fn": "parse", "arg": "100   DAY"}
+{"fn": "parse", "arg": "1Day"}
+{"fn": "parse", "arg": "1 Day"}
+{"fn": "parse", "arg": "1   Day"}
+{"fn": "parse", "arg": "2.5Day"}
+{"fn": "parse", "arg": "2.5 Day"}
+{"fn": "parse", "arg": "2.5   Day"}
+{"fn": "parse", "arg": ".5Day"}
+{"fn": "parse", "arg": ".5 Day"}
+{"fn": "parse", "arg": ".5   Day"}
+{"fn": "parse", "arg": "-1Day"}
+{"fn": "parse", "arg": "-1 Day"}
+{"fn": "parse", "arg": "-1   Day"}
+{"fn": "parse", "arg": "-.5Day"}
+{"fn": "parse", "arg": "-.5 Day"}
+{"fn": "parse", "arg": "-.5   Day"}
+{"fn": "parse", "arg": "0Day"}
+{"fn": "parse", "arg": "0 Day"}
+{"fn": "parse", "arg": "0   Day"}
+{"fn": "parse", "arg": "100Day"}
+{"fn": "parse", "arg": "100 Day"}
+{"fn": "parse", "arg": "100   Day"}
+{"fn": "parse", "arg": "1Day"}
+{"fn": "parse", "arg": "1 Day"}
+{"fn": "parse", "arg": "1   Day"}
+{"fn": "parse", "arg": "2.5Day"}
+{"fn": "parse", "arg": "2.5 Day"}
+{"fn": "parse", "arg": "2.5   Day"}
+{"fn": "parse", "arg": ".5Day"}
+{"fn": "parse", "arg": ".5 Day"}
+{"fn": "parse", "arg": ".5   Day"}
+{"fn": "parse", "arg": "-1Day"}
+{"fn": "parse", "arg": "-1 Day"}
+{"fn": "parse", "arg": "-1   Day"}
+{"fn": "parse", "arg": "-.5Day"}
+{"fn": "parse", "arg": "-.5 Day"}
+{"fn": "parse", "arg": "-.5   Day"}
+{"fn": "parse", "arg": "0Day"}
+{"fn": "parse", "arg": "0 Day"}
+{"fn": "parse", "arg": "0   Day"}
+{"fn": "parse", "arg": "100Day"}
+{"fn": "parse", "arg": "100 Day"}
+{"fn": "parse", "arg": "100   Day"}
+{"fn": "parse", "arg": "1d"}
+{"fn": "parse", "arg": "1 d"}
+{"fn": "parse", "arg": "1   d"}
+{"fn": "parse", "arg": "2.5d"}
+{"fn": "parse", "arg": "2.5 d"}
+{"fn": "parse", "arg": "2.5   d"}
+{"fn": "parse", "arg": ".5d"}
+{"fn": "parse", "arg": ".5 d"}
+{"fn": "parse", "arg": ".5   d"}
+{"fn": "parse", "arg": "-1d"}
+{"fn": "parse", "arg": "-1 d"}
+{"fn": "parse", "arg": "-1   d"}
+{"fn": "parse", "arg": "-.5d"}
+{"fn": "parse", "arg": "-.5 d"}
+{"fn": "parse", "arg": "-.5   d"}
+{"fn": "parse", "arg": "0d"}
+{"fn": "parse", "arg": "0 d"}
+{"fn": "parse", "arg": "0   d"}
+{"fn": "parse", "arg": "100d"}
+{"fn": "parse", "arg": "100 d"}
+{"fn": "parse", "arg": "100   d"}
+{"fn": "parse", "arg": "1D"}
+{"fn": "parse", "arg": "1 D"}
+{"fn": "parse", "arg": "1   D"}
+{"fn": "parse", "arg": "2.5D"}
+{"fn": "parse", "arg": "2.5 D"}
+{"fn": "parse", "arg": "2.5   D"}
+{"fn": "parse", "arg": ".5D"}
+{"fn": "parse", "arg": ".5 D"}
+{"fn": "parse", "arg": ".5   D"}
+{"fn": "parse", "arg": "-1D"}
+{"fn": "parse", "arg": "-1 D"}
+{"fn": "parse", "arg": "-1   D"}
+{"fn": "parse", "arg": "-.5D"}
+{"fn": "parse", "arg": "-.5 D"}
+{"fn": "parse", "arg": "-.5   D"}
+{"fn": "parse", "arg": "0D"}
+{"fn": "parse", "arg": "0 D"}
+{"fn": "parse", "arg": "0   D"}
+{"fn": "parse", "arg": "100D"}
+{"fn": "parse", "arg": "100 D"}
+{"fn": "parse", "arg": "100   D"}
+{"fn": "parse", "arg": "1D"}
+{"fn": "parse", "arg": "1 D"}
+{"fn": "parse", "arg": "1   D"}
+{"fn": "parse", "arg": "2.5D"}
+{"fn": "parse", "arg": "2.5 D"}
+{"fn": "parse", "arg": "2.5   D"}
+{"fn": "parse", "arg": ".5D"}
+{"fn": "parse", "arg": ".5 D"}
+{"fn": "parse", "arg": ".5   D"}
+{"fn": "parse", "arg": "-1D"}
+{"fn": "parse", "arg": "-1 D"}
+{"fn": "parse", "arg": "-1   D"}
+{"fn": "parse", "arg": "-.5D"}
+{"fn": "parse", "arg": "-.5 D"}
+{"fn": "parse", "arg": "-.5   D"}
+{"fn": "parse", "arg": "0D"}
+{"fn": "parse", "arg": "0 D"}
+{"fn": "parse", "arg": "0   D"}
+{"fn": "parse", "arg": "100D"}
+{"fn": "parse", "arg": "100 D"}
+{"fn": "parse", "arg": "100   D"}
+{"fn": "parse", "arg": "1D"}
+{"fn": "parse", "arg": "1 D"}
+{"fn": "parse", "arg": "1   D"}
+{"fn": "parse", "arg": "2.5D"}
+{"fn": "parse", "arg": "2.5 D"}
+{"fn": "parse", "arg": "2.5   D"}
+{"fn": "parse", "arg": ".5D"}
+{"fn": "parse", "arg": ".5 D"}
+{"fn": "parse", "arg": ".5   D"}
+{"fn": "parse", "arg": "-1D"}
+{"fn": "parse", "arg": "-1 D"}
+{"fn": "parse", "arg": "-1   D"}
+{"fn": "parse", "arg": "-.5D"}
+{"fn": "parse", "arg": "-.5 D"}
+{"fn": "parse", "arg": "-.5   D"}
+{"fn": "parse", "arg": "0D"}
+{"fn": "parse", "arg": "0 D"}
+{"fn": "parse", "arg": "0   D"}
+{"fn": "parse", "arg": "100D"}
+{"fn": "parse", "arg": "100 D"}
+{"fn": "parse", "arg": "100   D"}
+{"fn": "parse", "arg": "1weeks"}
+{"fn": "parse", "arg": "1 weeks"}
+{"fn": "parse", "arg": "1   weeks"}
+{"fn": "parse", "arg": "2.5weeks"}
+{"fn": "parse", "arg": "2.5 weeks"}
+{"fn": "parse", "arg": "2.5   weeks"}
+{"fn": "parse", "arg": ".5weeks"}
+{"fn": "parse", "arg": ".5 weeks"}
+{"fn": "parse", "arg": ".5   weeks"}
+{"fn": "parse", "arg": "-1weeks"}
+{"fn": "parse", "arg": "-1 weeks"}
+{"fn": "parse", "arg": "-1   weeks"}
+{"fn": "parse", "arg": "-.5weeks"}
+{"fn": "parse", "arg": "-.5 weeks"}
+{"fn": "parse", "arg": "-.5   weeks"}
+{"fn": "parse", "arg": "0weeks"}
+{"fn": "parse", "arg": "0 weeks"}
+{"fn": "parse", "arg": "0   weeks"}
+{"fn": "parse", "arg": "100weeks"}
+{"fn": "parse", "arg": "100 weeks"}
+{"fn": "parse", "arg": "100   weeks"}
+{"fn": "parse", "arg": "1WEEKS"}
+{"fn": "parse", "arg": "1 WEEKS"}
+{"fn": "parse", "arg": "1   WEEKS"}
+{"fn": "parse", "arg": "2.5WEEKS"}
+{"fn": "parse", "arg": "2.5 WEEKS"}
+{"fn": "parse", "arg": "2.5   WEEKS"}
+{"fn": "parse", "arg": ".5WEEKS"}
+{"fn": "parse", "arg": ".5 WEEKS"}
+{"fn": "parse", "arg": ".5   WEEKS"}
+{"fn": "parse", "arg": "-1WEEKS"}
+{"fn": "parse", "arg": "-1 WEEKS"}
+{"fn": "parse", "arg": "-1   WEEKS"}
+{"fn": "parse", "arg": "-.5WEEKS"}
+{"fn": "parse", "arg": "-.5 WEEKS"}
+{"fn": "parse", "arg": "-.5   WEEKS"}
+{"fn": "parse", "arg": "0WEEKS"}
+{"fn": "parse", "arg": "0 WEEKS"}
+{"fn": "parse", "arg": "0   WEEKS"}
+{"fn": "parse", "arg": "100WEEKS"}
+{"fn": "parse", "arg": "100 WEEKS"}
+{"fn": "parse", "arg": "100   WEEKS"}
+{"fn": "parse", "arg": "1Weeks"}
+{"fn": "parse", "arg": "1 Weeks"}
+{"fn": "parse", "arg": "1   Weeks"}
+{"fn": "parse", "arg": "2.5Weeks"}
+{"fn": "parse", "arg": "2.5 Weeks"}
+{"fn": "parse", "arg": "2.5   Weeks"}
+{"fn": "parse", "arg": ".5Weeks"}
+{"fn": "parse", "arg": ".5 Weeks"}
+{"fn": "parse", "arg": ".5   Weeks"}
+{"fn": "parse", "arg": "-1Weeks"}
+{"fn": "parse", "arg": "-1 Weeks"}
+{"fn": "parse", "arg": "-1   Weeks"}
+{"fn": "parse", "arg": "-.5Weeks"}
+{"fn": "parse", "arg": "-.5 Weeks"}
+{"fn": "parse", "arg": "-.5   Weeks"}
+{"fn": "parse", "arg": "0Weeks"}
+{"fn": "parse", "arg": "0 Weeks"}
+{"fn": "parse", "arg": "0   Weeks"}
+{"fn": "parse", "arg": "100Weeks"}
+{"fn": "parse", "arg": "100 Weeks"}
+{"fn": "parse", "arg": "100   Weeks"}
+{"fn": "parse", "arg": "1Weeks"}
+{"fn": "parse", "arg": "1 Weeks"}
+{"fn": "parse", "arg": "1   Weeks"}
+{"fn": "parse", "arg": "2.5Weeks"}
+{"fn": "parse", "arg": "2.5 Weeks"}
+{"fn": "parse", "arg": "2.5   Weeks"}
+{"fn": "parse", "arg": ".5Weeks"}
+{"fn": "parse", "arg": ".5 Weeks"}
+{"fn": "parse", "arg": ".5   Weeks"}
+{"fn": "parse", "arg": "-1Weeks"}
+{"fn": "parse", "arg": "-1 Weeks"}
+{"fn": "parse", "arg": "-1   Weeks"}
+{"fn": "parse", "arg": "-.5Weeks"}
+{"fn": "parse", "arg": "-.5 Weeks"}
+{"fn": "parse", "arg": "-.5   Weeks"}
+{"fn": "parse", "arg": "0Weeks"}
+{"fn": "parse", "arg": "0 Weeks"}
+{"fn": "parse", "arg": "0   Weeks"}
+{"fn": "parse", "arg": "100Weeks"}
+{"fn": "parse", "arg": "100 Weeks"}
+{"fn": "parse", "arg": "100   Weeks"}
+{"fn": "parse", "arg": "1week"}
+{"fn": "parse", "arg": "1 week"}
+{"fn": "parse", "arg": "1   week"}
+{"fn": "parse", "arg": "2.5week"}
+{"fn": "parse", "arg": "2.5 week"}
+{"fn": "parse", "arg": "2.5   week"}
+{"fn": "parse", "arg": ".5week"}
+{"fn": "parse", "arg": ".5 week"}
+{"fn": "parse", "arg": ".5   week"}
+{"fn": "parse", "arg": "-1week"}
+{"fn": "parse", "arg": "-1 week"}
+{"fn": "parse", "arg": "-1   week"}
+{"fn": "parse", "arg": "-.5week"}
+{"fn": "parse", "arg": "-.5 week"}
+{"fn": "parse", "arg": "-.5   week"}
+{"fn": "parse", "arg": "0week"}
+{"fn": "parse", "arg": "0 week"}
+{"fn": "parse", "arg": "0   week"}
+{"fn": "parse", "arg": "100week"}
+{"fn": "parse", "arg": "100 week"}
+{"fn": "parse", "arg": "100   week"}
+{"fn": "parse", "arg": "1WEEK"}
+{"fn": "parse", "arg": "1 WEEK"}
+{"fn": "parse", "arg": "1   WEEK"}
+{"fn": "parse", "arg": "2.5WEEK"}
+{"fn": "parse", "arg": "2.5 WEEK"}
+{"fn": "parse", "arg": "2.5   WEEK"}
+{"fn": "parse", "arg": ".5WEEK"}
+{"fn": "parse", "arg": ".5 WEEK"}
+{"fn": "parse", "arg": ".5   WEEK"}
+{"fn": "parse", "arg": "-1WEEK"}
+{"fn": "parse", "arg": "-1 WEEK"}
+{"fn": "parse", "arg": "-1   WEEK"}
+{"fn": "parse", "arg": "-.5WEEK"}
+{"fn": "parse", "arg": "-.5 WEEK"}
+{"fn": "parse", "arg": "-.5   WEEK"}
+{"fn": "parse", "arg": "0WEEK"}
+{"fn": "parse", "arg": "0 WEEK"}
+{"fn": "parse", "arg": "0   WEEK"}
+{"fn": "parse", "arg": "100WEEK"}
+{"fn": "parse", "arg": "100 WEEK"}
+{"fn": "parse", "arg": "100   WEEK"}
+{"fn": "parse", "arg": "1Week"}
+{"fn": "parse", "arg": "1 Week"}
+{"fn": "parse", "arg": "1   Week"}
+{"fn": "parse", "arg": "2.5Week"}
+{"fn": "parse", "arg": "2.5 Week"}
+{"fn": "parse", "arg": "2.5   Week"}
+{"fn": "parse", "arg": ".5Week"}
+{"fn": "parse", "arg": ".5 Week"}
+{"fn": "parse", "arg": ".5   Week"}
+{"fn": "parse", "arg": "-1Week"}
+{"fn": "parse", "arg": "-1 Week"}
+{"fn": "parse", "arg": "-1   Week"}
+{"fn": "parse", "arg": "-.5Week"}
+{"fn": "parse", "arg": "-.5 Week"}
+{"fn": "parse", "arg": "-.5   Week"}
+{"fn": "parse", "arg": "0Week"}
+{"fn": "parse", "arg": "0 Week"}
+{"fn": "parse", "arg": "0   Week"}
+{"fn": "parse", "arg": "100Week"}
+{"fn": "parse", "arg": "100 Week"}
+{"fn": "parse", "arg": "100   Week"}
+{"fn": "parse", "arg": "1Week"}
+{"fn": "parse", "arg": "1 Week"}
+{"fn": "parse", "arg": "1   Week"}
+{"fn": "parse", "arg": "2.5Week"}
+{"fn": "parse", "arg": "2.5 Week"}
+{"fn": "parse", "arg": "2.5   Week"}
+{"fn": "parse", "arg": ".5Week"}
+{"fn": "parse", "arg": ".5 Week"}
+{"fn": "parse", "arg": ".5   Week"}
+{"fn": "parse", "arg": "-1Week"}
+{"fn": "parse", "arg": "-1 Week"}
+{"fn": "parse", "arg": "-1   Week"}
+{"fn": "parse", "arg": "-.5Week"}
+{"fn": "parse", "arg": "-.5 Week"}
+{"fn": "parse", "arg": "-.5   Week"}
+{"fn": "parse", "arg": "0Week"}
+{"fn": "parse", "arg": "0 Week"}
+{"fn": "parse", "arg": "0   Week"}
+{"fn": "parse", "arg": "100Week"}
+{"fn": "parse", "arg": "100 Week"}
+{"fn": "parse", "arg": "100   Week"}
+{"fn": "parse", "arg": "1w"}
+{"fn": "parse", "arg": "1 w"}
+{"fn": "parse", "arg": "1   w"}
+{"fn": "parse", "arg": "2.5w"}
+{"fn": "parse", "arg": "2.5 w"}
+{"fn": "parse", "arg": "2.5   w"}
+{"fn": "parse", "arg": ".5w"}
+{"fn": "parse", "arg": ".5 w"}
+{"fn": "parse", "arg": ".5   w"}
+{"fn": "parse", "arg": "-1w"}
+{"fn": "parse", "arg": "-1 w"}
+{"fn": "parse", "arg": "-1   w"}
+{"fn": "parse", "arg": "-.5w"}
+{"fn": "parse", "arg": "-.5 w"}
+{"fn": "parse", "arg": "-.5   w"}
+{"fn": "parse", "arg": "0w"}
+{"fn": "parse", "arg": "0 w"}
+{"fn": "parse", "arg": "0   w"}
+{"fn": "parse", "arg": "100w"}
+{"fn": "parse", "arg": "100 w"}
+{"fn": "parse", "arg": "100   w"}
+{"fn": "parse", "arg": "1W"}
+{"fn": "parse", "arg": "1 W"}
+{"fn": "parse", "arg": "1   W"}
+{"fn": "parse", "arg": "2.5W"}
+{"fn": "parse", "arg": "2.5 W"}
+{"fn": "parse", "arg": "2.5   W"}
+{"fn": "parse", "arg": ".5W"}
+{"fn": "parse", "arg": ".5 W"}
+{"fn": "parse", "arg": ".5   W"}
+{"fn": "parse", "arg": "-1W"}
+{"fn": "parse", "arg": "-1 W"}
+{"fn": "parse", "arg": "-1   W"}
+{"fn": "parse", "arg": "-.5W"}
+{"fn": "parse", "arg": "-.5 W"}
+{"fn": "parse", "arg": "-.5   W"}
+{"fn": "parse", "arg": "0W"}
+{"fn": "parse", "arg": "0 W"}
+{"fn": "parse", "arg": "0   W"}
+{"fn": "parse", "arg": "100W"}
+{"fn": "parse", "arg": "100 W"}
+{"fn": "parse", "arg": "100   W"}
+{"fn": "parse", "arg": "1W"}
+{"fn": "parse", "arg": "1 W"}
+{"fn": "parse", "arg": "1   W"}
+{"fn": "parse", "arg": "2.5W"}
+{"fn": "parse", "arg": "2.5 W"}
+{"fn": "parse", "arg": "2.5   W"}
+{"fn": "parse", "arg": ".5W"}
+{"fn": "parse", "arg": ".5 W"}
+{"fn": "parse", "arg": ".5   W"}
+{"fn": "parse", "arg": "-1W"}
+{"fn": "parse", "arg": "-1 W"}
+{"fn": "parse", "arg": "-1   W"}
+{"fn": "parse", "arg": "-.5W"}
+{"fn": "parse", "arg": "-.5 W"}
+{"fn": "parse", "arg": "-.5   W"}
+{"fn": "parse", "arg": "0W"}
+{"fn": "parse", "arg": "0 W"}
+{"fn": "parse", "arg": "0   W"}
+{"fn": "parse", "arg": "100W"}
+{"fn": "parse", "arg": "100 W"}
+{"fn": "parse", "arg": "100   W"}
+{"fn": "parse", "arg": "1W"}
+{"fn": "parse", "arg": "1 W"}
+{"fn": "parse", "arg": "1   W"}
+{"fn": "parse", "arg": "2.5W"}
+{"fn": "parse", "arg": "2.5 W"}
+{"fn": "parse", "arg": "2.5   W"}
+{"fn": "parse", "arg": ".5W"}
+{"fn": "parse", "arg": ".5 W"}
+{"fn": "parse", "arg": ".5   W"}
+{"fn": "parse", "arg": "-1W"}
+{"fn": "parse", "arg": "-1 W"}
+{"fn": "parse", "arg": "-1   W"}
+{"fn": "parse", "arg": "-.5W"}
+{"fn": "parse", "arg": "-.5 W"}
+{"fn": "parse", "arg": "-.5   W"}
+{"fn": "parse", "arg": "0W"}
+{"fn": "parse", "arg": "0 W"}
+{"fn": "parse", "arg": "0   W"}
+{"fn": "parse", "arg": "100W"}
+{"fn": "parse", "arg": "100 W"}
+{"fn": "parse", "arg": "100   W"}
+{"fn": "parse", "arg": "1months"}
+{"fn": "parse", "arg": "1 months"}
+{"fn": "parse", "arg": "1   months"}
+{"fn": "parse", "arg": "2.5months"}
+{"fn": "parse", "arg": "2.5 months"}
+{"fn": "parse", "arg": "2.5   months"}
+{"fn": "parse", "arg": ".5months"}
+{"fn": "parse", "arg": ".5 months"}
+{"fn": "parse", "arg": ".5   months"}
+{"fn": "parse", "arg": "-1months"}
+{"fn": "parse", "arg": "-1 months"}
+{"fn": "parse", "arg": "-1   months"}
+{"fn": "parse", "arg": "-.5months"}
+{"fn": "parse", "arg": "-.5 months"}
+{"fn": "parse", "arg": "-.5   months"}
+{"fn": "parse", "arg": "0months"}
+{"fn": "parse", "arg": "0 months"}
+{"fn": "parse", "arg": "0   months"}
+{"fn": "parse", "arg": "100months"}
+{"fn": "parse", "arg": "100 months"}
+{"fn": "parse", "arg": "100   months"}
+{"fn": "parse", "arg": "1MONTHS"}
+{"fn": "parse", "arg": "1 MONTHS"}
+{"fn": "parse", "arg": "1   MONTHS"}
+{"fn": "parse", "arg": "2.5MONTHS"}
+{"fn": "parse", "arg": "2.5 MONTHS"}
+{"fn": "parse", "arg": "2.5   MONTHS"}
+{"fn": "parse", "arg": ".5MONTHS"}
+{"fn": "parse", "arg": ".5 MONTHS"}
+{"fn": "parse", "arg": ".5   MONTHS"}
+{"fn": "parse", "arg": "-1MONTHS"}
+{"fn": "parse", "arg": "-1 MONTHS"}
+{"fn": "parse", "arg": "-1   MONTHS"}
+{"fn": "parse", "arg": "-.5MONTHS"}
+{"fn": "parse", "arg": "-.5 MONTHS"}
+{"fn": "parse", "arg": "-.5   MONTHS"}
+{"fn": "parse", "arg": "0MONTHS"}
+{"fn": "parse", "arg": "0 MONTHS"}
+{"fn": "parse", "arg": "0   MONTHS"}
+{"fn": "parse", "arg": "100MONTHS"}
+{"fn": "parse", "arg": "100 MONTHS"}
+{"fn": "parse", "arg": "100   MONTHS"}
+{"fn": "parse", "arg": "1Months"}
+{"fn": "parse", "arg": "1 Months"}
+{"fn": "parse", "arg": "1   Months"}
+{"fn": "parse", "arg": "2.5Months"}
+{"fn": "parse", "arg": "2.5 Months"}
+{"fn": "parse", "arg": "2.5   Months"}
+{"fn": "parse", "arg": ".5Months"}
+{"fn": "parse", "arg": ".5 Months"}
+{"fn": "parse", "arg": ".5   Months"}
+{"fn": "parse", "arg": "-1Months"}
+{"fn": "parse", "arg": "-1 Months"}
+{"fn": "parse", "arg": "-1   Months"}
+{"fn": "parse", "arg": "-.5Months"}
+{"fn": "parse", "arg": "-.5 Months"}
+{"fn": "parse", "arg": "-.5   Months"}
+{"fn": "parse", "arg": "0Months"}
+{"fn": "parse", "arg": "0 Months"}
+{"fn": "parse", "arg": "0   Months"}
+{"fn": "parse", "arg": "100Months"}
+{"fn": "parse", "arg": "100 Months"}
+{"fn": "parse", "arg": "100   Months"}
+{"fn": "parse", "arg": "1Months"}
+{"fn": "parse", "arg": "1 Months"}
+{"fn": "parse", "arg": "1   Months"}
+{"fn": "parse", "arg": "2.5Months"}
+{"fn": "parse", "arg": "2.5 Months"}
+{"fn": "parse", "arg": "2.5   Months"}
+{"fn": "parse", "arg": ".5Months"}
+{"fn": "parse", "arg": ".5 Months"}
+{"fn": "parse", "arg": ".5   Months"}
+{"fn": "parse", "arg": "-1Months"}
+{"fn": "parse", "arg": "-1 Months"}
+{"fn": "parse", "arg": "-1   Months"}
+{"fn": "parse", "arg": "-.5Months"}
+{"fn": "parse", "arg": "-.5 Months"}
+{"fn": "parse", "arg": "-.5   Months"}
+{"fn": "parse", "arg": "0Months"}
+{"fn": "parse", "arg": "0 Months"}
+{"fn": "parse", "arg": "0   Months"}
+{"fn": "parse", "arg": "100Months"}
+{"fn": "parse", "arg": "100 Months"}
+{"fn": "parse", "arg": "100   Months"}
+{"fn": "parse", "arg": "1month"}
+{"fn": "parse", "arg": "1 month"}
+{"fn": "parse", "arg": "1   month"}
+{"fn": "parse", "arg": "2.5month"}
+{"fn": "parse", "arg": "2.5 month"}
+{"fn": "parse", "arg": "2.5   month"}
+{"fn": "parse", "arg": ".5month"}
+{"fn": "parse", "arg": ".5 month"}
+{"fn": "parse", "arg": ".5   month"}
+{"fn": "parse", "arg": "-1month"}
+{"fn": "parse", "arg": "-1 month"}
+{"fn": "parse", "arg": "-1   month"}
+{"fn": "parse", "arg": "-.5month"}
+{"fn": "parse", "arg": "-.5 month"}
+{"fn": "parse", "arg": "-.5   month"}
+{"fn": "parse", "arg": "0month"}
+{"fn": "parse", "arg": "0 month"}
+{"fn": "parse", "arg": "0   month"}
+{"fn": "parse", "arg": "100month"}
+{"fn": "parse", "arg": "100 month"}
+{"fn": "parse", "arg": "100   month"}
+{"fn": "parse", "arg": "1MONTH"}
+{"fn": "parse", "arg": "1 MONTH"}
+{"fn": "parse", "arg": "1   MONTH"}
+{"fn": "parse", "arg": "2.5MONTH"}
+{"fn": "parse", "arg": "2.5 MONTH"}
+{"fn": "parse", "arg": "2.5   MONTH"}
+{"fn": "parse", "arg": ".5MONTH"}
+{"fn": "parse", "arg": ".5 MONTH"}
+{"fn": "parse", "arg": ".5   MONTH"}
+{"fn": "parse", "arg": "-1MONTH"}
+{"fn": "parse", "arg": "-1 MONTH"}
+{"fn": "parse", "arg": "-1   MONTH"}
+{"fn": "parse", "arg": "-.5MONTH"}
+{"fn": "parse", "arg": "-.5 MONTH"}
+{"fn": "parse", "arg": "-.5   MONTH"}
+{"fn": "parse", "arg": "0MONTH"}
+{"fn": "parse", "arg": "0 MONTH"}
+{"fn": "parse", "arg": "0   MONTH"}
+{"fn": "parse", "arg": "100MONTH"}
+{"fn": "parse", "arg": "100 MONTH"}
+{"fn": "parse", "arg": "100   MONTH"}
+{"fn": "parse", "arg": "1Month"}
+{"fn": "parse", "arg": "1 Month"}
+{"fn": "parse", "arg": "1   Month"}
+{"fn": "parse", "arg": "2.5Month"}
+{"fn": "parse", "arg": "2.5 Month"}
+{"fn": "parse", "arg": "2.5   Month"}
+{"fn": "parse", "arg": ".5Month"}
+{"fn": "parse", "arg": ".5 Month"}
+{"fn": "parse", "arg": ".5   Month"}
+{"fn": "parse", "arg": "-1Month"}
+{"fn": "parse", "arg": "-1 Month"}
+{"fn": "parse", "arg": "-1   Month"}
+{"fn": "parse", "arg": "-.5Month"}
+{"fn": "parse", "arg": "-.5 Month"}
+{"fn": "parse", "arg": "-.5   Month"}
+{"fn": "parse", "arg": "0Month"}
+{"fn": "parse", "arg": "0 Month"}
+{"fn": "parse", "arg": "0   Month"}
+{"fn": "parse", "arg": "100Month"}
+{"fn": "parse", "arg": "100 Month"}
+{"fn": "parse", "arg": "100   Month"}
+{"fn": "parse", "arg": "1Month"}
+{"fn": "parse", "arg": "1 Month"}
+{"fn": "parse", "arg": "1   Month"}
+{"fn": "parse", "arg": "2.5Month"}
+{"fn": "parse", "arg": "2.5 Month"}
+{"fn": "parse", "arg": "2.5   Month"}
+{"fn": "parse", "arg": ".5Month"}
+{"fn": "parse", "arg": ".5 Month"}
+{"fn": "parse", "arg": ".5   Month"}
+{"fn": "parse", "arg": "-1Month"}
+{"fn": "parse", "arg": "-1 Month"}
+{"fn": "parse", "arg": "-1   Month"}
+{"fn": "parse", "arg": "-.5Month"}
+{"fn": "parse", "arg": "-.5 Month"}
+{"fn": "parse", "arg": "-.5   Month"}
+{"fn": "parse", "arg": "0Month"}
+{"fn": "parse", "arg": "0 Month"}
+{"fn": "parse", "arg": "0   Month"}
+{"fn": "parse", "arg": "100Month"}
+{"fn": "parse", "arg": "100 Month"}
+{"fn": "parse", "arg": "100   Month"}
+{"fn": "parse", "arg": "1mo"}
+{"fn": "parse", "arg": "1 mo"}
+{"fn": "parse", "arg": "1   mo"}
+{"fn": "parse", "arg": "2.5mo"}
+{"fn": "parse", "arg": "2.5 mo"}
+{"fn": "parse", "arg": "2.5   mo"}
+{"fn": "parse", "arg": ".5mo"}
+{"fn": "parse", "arg": ".5 mo"}
+{"fn": "parse", "arg": ".5   mo"}
+{"fn": "parse", "arg": "-1mo"}
+{"fn": "parse", "arg": "-1 mo"}
+{"fn": "parse", "arg": "-1   mo"}
+{"fn": "parse", "arg": "-.5mo"}
+{"fn": "parse", "arg": "-.5 mo"}
+{"fn": "parse", "arg": "-.5   mo"}
+{"fn": "parse", "arg": "0mo"}
+{"fn": "parse", "arg": "0 mo"}
+{"fn": "parse", "arg": "0   mo"}
+{"fn": "parse", "arg": "100mo"}
+{"fn": "parse", "arg": "100 mo"}
+{"fn": "parse", "arg": "100   mo"}
+{"fn": "parse", "arg": "1MO"}
+{"fn": "parse", "arg": "1 MO"}
+{"fn": "parse", "arg": "1   MO"}
+{"fn": "parse", "arg": "2.5MO"}
+{"fn": "parse", "arg": "2.5 MO"}
+{"fn": "parse", "arg": "2.5   MO"}
+{"fn": "parse", "arg": ".5MO"}
+{"fn": "parse", "arg": ".5 MO"}
+{"fn": "parse", "arg": ".5   MO"}
+{"fn": "parse", "arg": "-1MO"}
+{"fn": "parse", "arg": "-1 MO"}
+{"fn": "parse", "arg": "-1   MO"}
+{"fn": "parse", "arg": "-.5MO"}
+{"fn": "parse", "arg": "-.5 MO"}
+{"fn": "parse", "arg": "-.5   MO"}
+{"fn": "parse", "arg": "0MO"}
+{"fn": "parse", "arg": "0 MO"}
+{"fn": "parse", "arg": "0   MO"}
+{"fn": "parse", "arg": "100MO"}
+{"fn": "parse", "arg": "100 MO"}
+{"fn": "parse", "arg": "100   MO"}
+{"fn": "parse", "arg": "1Mo"}
+{"fn": "parse", "arg": "1 Mo"}
+{"fn": "parse", "arg": "1   Mo"}
+{"fn": "parse", "arg": "2.5Mo"}
+{"fn": "parse", "arg": "2.5 Mo"}
+{"fn": "parse", "arg": "2.5   Mo"}
+{"fn": "parse", "arg": ".5Mo"}
+{"fn": "parse", "arg": ".5 Mo"}
+{"fn": "parse", "arg": ".5   Mo"}
+{"fn": "parse", "arg": "-1Mo"}
+{"fn": "parse", "arg": "-1 Mo"}
+{"fn": "parse", "arg": "-1   Mo"}
+{"fn": "parse", "arg": "-.5Mo"}
+{"fn": "parse", "arg": "-.5 Mo"}
+{"fn": "parse", "arg": "-.5   Mo"}
+{"fn": "parse", "arg": "0Mo"}
+{"fn": "parse", "arg": "0 Mo"}
+{"fn": "parse", "arg": "0   Mo"}
+{"fn": "parse", "arg": "100Mo"}
+{"fn": "parse", "arg": "100 Mo"}
+{"fn": "parse", "arg": "100   Mo"}
+{"fn": "parse", "arg": "1Mo"}
+{"fn": "parse", "arg": "1 Mo"}
+{"fn": "parse", "arg": "1   Mo"}
+{"fn": "parse", "arg": "2.5Mo"}
+{"fn": "parse", "arg": "2.5 Mo"}
+{"fn": "parse", "arg": "2.5   Mo"}
+{"fn": "parse", "arg": ".5Mo"}
+{"fn": "parse", "arg": ".5 Mo"}
+{"fn": "parse", "arg": ".5   Mo"}
+{"fn": "parse", "arg": "-1Mo"}
+{"fn": "parse", "arg": "-1 Mo"}
+{"fn": "parse", "arg": "-1   Mo"}
+{"fn": "parse", "arg": "-.5Mo"}
+{"fn": "parse", "arg": "-.5 Mo"}
+{"fn": "parse", "arg": "-.5   Mo"}
+{"fn": "parse", "arg": "0Mo"}
+{"fn": "parse", "arg": "0 Mo"}
+{"fn": "parse", "arg": "0   Mo"}
+{"fn": "parse", "arg": "100Mo"}
+{"fn": "parse", "arg": "100 Mo"}
+{"fn": "parse", "arg": "100   Mo"}
+{"fn": "parse", "arg": "1years"}
+{"fn": "parse", "arg": "1 years"}
+{"fn": "parse", "arg": "1   years"}
+{"fn": "parse", "arg": "2.5years"}
+{"fn": "parse", "arg": "2.5 years"}
+{"fn": "parse", "arg": "2.5   years"}
+{"fn": "parse", "arg": ".5years"}
+{"fn": "parse", "arg": ".5 years"}
+{"fn": "parse", "arg": ".5   years"}
+{"fn": "parse", "arg": "-1years"}
+{"fn": "parse", "arg": "-1 years"}
+{"fn": "parse", "arg": "-1   years"}
+{"fn": "parse", "arg": "-.5years"}
+{"fn": "parse", "arg": "-.5 years"}
+{"fn": "parse", "arg": "-.5   years"}
+{"fn": "parse", "arg": "0years"}
+{"fn": "parse", "arg": "0 years"}
+{"fn": "parse", "arg": "0   years"}
+{"fn": "parse", "arg": "100years"}
+{"fn": "parse", "arg": "100 years"}
+{"fn": "parse", "arg": "100   years"}
+{"fn": "parse", "arg": "1YEARS"}
+{"fn": "parse", "arg": "1 YEARS"}
+{"fn": "parse", "arg": "1   YEARS"}
+{"fn": "parse", "arg": "2.5YEARS"}
+{"fn": "parse", "arg": "2.5 YEARS"}
+{"fn": "parse", "arg": "2.5   YEARS"}
+{"fn": "parse", "arg": ".5YEARS"}
+{"fn": "parse", "arg": ".5 YEARS"}
+{"fn": "parse", "arg": ".5   YEARS"}
+{"fn": "parse", "arg": "-1YEARS"}
+{"fn": "parse", "arg": "-1 YEARS"}
+{"fn": "parse", "arg": "-1   YEARS"}
+{"fn": "parse", "arg": "-.5YEARS"}
+{"fn": "parse", "arg": "-.5 YEARS"}
+{"fn": "parse", "arg": "-.5   YEARS"}
+{"fn": "parse", "arg": "0YEARS"}
+{"fn": "parse", "arg": "0 YEARS"}
+{"fn": "parse", "arg": "0   YEARS"}
+{"fn": "parse", "arg": "100YEARS"}
+{"fn": "parse", "arg": "100 YEARS"}
+{"fn": "parse", "arg": "100   YEARS"}
+{"fn": "parse", "arg": "1Years"}
+{"fn": "parse", "arg": "1 Years"}
+{"fn": "parse", "arg": "1   Years"}
+{"fn": "parse", "arg": "2.5Years"}
+{"fn": "parse", "arg": "2.5 Years"}
+{"fn": "parse", "arg": "2.5   Years"}
+{"fn": "parse", "arg": ".5Years"}
+{"fn": "parse", "arg": ".5 Years"}
+{"fn": "parse", "arg": ".5   Years"}
+{"fn": "parse", "arg": "-1Years"}
+{"fn": "parse", "arg": "-1 Years"}
+{"fn": "parse", "arg": "-1   Years"}
+{"fn": "parse", "arg": "-.5Years"}
+{"fn": "parse", "arg": "-.5 Years"}
+{"fn": "parse", "arg": "-.5   Years"}
+{"fn": "parse", "arg": "0Years"}
+{"fn": "parse", "arg": "0 Years"}
+{"fn": "parse", "arg": "0   Years"}
+{"fn": "parse", "arg": "100Years"}
+{"fn": "parse", "arg": "100 Years"}
+{"fn": "parse", "arg": "100   Years"}
+{"fn": "parse", "arg": "1Years"}
+{"fn": "parse", "arg": "1 Years"}
+{"fn": "parse", "arg": "1   Years"}
+{"fn": "parse", "arg": "2.5Years"}
+{"fn": "parse", "arg": "2.5 Years"}
+{"fn": "parse", "arg": "2.5   Years"}
+{"fn": "parse", "arg": ".5Years"}
+{"fn": "parse", "arg": ".5 Years"}
+{"fn": "parse", "arg": ".5   Years"}
+{"fn": "parse", "arg": "-1Years"}
+{"fn": "parse", "arg": "-1 Years"}
+{"fn": "parse", "arg": "-1   Years"}
+{"fn": "parse", "arg": "-.5Years"}
+{"fn": "parse", "arg": "-.5 Years"}
+{"fn": "parse", "arg": "-.5   Years"}
+{"fn": "parse", "arg": "0Years"}
+{"fn": "parse", "arg": "0 Years"}
+{"fn": "parse", "arg": "0   Years"}
+{"fn": "parse", "arg": "100Years"}
+{"fn": "parse", "arg": "100 Years"}
+{"fn": "parse", "arg": "100   Years"}
+{"fn": "parse", "arg": "1year"}
+{"fn": "parse", "arg": "1 year"}
+{"fn": "parse", "arg": "1   year"}
+{"fn": "parse", "arg": "2.5year"}
+{"fn": "parse", "arg": "2.5 year"}
+{"fn": "parse", "arg": "2.5   year"}
+{"fn": "parse", "arg": ".5year"}
+{"fn": "parse", "arg": ".5 year"}
+{"fn": "parse", "arg": ".5   year"}
+{"fn": "parse", "arg": "-1year"}
+{"fn": "parse", "arg": "-1 year"}
+{"fn": "parse", "arg": "-1   year"}
+{"fn": "parse", "arg": "-.5year"}
+{"fn": "parse", "arg": "-.5 year"}
+{"fn": "parse", "arg": "-.5   year"}
+{"fn": "parse", "arg": "0year"}
+{"fn": "parse", "arg": "0 year"}
+{"fn": "parse", "arg": "0   year"}
+{"fn": "parse", "arg": "100year"}
+{"fn": "parse", "arg": "100 year"}
+{"fn": "parse", "arg": "100   year"}
+{"fn": "parse", "arg": "1YEAR"}
+{"fn": "parse", "arg": "1 YEAR"}
+{"fn": "parse", "arg": "1   YEAR"}
+{"fn": "parse", "arg": "2.5YEAR"}
+{"fn": "parse", "arg": "2.5 YEAR"}
+{"fn": "parse", "arg": "2.5   YEAR"}
+{"fn": "parse", "arg": ".5YEAR"}
+{"fn": "parse", "arg": ".5 YEAR"}
+{"fn": "parse", "arg": ".5   YEAR"}
+{"fn": "parse", "arg": "-1YEAR"}
+{"fn": "parse", "arg": "-1 YEAR"}
+{"fn": "parse", "arg": "-1   YEAR"}
+{"fn": "parse", "arg": "-.5YEAR"}
+{"fn": "parse", "arg": "-.5 YEAR"}
+{"fn": "parse", "arg": "-.5   YEAR"}
+{"fn": "parse", "arg": "0YEAR"}
+{"fn": "parse", "arg": "0 YEAR"}
+{"fn": "parse", "arg": "0   YEAR"}
+{"fn": "parse", "arg": "100YEAR"}
+{"fn": "parse", "arg": "100 YEAR"}
+{"fn": "parse", "arg": "100   YEAR"}
+{"fn": "parse", "arg": "1Year"}
+{"fn": "parse", "arg": "1 Year"}
+{"fn": "parse", "arg": "1   Year"}
+{"fn": "parse", "arg": "2.5Year"}
+{"fn": "parse", "arg": "2.5 Year"}
+{"fn": "parse", "arg": "2.5   Year"}
+{"fn": "parse", "arg": ".5Year"}
+{"fn": "parse", "arg": ".5 Year"}
+{"fn": "parse", "arg": ".5   Year"}
+{"fn": "parse", "arg": "-1Year"}
+{"fn": "parse", "arg": "-1 Year"}
+{"fn": "parse", "arg": "-1   Year"}
+{"fn": "parse", "arg": "-.5Year"}
+{"fn": "parse", "arg": "-.5 Year"}
+{"fn": "parse", "arg": "-.5   Year"}
+{"fn": "parse", "arg": "0Year"}
+{"fn": "parse", "arg": "0 Year"}
+{"fn": "parse", "arg": "0   Year"}
+{"fn": "parse", "arg": "100Year"}
+{"fn": "parse", "arg": "100 Year"}
+{"fn": "parse", "arg": "100   Year"}
+{"fn": "parse", "arg": "1Year"}
+{"fn": "parse", "arg": "1 Year"}
+{"fn": "parse", "arg": "1   Year"}
+{"fn": "parse", "arg": "2.5Year"}
+{"fn": "parse", "arg": "2.5 Year"}
+{"fn": "parse", "arg": "2.5   Year"}
+{"fn": "parse", "arg": ".5Year"}
+{"fn": "parse", "arg": ".5 Year"}
+{"fn": "parse", "arg": ".5   Year"}
+{"fn": "parse", "arg": "-1Year"}
+{"fn": "parse", "arg": "-1 Year"}
+{"fn": "parse", "arg": "-1   Year"}
+{"fn": "parse", "arg": "-.5Year"}
+{"fn": "parse", "arg": "-.5 Year"}
+{"fn": "parse", "arg": "-.5   Year"}
+{"fn": "parse", "arg": "0Year"}
+{"fn": "parse", "arg": "0 Year"}
+{"fn": "parse", "arg": "0   Year"}
+{"fn": "parse", "arg": "100Year"}
+{"fn": "parse", "arg": "100 Year"}
+{"fn": "parse", "arg": "100   Year"}
+{"fn": "parse", "arg": "1yrs"}
+{"fn": "parse", "arg": "1 yrs"}
+{"fn": "parse", "arg": "1   yrs"}
+{"fn": "parse", "arg": "2.5yrs"}
+{"fn": "parse", "arg": "2.5 yrs"}
+{"fn": "parse", "arg": "2.5   yrs"}
+{"fn": "parse", "arg": ".5yrs"}
+{"fn": "parse", "arg": ".5 yrs"}
+{"fn": "parse", "arg": ".5   yrs"}
+{"fn": "parse", "arg": "-1yrs"}
+{"fn": "parse", "arg": "-1 yrs"}
+{"fn": "parse", "arg": "-1   yrs"}
+{"fn": "parse", "arg": "-.5yrs"}
+{"fn": "parse", "arg": "-.5 yrs"}
+{"fn": "parse", "arg": "-.5   yrs"}
+{"fn": "parse", "arg": "0yrs"}
+{"fn": "parse", "arg": "0 yrs"}
+{"fn": "parse", "arg": "0   yrs"}
+{"fn": "parse", "arg": "100yrs"}
+{"fn": "parse", "arg": "100 yrs"}
+{"fn": "parse", "arg": "100   yrs"}
+{"fn": "parse", "arg": "1YRS"}
+{"fn": "parse", "arg": "1 YRS"}
+{"fn": "parse", "arg": "1   YRS"}
+{"fn": "parse", "arg": "2.5YRS"}
+{"fn": "parse", "arg": "2.5 YRS"}
+{"fn": "parse", "arg": "2.5   YRS"}
+{"fn": "parse", "arg": ".5YRS"}
+{"fn": "parse", "arg": ".5 YRS"}
+{"fn": "parse", "arg": ".5   YRS"}
+{"fn": "parse", "arg": "-1YRS"}
+{"fn": "parse", "arg": "-1 YRS"}
+{"fn": "parse", "arg": "-1   YRS"}
+{"fn": "parse", "arg": "-.5YRS"}
+{"fn": "parse", "arg": "-.5 YRS"}
+{"fn": "parse", "arg": "-.5   YRS"}
+{"fn": "parse", "arg": "0YRS"}
+{"fn": "parse", "arg": "0 YRS"}
+{"fn": "parse", "arg": "0   YRS"}
+{"fn": "parse", "arg": "100YRS"}
+{"fn": "parse", "arg": "100 YRS"}
+{"fn": "parse", "arg": "100   YRS"}
+{"fn": "parse", "arg": "1Yrs"}
+{"fn": "parse", "arg": "1 Yrs"}
+{"fn": "parse", "arg": "1   Yrs"}
+{"fn": "parse", "arg": "2.5Yrs"}
+{"fn": "parse", "arg": "2.5 Yrs"}
+{"fn": "parse", "arg": "2.5   Yrs"}
+{"fn": "parse", "arg": ".5Yrs"}
+{"fn": "parse", "arg": ".5 Yrs"}
+{"fn": "parse", "arg": ".5   Yrs"}
+{"fn": "parse", "arg": "-1Yrs"}
+{"fn": "parse", "arg": "-1 Yrs"}
+{"fn": "parse", "arg": "-1   Yrs"}
+{"fn": "parse", "arg": "-.5Yrs"}
+{"fn": "parse", "arg": "-.5 Yrs"}
+{"fn": "parse", "arg": "-.5   Yrs"}
+{"fn": "parse", "arg": "0Yrs"}
+{"fn": "parse", "arg": "0 Yrs"}
+{"fn": "parse", "arg": "0   Yrs"}
+{"fn": "parse", "arg": "100Yrs"}
+{"fn": "parse", "arg": "100 Yrs"}
+{"fn": "parse", "arg": "100   Yrs"}
+{"fn": "parse", "arg": "1Yrs"}
+{"fn": "parse", "arg": "1 Yrs"}
+{"fn": "parse", "arg": "1   Yrs"}
+{"fn": "parse", "arg": "2.5Yrs"}
+{"fn": "parse", "arg": "2.5 Yrs"}
+{"fn": "parse", "arg": "2.5   Yrs"}
+{"fn": "parse", "arg": ".5Yrs"}
+{"fn": "parse", "arg": ".5 Yrs"}
+{"fn": "parse", "arg": ".5   Yrs"}
+{"fn": "parse", "arg": "-1Yrs"}
+{"fn": "parse", "arg": "-1 Yrs"}
+{"fn": "parse", "arg": "-1   Yrs"}
+{"fn": "parse", "arg": "-.5Yrs"}
+{"fn": "parse", "arg": "-.5 Yrs"}
+{"fn": "parse", "arg": "-.5   Yrs"}
+{"fn": "parse", "arg": "0Yrs"}
+{"fn": "parse", "arg": "0 Yrs"}
+{"fn": "parse", "arg": "0   Yrs"}
+{"fn": "parse", "arg": "100Yrs"}
+{"fn": "parse", "arg": "100 Yrs"}
+{"fn": "parse", "arg": "100   Yrs"}
+{"fn": "parse", "arg": "1yr"}
+{"fn": "parse", "arg": "1 yr"}
+{"fn": "parse", "arg": "1   yr"}
+{"fn": "parse", "arg": "2.5yr"}
+{"fn": "parse", "arg": "2.5 yr"}
+{"fn": "parse", "arg": "2.5   yr"}
+{"fn": "parse", "arg": ".5yr"}
+{"fn": "parse", "arg": ".5 yr"}
+{"fn": "parse", "arg": ".5   yr"}
+{"fn": "parse", "arg": "-1yr"}
+{"fn": "parse", "arg": "-1 yr"}
+{"fn": "parse", "arg": "-1   yr"}
+{"fn": "parse", "arg": "-.5yr"}
+{"fn": "parse", "arg": "-.5 yr"}
+{"fn": "parse", "arg": "-.5   yr"}
+{"fn": "parse", "arg": "0yr"}
+{"fn": "parse", "arg": "0 yr"}
+{"fn": "parse", "arg": "0   yr"}
+{"fn": "parse", "arg": "100yr"}
+{"fn": "parse", "arg": "100 yr"}
+{"fn": "parse", "arg": "100   yr"}
+{"fn": "parse", "arg": "1YR"}
+{"fn": "parse", "arg": "1 YR"}
+{"fn": "parse", "arg": "1   YR"}
+{"fn": "parse", "arg": "2.5YR"}
+{"fn": "parse", "arg": "2.5 YR"}
+{"fn": "parse", "arg": "2.5   YR"}
+{"fn": "parse", "arg": ".5YR"}
+{"fn": "parse", "arg": ".5 YR"}
+{"fn": "parse", "arg": ".5   YR"}
+{"fn": "parse", "arg": "-1YR"}
+{"fn": "parse", "arg": "-1 YR"}
+{"fn": "parse", "arg": "-1   YR"}
+{"fn": "parse", "arg": "-.5YR"}
+{"fn": "parse", "arg": "-.5 YR"}
+{"fn": "parse", "arg": "-.5   YR"}
+{"fn": "parse", "arg": "0YR"}
+{"fn": "parse", "arg": "0 YR"}
+{"fn": "parse", "arg": "0   YR"}
+{"fn": "parse", "arg": "100YR"}
+{"fn": "parse", "arg": "100 YR"}
+{"fn": "parse", "arg": "100   YR"}
+{"fn": "parse", "arg": "1Yr"}
+{"fn": "parse", "arg": "1 Yr"}
+{"fn": "parse", "arg": "1   Yr"}
+{"fn": "parse", "arg": "2.5Yr"}
+{"fn": "parse", "arg": "2.5 Yr"}
+{"fn": "parse", "arg": "2.5   Yr"}
+{"fn": "parse", "arg": ".5Yr"}
+{"fn": "parse", "arg": ".5 Yr"}
+{"fn": "parse", "arg": ".5   Yr"}
+{"fn": "parse", "arg": "-1Yr"}
+{"fn": "parse", "arg": "-1 Yr"}
+{"fn": "parse", "arg": "-1   Yr"}
+{"fn": "parse", "arg": "-.5Yr"}
+{"fn": "parse", "arg": "-.5 Yr"}
+{"fn": "parse", "arg": "-.5   Yr"}
+{"fn": "parse", "arg": "0Yr"}
+{"fn": "parse", "arg": "0 Yr"}
+{"fn": "parse", "arg": "0   Yr"}
+{"fn": "parse", "arg": "100Yr"}
+{"fn": "parse", "arg": "100 Yr"}
+{"fn": "parse", "arg": "100   Yr"}
+{"fn": "parse", "arg": "1Yr"}
+{"fn": "parse", "arg": "1 Yr"}
+{"fn": "parse", "arg": "1   Yr"}
+{"fn": "parse", "arg": "2.5Yr"}
+{"fn": "parse", "arg": "2.5 Yr"}
+{"fn": "parse", "arg": "2.5   Yr"}
+{"fn": "parse", "arg": ".5Yr"}
+{"fn": "parse", "arg": ".5 Yr"}
+{"fn": "parse", "arg": ".5   Yr"}
+{"fn": "parse", "arg": "-1Yr"}
+{"fn": "parse", "arg": "-1 Yr"}
+{"fn": "parse", "arg": "-1   Yr"}
+{"fn": "parse", "arg": "-.5Yr"}
+{"fn": "parse", "arg": "-.5 Yr"}
+{"fn": "parse", "arg": "-.5   Yr"}
+{"fn": "parse", "arg": "0Yr"}
+{"fn": "parse", "arg": "0 Yr"}
+{"fn": "parse", "arg": "0   Yr"}
+{"fn": "parse", "arg": "100Yr"}
+{"fn": "parse", "arg": "100 Yr"}
+{"fn": "parse", "arg": "100   Yr"}
+{"fn": "parse", "arg": "1y"}
+{"fn": "parse", "arg": "1 y"}
+{"fn": "parse", "arg": "1   y"}
+{"fn": "parse", "arg": "2.5y"}
+{"fn": "parse", "arg": "2.5 y"}
+{"fn": "parse", "arg": "2.5   y"}
+{"fn": "parse", "arg": ".5y"}
+{"fn": "parse", "arg": ".5 y"}
+{"fn": "parse", "arg": ".5   y"}
+{"fn": "parse", "arg": "-1y"}
+{"fn": "parse", "arg": "-1 y"}
+{"fn": "parse", "arg": "-1   y"}
+{"fn": "parse", "arg": "-.5y"}
+{"fn": "parse", "arg": "-.5 y"}
+{"fn": "parse", "arg": "-.5   y"}
+{"fn": "parse", "arg": "0y"}
+{"fn": "parse", "arg": "0 y"}
+{"fn": "parse", "arg": "0   y"}
+{"fn": "parse", "arg": "100y"}
+{"fn": "parse", "arg": "100 y"}
+{"fn": "parse", "arg": "100   y"}
+{"fn": "parse", "arg": "1Y"}
+{"fn": "parse", "arg": "1 Y"}
+{"fn": "parse", "arg": "1   Y"}
+{"fn": "parse", "arg": "2.5Y"}
+{"fn": "parse", "arg": "2.5 Y"}
+{"fn": "parse", "arg": "2.5   Y"}
+{"fn": "parse", "arg": ".5Y"}
+{"fn": "parse", "arg": ".5 Y"}
+{"fn": "parse", "arg": ".5   Y"}
+{"fn": "parse", "arg": "-1Y"}
+{"fn": "parse", "arg": "-1 Y"}
+{"fn": "parse", "arg": "-1   Y"}
+{"fn": "parse", "arg": "-.5Y"}
+{"fn": "parse", "arg": "-.5 Y"}
+{"fn": "parse", "arg": "-.5   Y"}
+{"fn": "parse", "arg": "0Y"}
+{"fn": "parse", "arg": "0 Y"}
+{"fn": "parse", "arg": "0   Y"}
+{"fn": "parse", "arg": "100Y"}
+{"fn": "parse", "arg": "100 Y"}
+{"fn": "parse", "arg": "100   Y"}
+{"fn": "parse", "arg": "1Y"}
+{"fn": "parse", "arg": "1 Y"}
+{"fn": "parse", "arg": "1   Y"}
+{"fn": "parse", "arg": "2.5Y"}
+{"fn": "parse", "arg": "2.5 Y"}
+{"fn": "parse", "arg": "2.5   Y"}
+{"fn": "parse", "arg": ".5Y"}
+{"fn": "parse", "arg": ".5 Y"}
+{"fn": "parse", "arg": ".5   Y"}
+{"fn": "parse", "arg": "-1Y"}
+{"fn": "parse", "arg": "-1 Y"}
+{"fn": "parse", "arg": "-1   Y"}
+{"fn": "parse", "arg": "-.5Y"}
+{"fn": "parse", "arg": "-.5 Y"}
+{"fn": "parse", "arg": "-.5   Y"}
+{"fn": "parse", "arg": "0Y"}
+{"fn": "parse", "arg": "0 Y"}
+{"fn": "parse", "arg": "0   Y"}
+{"fn": "parse", "arg": "100Y"}
+{"fn": "parse", "arg": "100 Y"}
+{"fn": "parse", "arg": "100   Y"}
+{"fn": "parse", "arg": "1Y"}
+{"fn": "parse", "arg": "1 Y"}
+{"fn": "parse", "arg": "1   Y"}
+{"fn": "parse", "arg": "2.5Y"}
+{"fn": "parse", "arg": "2.5 Y"}
+{"fn": "parse", "arg": "2.5   Y"}
+{"fn": "parse", "arg": ".5Y"}
+{"fn": "parse", "arg": ".5 Y"}
+{"fn": "parse", "arg": ".5   Y"}
+{"fn": "parse", "arg": "-1Y"}
+{"fn": "parse", "arg": "-1 Y"}
+{"fn": "parse", "arg": "-1   Y"}
+{"fn": "parse", "arg": "-.5Y"}
+{"fn": "parse", "arg": "-.5 Y"}
+{"fn": "parse", "arg": "-.5   Y"}
+{"fn": "parse", "arg": "0Y"}
+{"fn": "parse", "arg": "0 Y"}
+{"fn": "parse", "arg": "0   Y"}
+{"fn": "parse", "arg": "100Y"}
+{"fn": "parse", "arg": "100 Y"}
+{"fn": "parse", "arg": "100   Y"}
