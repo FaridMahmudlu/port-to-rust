@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Only used to download FastCSV's test dependencies (versions from its
+     gradle/libs.versions.toml) without running its Gradle build. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>port-to-rust</groupId>
+  <artifactId>fastcsv-test-deps</artifactId>
+  <version>1</version>
+  <dependencies>
+    <dependency><groupId>org.junit.platform</groupId><artifactId>junit-platform-console-standalone</artifactId><version>6.1.3</version></dependency>
+    <dependency><groupId>org.assertj</groupId><artifactId>assertj-core</artifactId><version>3.27.7</version></dependency>
+    <dependency><groupId>tools.jackson.dataformat</groupId><artifactId>jackson-dataformat-yaml</artifactId><version>3.2.4</version></dependency>
+  </dependencies>
+</project>

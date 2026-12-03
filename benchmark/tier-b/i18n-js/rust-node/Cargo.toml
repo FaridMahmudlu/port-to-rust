@@ -1,0 +1,21 @@
+[package]
+name = "i18n-numbers-node"
+version = "0.1.0"
+description = "Node-API addon: i18n-js formatNumber/numberToDelimited backed by i18n-numbers-core"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+i18n-numbers-core = { path = "../rust" }
+napi = { version = "3", default-features = false, features = ["napi4"] }
+napi-derive = "3"
+
+[build-dependencies]
+napi-build = "2"
+
+[lints]
+workspace = true

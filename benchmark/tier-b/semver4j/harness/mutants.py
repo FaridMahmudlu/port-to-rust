@@ -1,0 +1,28 @@
+"""Plausible porting mistakes for the mutation check: (name, file, old, new)."""
+
+MUTANTS = [
+    ("String.trim() ported as Unicode whitespace (keeps NUL and other control chars)",
+     "rust/src/lib.rs",
+     "while a < b && s[a] <= 0x20 {",
+     "while a < b && char::from_u32(u32::from(s[a])).is_some_and(char::is_whitespace) {"),
+    ("String.split ported as str::split (trailing empty strings kept)",
+     "rust/src/lib.rs",
+     "    while out.last().is_some_and(|&(x, y)| x == y) {\n        out.pop();\n    }\n",
+     ""),
+    ("Integer.valueOf ported as str::parse::<i32> (ASCII digits only)",
+     "rust/src/lib.rs",
+     ".filter(|&&(first, _)| first <= c)",
+     ".filter(|_| false)"),
+    ("hasPreRelease ported as 'contains a hyphen' (a '-' inside the build starts a pre-release)",
+     "rust/src/lib.rs",
+     "Some(h) if plus.is_none_or(|p| h < p) =>",
+     "Some(h) =>"),
+    ("'x' wildcard compared case-sensitively (equals, not equalsIgnoreCase)",
+     "rust/src/lib.rs",
+     "(s[a] == u16::from(x.to_ascii_lowercase()) || s[a] == u16::from(x.to_ascii_uppercase()))",
+     "s[a] == u16::from(x)"),
+    ("int overflow by truncation (`as i32`) instead of NumberFormatException",
+     "rust/src/lib.rs",
+     "i32::try_from(n).ok()",
+     "Some(n as i32)"),
+]

@@ -1,0 +1,10 @@
+[package]
+name = "semver4j-core"
+version = "0.1.0"
+description = "Rust port of semver4j's version parser (the Semver constructor) with Java String/Integer semantics"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

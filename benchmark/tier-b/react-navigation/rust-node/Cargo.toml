@@ -1,0 +1,21 @@
+[package]
+name = "rn-linking-node"
+version = "0.1.0"
+description = "Node-API addon: react-navigation getPatternParts and queryString backed by rn-linking-core"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+rn-linking-core = { path = "../rust" }
+napi = { version = "3", default-features = false, features = ["napi4"] }
+napi-derive = "3"
+
+[build-dependencies]
+napi-build = "2"
+
+[lints]
+workspace = true

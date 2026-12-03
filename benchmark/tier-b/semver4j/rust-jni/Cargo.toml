@@ -1,0 +1,17 @@
+[package]
+name = "semver4j-jni"
+version = "0.1.0"
+description = "JNI library: semver4j's Semver parser backed by semver4j-core"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+semver4j-core = { path = "../rust" }
+jni-sys = "0.3"
+
+[lints]
+workspace = true

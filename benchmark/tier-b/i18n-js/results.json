@@ -1,0 +1,95 @@
+{
+ "project": "fnando/i18n (i18n-js)",
+ "url": "https://github.com/fnando/i18n",
+ "commit": "a570c03",
+ "language": "typescript",
+ "strategy": "strangler: a copy of the repo whose formatNumber() and numberToDelimited() helpers call a Node-API addon; the originals stay, renamed, for inputs the port does not model (non-default delimiterPattern, base-prefixed numeric strings, engine-dependent powers of ten)",
+ "ported_source_lines": 243,
+ "original_tests": {
+  "passed": 190,
+  "total": 190,
+  "unmodified": true,
+  "how": "upstream vitest suite (all 190 tests, the number helpers are used by numberToCurrency, numberToHuman, numberToPercentage, toNumber...) against the shim"
+ },
+ "fuzz": null,
+ "differential": {
+  "cases": 2000000,
+  "diffs": 0,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "generator": "harness/diff_driver.test.ts (numbers across magnitudes, ties, -0, NaN, Infinity; numeric strings with exponents, signs, whitespace, invalid text; BigNumber inputs; every rounding mode and unknown ones; precision null, negative, large, significant; $-patterns in format, unit and separators)",
+  "how": "formatNumber and numberToDelimited through upstream and the shim in the same vitest pipeline; ~96% of the calls were served by Rust"
+ },
+ "mutation": [
+  {
+   "bug": "format.replace('%n', ...) ported as str::replacen (no $& $' $` $$ patterns)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~11.9k diffs per 100k cases)"
+  },
+  {
+   "bug": "halfEven decides a tie on the first dropped digit only (ignores digits after the 5)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~100 diffs per 100k cases)"
+  },
+  {
+   "bug": "'truncate' mapped to floor instead of down (differs for negatives)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~670 diffs per 100k cases)"
+  },
+  {
+   "bug": "whole.replace('-', '') ported as replace-all (drops an exponent's '-')",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~12 diffs per 100k cases)"
+  },
+  {
+   "bug": "10 ** k trusted beyond 1e22 (libm pow is correctly rounded, V8's is not)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~46 diffs per 100k cases)"
+  }
+ ],
+ "bench": [
+  {
+   "name": "currency 1234567.891",
+   "original_ns": 1599,
+   "rust_ns": 1191
+  },
+  {
+   "name": "currency -0.5 (negative format)",
+   "original_ns": 1357,
+   "rust_ns": 1137
+  },
+  {
+   "name": "significant 5 of a long string",
+   "original_ns": 2689,
+   "rust_ns": 1878
+  },
+  {
+   "name": "precision -2 (rounder path)",
+   "original_ns": 2251,
+   "rust_ns": 1463
+  },
+  {
+   "name": "numberToDelimited 1234567.891",
+   "original_ns": 930,
+   "rust_ns": 458
+  }
+ ],
+ "bench_note": "ns per call, Node 22 (bignumber.js on V8) vs the shim, best of 7: 1.2-2.0x. Decimal arithmetic is done on digit vectors instead of BigNumber objects.",
+ "findings": [
+  "Shortest float-to-string ties: -1390513421501964.2 is exactly halfway between two 17-digit decimals; JS picks the even digit (...964.2), Rust's {:e} rounds up (...964.3). Found by the differential test, fixed with a Ryu port that follows ECMAScript.",
+  "V8's 10 ** k is not correctly rounded: 10 ** 26 !== 1e26 (also k = 29, 34, 36, ...). The original's negative-precision path builds its rounder from it, so results above 1e22 depend on the engine; the port leaves those to JavaScript.",
+  "format and unit strings go through String.prototype.replace, so '$&', '$`', \"$'\" and '$$' in them are substitution patterns: unit '$&' prints '%u'.",
+  "whole.replace('-', '') removes only the first '-'; an exponent's '-' survives when the number has no sign.",
+  "digitCount uses Math.log10 on a float: a float computation inside an otherwise exact BigNumber pipeline."
+ ]
+}

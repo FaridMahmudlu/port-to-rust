@@ -66,4 +66,14 @@ Every disagreement was checked by hand:
 
 ## Tier B: full ports
 
-See [`tier-b/`](tier-b/).
+14 real libraries, 2 per language, ported end to end and checked against their originals.
+Details per project: [`tier-b/`](tier-b/).
+
+| | |
+|---|---|
+| Original test suites against Rust | **4,446 / 4,446** pass |
+| Differential testing | **31M inputs, 0 diffs** |
+| Injected porting bugs caught by the original suites | **18 / 56** (32%) |
+| Injected porting bugs caught by differential testing | **56 / 56** |
+| Faster than the original | 10 of 14; 3 are better left in the host language |
+

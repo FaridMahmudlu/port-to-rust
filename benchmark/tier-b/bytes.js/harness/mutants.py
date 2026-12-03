@@ -1,0 +1,23 @@
+"""Plausible porting bugs for the mutation check: (name, file, old, new)."""
+MUTANTS = [
+    ("unit regex ported with Unicode case folding: the Kelvin sign matches 'k'",
+     "rust/src/lib.rs",
+     "let s = ascii(s)?;",
+     "let s = String::from_utf16_lossy(s).replace('\\u{212a}', \"k\");"),
+    ("toFixed replaced by Rust's {:.*} (half-to-even, no exponent form, no RangeError)",
+     "rust/src/lib.rs",
+     "let mut s = utf16(&to_fixed(val, o.decimal_places.unwrap_or(2.0))?);",
+     "let mut s = utf16(&format!(\"{:.*}\", o.decimal_places.unwrap_or(2.0) as usize, val));"),
+    ("decimal regex read as 'trim trailing zeros' (1.050 becomes 1.05)",
+     "rust/src/lib.rs",
+     "let x = tail.iter().take_while(|&&c| c != ZERO).count();",
+     "let x = tail.iter().rposition(|&c| c != ZERO).map_or(0, |p| p + 1);"),
+    ("unit table as a map: inherited keys like 'constructor' are not units",
+     "rust/src/lib.rs",
+     '"constructor" | "__proto__" => Lookup::Inherited,',
+     '"constructor" | "__proto__" => Lookup::Missing,'),
+    ("parseInt skips Rust whitespace (U+0085 yes, U+FEFF no)",
+     "rust/src/lib.rs",
+     "let mut i = s.iter().take_while(|&&c| is_js_space(c)).count();",
+     "let mut i = s.iter().take_while(|&&c| char::from_u32(u32::from(c)).is_some_and(char::is_whitespace)).count();"),
+]

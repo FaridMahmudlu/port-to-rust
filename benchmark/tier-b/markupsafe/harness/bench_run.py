@@ -7,7 +7,7 @@ from markupsafe import Markup, escape
 
 rng = random.Random(3)
 words = ["lorem", "ipsum", "dolor", "sit", "amet", "<b>", "</b>", "&", "\"q\"", "it's", "a<b", "x>y"]
-uni = ["café", "naïve", "中文", "😀", "ß", "€"]
+uni = ["caf\u00e9", "na\u00efve", "\u4e2d\u6587", "\U0001f600", "\u00df", "\u20ac"]
 CASES = {
     "escape ascii, nothing to escape": ["".join(rng.choice("abcdef ghij") for _ in range(200)) for _ in range(300)],
     "escape ascii, html-ish": [" ".join(rng.choice(words) for _ in range(40)) for _ in range(300)],

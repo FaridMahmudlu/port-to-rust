@@ -11,11 +11,11 @@ import wcwidth
 # Code points chosen around the decisions wcswidth makes.
 POOL = (
     [chr(c) for c in range(0x20, 0x7f)] + ["\x00", "\x01", "\x1b", "\x7f", "\x85", "\x9f", "\xa0", "\xad"]
-    + ["̀", "́", "ः", "ा", "्", "क", "ष", "്", "ക"]  # Devanagari/Malayalam, Mc, virama
-    + ["ᄀ", "ᅟ", "　", "あ", "一", "가", "！", "￠"]  # wide
-    + ["¡", "±", "①", "■", "★", "Α"]  # ambiguous
-    + ["​", "‌", "‍", "‍", "︎", "️", "️", "⃣"]
-    + ["❤", "☺", "☹", "⌚", "⭐", "#", "1"]  # VS15/VS16 bases
+    + ["\u0300", "\u0301", "\u0903", "\u093e", "\u094d", "\u0915", "\u0937", "\u0d4d", "\u0d15"]  # Devanagari/Malayalam, Mc, virama
+    + ["\u1100", "\u115f", "\u3000", "\u3042", "\u4e00", "\uac00", "\uff01", "\uffe0"]  # wide
+    + ["\u00a1", "\u00b1", "\u2460", "\u25a0", "\u2605", "\u0391"]  # ambiguous
+    + ["\u200b", "\u200c", "\u200d", "\u200d", "\ufe0e", "\ufe0f", "\ufe0f", "\u20e3"]
+    + ["\u2764", "\u263a", "\u2639", "\u231a", "\u2b50", "#", "1"]  # VS15/VS16 bases
     + ["\U0001f600", "\U0001f468", "\U0001f469", "\U0001f466", "\U0001f3fb", "\U0001f3ff", "\U0001f44d"]
     + ["\U0001f1fa", "\U0001f1f8", "\U0001f1ef", "\U0001f1f5"]  # regional indicators
     + ["\U000e0001", "\U000e0067", "\U0001d167", "\U00020000", "\U0010ffff"]

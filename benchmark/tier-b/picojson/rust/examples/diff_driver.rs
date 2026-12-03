@@ -5,7 +5,10 @@ use std::io::{BufWriter, Read, Write};
 
 fn hex(out: &mut impl Write, s: &[u8]) {
     const D: &[u8; 16] = b"0123456789abcdef";
-    let v: Vec<u8> = s.iter().flat_map(|&c| [D[(c >> 4) as usize], D[(c & 15) as usize]]).collect();
+    let v: Vec<u8> = s
+        .iter()
+        .flat_map(|&c| [D[(c >> 4) as usize], D[(c & 15) as usize]])
+        .collect();
     out.write_all(&v).unwrap();
 }
 
@@ -29,7 +32,11 @@ fn run<const INT64: bool>(data: &[u8]) {
             Err(ParseError::Overflow) => ("overflow", b""),
         };
         // An exception leaves the C++ `stop` at the start.
-        let stop = if matches!(res, Err(ParseError::Overflow)) { 0 } else { stop };
+        let stop = if matches!(res, Err(ParseError::Overflow)) {
+            0
+        } else {
+            stop
+        };
         write!(out, "{status} {stop} ").unwrap();
         hex(&mut out, err);
         out.write_all(b" ").unwrap();
@@ -52,7 +59,10 @@ fn run<const INT64: bool>(data: &[u8]) {
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let mut data = Vec::new();
-    std::fs::File::open(&args[1]).unwrap().read_to_end(&mut data).unwrap();
+    std::fs::File::open(&args[1])
+        .unwrap()
+        .read_to_end(&mut data)
+        .unwrap();
     if args.get(2).map(String::as_str) == Some("int64") {
         run::<true>(&data);
     } else {

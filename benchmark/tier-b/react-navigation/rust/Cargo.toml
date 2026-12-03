@@ -1,0 +1,10 @@
+[package]
+name = "rn-linking-core"
+version = "0.1.0"
+description = "Rust port of react-navigation's linking leaf modules: getPatternParts and queryString (parse, stringify)"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

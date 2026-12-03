@@ -1,0 +1,21 @@
+[package]
+name = "bytes-node"
+version = "0.1.0"
+description = "Node-API addon: bytes.js format()/parse() backed by bytes-core"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+bytes-core = { path = "../rust" }
+napi = { version = "3", default-features = false, features = ["napi4"] }
+napi-derive = "3"
+
+[build-dependencies]
+napi-build = "2"
+
+[lints]
+workspace = true

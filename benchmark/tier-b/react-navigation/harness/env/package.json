@@ -1,0 +1,17 @@
+{
+  "name": "rn-linking-test-env",
+  "private": true,
+  "description": "Just enough to run @react-navigation/core's linking tests without the React Native monorepo",
+  "dependencies": {
+    "@babel/core": "8.1.5",
+    "@babel/preset-env": "8.1.5",
+    "@babel/preset-typescript": "8.1.5",
+    "@jest/globals": "30.5.2",
+    "babel-jest": "30.5.2",
+    "immer": "11.2.14",
+    "jest": "30.5.2",
+    "nanoid": "6.0.2",
+    "valibot": "1.5.0",
+    "zod": "4.6.7"
+  }
+}

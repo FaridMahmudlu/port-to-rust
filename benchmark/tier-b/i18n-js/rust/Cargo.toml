@@ -1,0 +1,13 @@
+[package]
+name = "i18n-numbers-core"
+version = "0.1.0"
+description = "Rust port of i18n-js number formatting (formatNumber, numberToDelimited) with bignumber.js semantics"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+ryu-js = "1.0.4"

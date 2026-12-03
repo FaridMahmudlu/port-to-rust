@@ -1,0 +1,97 @@
+{
+ "project": "vdurmont/semver4j",
+ "url": "https://github.com/vdurmont/semver4j",
+ "commit": "7653e41",
+ "language": "java",
+ "strategy": "strangler at the constructor: new Semver(value, type) asks a JNI library to parse; Rust returns numbers and offsets in an int[], Java slices the original String, so every field, exception and Integer identity is built as before",
+ "ported_source_lines": 105,
+ "original_tests": {
+  "passed": 279,
+  "total": 279,
+  "unmodified": true,
+  "how": "upstream JUnit 4 suite against the shim. The pom targets Java 1.7, which current JDKs cannot compile, so sources are compiled with javac --release 8 against the pom's own test dependencies; mockito-all 1.10 needs --add-opens java.base/java.lang on JDK 17+ (without it 6 tests fail on upstream too)."
+ },
+ "fuzz": null,
+ "differential": {
+  "cases": 2000000,
+  "diffs": 0,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "generator": "harness/DiffDriver.java (version-like strings from numbers incl. 2147483648, separators, x/X/*, v/V prefixes, control chars, NBSP, Nd digits of other scripts, non-Nd digits, astral digits, lone surrogates; all five SemverTypes and null)",
+  "how": "constructor result or exception, then isGreaterThan, compareTo, isEquivalentTo, isEqualTo, diff, toStrict, withIncMinor, nextPatch, withSuffix, isStable through upstream and the shim; ~21% of inputs parse"
+ },
+ "mutation": [
+  {
+   "bug": "String.trim() ported as Unicode whitespace (keeps NUL and other control chars)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~2.2k diffs per 100k cases)"
+  },
+  {
+   "bug": "String.split ported as str::split (trailing empty strings kept)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~6.6k diffs per 100k cases)"
+  },
+  {
+   "bug": "Integer.valueOf ported as str::parse::<i32> (ASCII digits only)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~3.4k diffs per 100k cases)"
+  },
+  {
+   "bug": "hasPreRelease ported as 'contains a hyphen' (a '-' inside the build starts a pre-release)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~1.3k diffs per 100k cases)"
+  },
+  {
+   "bug": "'x' wildcard compared case-sensitively (equals, not equalsIgnoreCase)",
+   "original_suite": "caught (2 failing tests)",
+   "differential": "caught (2-5 diffs per 100k cases)"
+  },
+  {
+   "bug": "int overflow by truncation (`as i32`) instead of NumberFormatException",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~6.1k diffs per 100k cases)"
+  }
+ ],
+ "bench": [
+  {
+   "name": "strict 1.2.3",
+   "original_ns": 86,
+   "rust_ns": 186
+  },
+  {
+   "name": "strict pre-release + build",
+   "original_ns": 260,
+   "rust_ns": 302
+  },
+  {
+   "name": "npm v1.x / 1.2.*",
+   "original_ns": 438,
+   "rust_ns": 183
+  },
+  {
+   "name": "loose 1.2",
+   "original_ns": 79,
+   "rust_ns": 212
+  }
+ ],
+ "bench_note": "ns per constructor call, HotSpot 21 vs the shim, best of 9. HotSpot's JIT-compiled parser is faster for plain versions (the JNI crossing and the int[] cost ~100 ns); NPM wildcards are 2.4x faster in Rust because the Java code takes the NumberFormatException path for 'x' and '*'. Verdict: keep in Java.",
+ "findings": [
+  "Upstream bug: isEqualTo compares Integer objects with != (identity). Integer.valueOf caches -128..127, so new Semver(\"128.0.0\", NPM).isEqualTo(\"128.0.0\") is false while 127.0.0 is true. The shim keeps it: it boxes with Integer.valueOf exactly like the original.",
+  "String.split(regex) drops trailing empty strings: '1.2.3.' is a valid STRICT version.",
+  "Integer.valueOf accepts any Unicode Nd digit in the BMP: Arabic-Indic, fullwidth, Thai digits parse ('١.٢.٣' is 1.2.3). The digit table is generated from the JDK itself.",
+  "String.trim() strips every code unit <= U+0020 (NUL included), not Unicode whitespace; NBSP is kept.",
+  "A '-' inside the build ('1.0.0+b-1') is not a pre-release: the first '-' counts only before the first '+'.",
+  "Upstream bug: nextPatch() on a LOOSE '1.2' throws NullPointerException.",
+  "Differential testing on the JVM: after many exceptions, C2's OmitStackTraceInFastThrow starts throwing message-less NPEs at a timing-dependent point. Run both sides with -XX:-OmitStackTraceInFastThrow or messages differ spuriously."
+ ]
+}

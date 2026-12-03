@@ -1,0 +1,90 @@
+{
+ "project": "osiegmar/FastCSV",
+ "url": "https://github.com/osiegmar/FastCSV",
+ "commit": "1e6c28f",
+ "language": "java",
+ "strategy": "strangler at the hot loop: StrictCsvParser.consume() calls a JNI library that runs the record-scanning state machine over the parser's char[] (zero-copy, critical arrays) and writes field/comment/empty/error events to an int[]; Java replays them to the callback handler",
+ "ported_source_lines": 209,
+ "original_tests": {
+  "passed": 934,
+  "total": 934,
+  "unmodified": true,
+  "how": "upstream unit and integration tests (JUnit 6, AssertJ, YAML spec files) against the shim; Gradle not used: main compiled for Java 17, tests with JDK 21 --enable-preview (they use unnamed variables)"
+ },
+ "fuzz": null,
+ "differential": {
+  "cases": 1000000,
+  "reads": 2000000,
+  "diffs": 0,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "generator": "harness/DiffDriver.java (separators, quotes, escaped quotes, CR, LF, CRLF, LF CR, comments, NUL, VT, FF, astral chars, lone surrogates; random separator, quote, comment strategy, unclosed-quote and extra-chars settings, field-count strictness, small max buffer sizes)",
+  "how": "each input read twice, from a String and from a Reader that returns 1-7 chars per read (records span buffer refills); records, line numbers and exceptions compared"
+ },
+ "mutation": [
+  {
+   "bug": "re-entering quoted mode does not mark an escaped quote (\"\" stays doubled)",
+   "original_suite": "caught (9 failing tests)",
+   "differential": "caught (~2k diffs per 100k cases)"
+  },
+  {
+   "bug": "CR inside quotes not remembered: a quoted CRLF counts as two lines",
+   "original_suite": "caught (1 failing test)",
+   "differential": "caught (~210 diffs per 100k cases)"
+  },
+  {
+   "bug": "a pending CR not cleared by other quoted chars (CR x LF counts one line)",
+   "original_suite": "caught (2 failing tests)",
+   "differential": "caught (~40 diffs per 100k cases)"
+  },
+  {
+   "bug": "firstField not cleared at a separator (',\\n' becomes an empty record)",
+   "original_suite": "caught (13 failing tests)",
+   "differential": "caught (~5.5k diffs per 100k cases)"
+  },
+  {
+   "bug": "comment character honoured at the start of any field, not only of a record",
+   "original_suite": "caught (1 failing test)",
+   "differential": "caught (~1.7k diffs per 100k cases)"
+  }
+ ],
+ "bench": [
+  {
+   "name": "10 plain fields, String",
+   "original_ns": 437,
+   "rust_ns": 429
+  },
+  {
+   "name": "10 fields, 4 quoted+escaped, String",
+   "original_ns": 743,
+   "rust_ns": 910
+  },
+  {
+   "name": "10 plain fields, Reader",
+   "original_ns": 191,
+   "rust_ns": 299
+  },
+  {
+   "name": "2 short fields, String",
+   "original_ns": 90,
+   "rust_ns": 153
+  }
+ ],
+ "bench_note": "ns per record, HotSpot 21 vs the shim, best of 9: 0.6-1.0x. FastCSV's scanner is already JIT-compiled tight code; one JNI crossing per record (critical-array pinning and the event replay) costs as much as the scan. Verdict: keep in Java.",
+ "findings": [
+  "The Java parser calls the handler once per field. Calling back into Java from native code is slow, so the port writes events to an int[] and Java replays them; escaped quotes are unescaped in the char[] in place through GetPrimitiveArrayCritical, as cleanDelimiters does.",
+  "Side effects before an exception: lines and firstField are fields updated as the scan goes, pos/begin/status only at the end; on the 'unexpected character' error the port writes back exactly the former.",
+  "A fixed-size event array means a record can need several native calls: the port yields with the state saved as at a buffer end, which the parse loop already handles.",
+  "FastCSV's own suite is strong: it caught all five state-machine mutants (most projects' suites caught 0-1 of 5)."
+ ]
+}

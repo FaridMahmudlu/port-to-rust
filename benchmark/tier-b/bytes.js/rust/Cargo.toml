@@ -1,0 +1,13 @@
+[package]
+name = "bytes-core"
+version = "0.1.0"
+description = "Rust port of bytes.js (format/parse byte sizes) with JavaScript number semantics"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+num-bigint = "0.4"
+
+[lints]
+workspace = true

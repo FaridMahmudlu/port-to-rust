@@ -1,0 +1,105 @@
+{
+ "project": "react-navigation/react-navigation (@react-navigation/core linking)",
+ "url": "https://github.com/react-navigation/react-navigation",
+ "commit": "e67585d",
+ "language": "typescript",
+ "strategy": "strangler at two leaf modules: getPatternParts.tsx and the vendored query-string parse/stringify call a Node-API addon; getStateFromPath and getPathFromState stay in TypeScript and run through Rust. Values the port does not model (non-string stringify values) go to the original.",
+ "ported_source_lines": 581,
+ "original_tests": {
+  "passed": 390,
+  "total": 390,
+  "unmodified": true,
+  "how": "upstream jest tests of @react-navigation/core (linking, getStateFromPath, getPathFromState, getPatternParts, queryString) against the shim. The React Native monorepo is not installed: harness/env pins the few packages these tests need."
+ },
+ "fuzz": null,
+ "differential": {
+  "cases": 2000000,
+  "diffs": 0,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "generator": "harness/diff_driver.test.tsx (path patterns with params, regexes with escapes, optional and repeat markers, empty segments; query strings with percent escapes, malformed and overlong UTF-8, lone surrogates, '+', repeated keys, arrays, null/undefined values)",
+  "how": "getPatternParts, parse and stringify through upstream and the shim in the same jest run; ~84% of calls served by Rust"
+ },
+ "mutation": [
+  {
+   "bug": "trim() ported with Rust's White_Space (trims U+0085, keeps U+FEFF)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~2.6k diffs per 200k cases)"
+  },
+  {
+   "bug": "decodeURIComponent made lenient (from_utf8_lossy: overlong and surrogate bytes become U+FFFD)",
+   "original_suite": "caught (10 failing tests)",
+   "differential": "caught (~4.8k diffs per 200k cases)"
+  },
+  {
+   "bug": "partial decode dropped: on URIError the whole value is kept as written",
+   "original_suite": "caught (65 failing tests)",
+   "differential": "caught (~12.2k diffs per 200k cases)"
+  },
+  {
+   "bug": "stringify writes an empty array like null (the bare key)",
+   "original_suite": "caught (1 failing test)",
+   "differential": "caught (~1.7k diffs per 200k cases)"
+  },
+  {
+   "bug": "escape tracking ignored for ')': a '\\)' closes the param's regex",
+   "original_suite": "caught (1 failing test)",
+   "differential": "caught (~224 diffs per 200k cases)"
+  }
+ ],
+ "bench": [
+  {
+   "name": "getPatternParts short (users/:id)",
+   "original_ns": 593,
+   "rust_ns": 359
+  },
+  {
+   "name": "getPatternParts long (regex, optional, repeat)",
+   "original_ns": 4259,
+   "rust_ns": 1292
+  },
+  {
+   "name": "parse short (?a=1&b=2)",
+   "original_ns": 307,
+   "rust_ns": 789
+  },
+  {
+   "name": "parse 20 params, encoded",
+   "original_ns": 16619,
+   "rust_ns": 13332
+  },
+  {
+   "name": "parse malformed (partial decode)",
+   "original_ns": 11231,
+   "rust_ns": 1213
+  },
+  {
+   "name": "stringify 3 params",
+   "original_ns": 968,
+   "rust_ns": 1392
+  },
+  {
+   "name": "stringify 20 params, unicode",
+   "original_ns": 13355,
+   "rust_ns": 14334
+  }
+ ],
+ "bench_note": "ns per call, Node 22 vs the shim, both under the same jest/babel setup, best of 9. Rust wins on pattern parsing (1.7-3.3x) and on malformed queries (9.3x: the original retries decodeURIComponent in a loop); short queries and stringify are slower because the boundary costs more than V8's whole function. The boundary design matters more than the Rust code: returning objects or Vecs through N-API made getPatternParts 4x slower than filling a JS-owned Int32Array.",
+ "findings": [
+  "N-API boundary: returning #[napi(object)] structs, Vecs or a Rust-owned Int32Array costs more than the work; a reusable JS-owned Int32Array filled in place plus one concatenated string that JS slices cut getPatternParts from 1212 to 287 ns raw.",
+  "decodeURIComponent throws on overlong UTF-8 and encoded surrogates; query-string then decodes the value piece by piece. A lenient decoder passes most tests.",
+  "String.prototype.trim's whitespace set includes U+FEFF and excludes U+0085: the reverse of Rust's char::is_whitespace. The original suite misses this.",
+  "Parsed queries are null-prototype objects; the shim rebuilds them that way.",
+  "Jest output contains control characters, so grep treats it as binary and prints nothing: use grep -a."
+ ]
+}

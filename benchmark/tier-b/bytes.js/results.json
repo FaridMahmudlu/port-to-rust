@@ -1,0 +1,91 @@
+{
+ "project": "visionmedia/bytes.js",
+ "url": "https://github.com/visionmedia/bytes.js",
+ "commit": "9ddc13b",
+ "language": "javascript",
+ "strategy": "strangler: upstream index.js unchanged, bytes.format and bytes.parse rebound to a Node-API addon (napi-rs); arguments of the documented types go to Rust, anything else to the original functions",
+ "ported_source_lines": 170,
+ "original_tests": {
+  "passed": 30,
+  "total": 30,
+  "unmodified": true,
+  "how": "upstream mocha suite against the shim"
+ },
+ "fuzz": null,
+ "differential": {
+  "cases": 2000000,
+  "diffs": 0,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "generator": "harness/diff_driver.js (numbers across magnitudes incl. -0, NaN, Infinity, 1e30; every unit and option; strings with every JS whitespace, U+0085, signs, exponents, inherited keys like 'constructor')",
+  "how": "format and parse through upstream and through the shim, outputs and thrown errors compared"
+ },
+ "mutation": [
+  {
+   "bug": "unit regex ported with Unicode case folding: the Kelvin sign matches 'k'",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~165 diffs per 100k cases)"
+  },
+  {
+   "bug": "toFixed replaced by Rust's {:.*} (half-to-even, no exponent form, no RangeError)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (port panicked)"
+  },
+  {
+   "bug": "decimal regex read as 'trim trailing zeros' (1.050 becomes 1.05)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~1.8k diffs per 100k cases)"
+  },
+  {
+   "bug": "unit table as a map: inherited keys like 'constructor' are not units",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~2.2k diffs per 100k cases)"
+  },
+  {
+   "bug": "parseInt skips Rust whitespace (U+0085 yes, U+FEFF no)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~1k diffs per 100k cases)"
+  }
+ ],
+ "bench": [
+  {
+   "name": "format(n)",
+   "original_ns": 185,
+   "rust_ns": 272
+  },
+  {
+   "name": "format(n, separators)",
+   "original_ns": 426,
+   "rust_ns": 396
+  },
+  {
+   "name": "format(n, unit: KB, 3 places)",
+   "original_ns": 262,
+   "rust_ns": 432
+  },
+  {
+   "name": "parse(string)",
+   "original_ns": 111,
+   "rust_ns": 182
+  }
+ ],
+ "bench_note": "ns per call, Node 22 (V8 JIT) vs the shim, best of 9. Slower or on par: one Node-API crossing (~130 ns) costs about as much as V8's whole JIT-compiled function. Verdict: keep bytes.js in JavaScript; the port is evidence, not a recommendation.",
+ "findings": [
+  "format(1.2e30, {unit: 'b'}) returns '1.2e+3b': the formatting regex eats exponent digits.",
+  "format(1050, {decimalPlaces: 3}) keeps '1.050KB'; only a run of zeros after the point is stripped.",
+  "The unit table is a plain object: 'constructor' and other inherited keys are accepted as units (format gives 'NaNconstructor').",
+  "/i without the u flag folds case with toUpperCase only, so the Kelvin sign U+212A does not match 'k'; Rust regex (?i) does.",
+  "format(-0.001) is '-0B'.",
+  "toFixed works on the exact binary value and switches to exponent form at 1e21; Rust's {:.*} does neither, and toFixed's RangeError must be reproduced."
+ ]
+}

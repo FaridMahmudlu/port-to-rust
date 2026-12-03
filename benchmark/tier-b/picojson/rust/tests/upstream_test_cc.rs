@@ -71,22 +71,21 @@ fn run<const INT64: bool>() -> T {
     }
 
     // TEST(in, type, cmp, serialize_test)
-    let scalar =
-        |t: &mut T, input: &str, check: &dyn Fn(&mut Value) -> (bool, bool), ser: bool| {
-            let mut v = Value::Null;
-            let (pos, err) = parse::<INT64>(&mut v, input.as_bytes());
-            t.ok(err.is_ok(), &format!("{input} no error"));
-            let (ty, val) = check(&mut v);
-            t.ok(ty, &format!("{input} check type"));
-            t.ok(val, &format!("{input} correct output"));
-            t.ok(pos == input.len(), &format!("{input} read to eof"));
-            if ser {
-                t.ok(
-                    v.serialize(false) == input.as_bytes(),
-                    &format!("{input} serialize"),
-                );
-            }
-        };
+    let scalar = |t: &mut T, input: &str, check: &dyn Fn(&mut Value) -> (bool, bool), ser: bool| {
+        let mut v = Value::Null;
+        let (pos, err) = parse::<INT64>(&mut v, input.as_bytes());
+        t.ok(err.is_ok(), &format!("{input} no error"));
+        let (ty, val) = check(&mut v);
+        t.ok(ty, &format!("{input} check type"));
+        t.ok(val, &format!("{input} correct output"));
+        t.ok(pos == input.len(), &format!("{input} read to eof"));
+        if ser {
+            t.ok(
+                v.serialize(false) == input.as_bytes(),
+                &format!("{input} serialize"),
+            );
+        }
+    };
     scalar(
         &mut t,
         "false",

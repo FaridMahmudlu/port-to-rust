@@ -1,0 +1,90 @@
+{
+ "project": "sindresorhus/camelcase",
+ "url": "https://github.com/sindresorhus/camelcase",
+ "commit": "3284282",
+ "language": "javascript",
+ "strategy": "strangler: upstream's default export renamed and wrapped; root-locale calls go to a Node-API addon, locale-specific casing (tr, az, lt, el), invalid locales and non-string array elements stay in JavaScript",
+ "ported_source_lines": 236,
+ "original_tests": {
+  "passed": 33,
+  "total": 33,
+  "unmodified": true,
+  "how": "upstream node:test suite against the shim"
+ },
+ "fuzz": null,
+ "differential": {
+  "cases": 2000000,
+  "diffs": 0,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "generator": "harness/diff_driver.mjs (separators and their runs, digits of many scripts, Roman numerals, Greek final sigma, astral letters, lone surrogates, arrays, every option)",
+  "how": "camelCase through upstream and the shim, outputs compared"
+ },
+ "mutation": [
+  {
+   "bug": "lowercasing per character: no Final_Sigma (like char::to_lowercase)",
+   "original_suite": "caught (1 failing test)",
+   "differential": "caught (~2.4k diffs per 100k cases)"
+  },
+  {
+   "bug": "trim() ported with Rust's char::is_whitespace (trims U+0085, keeps U+FEFF)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (port panicked)"
+  },
+  {
+   "bug": "\\p{Uppercase_Letter} ported as char::is_uppercase (adds Other_Uppercase, e.g. Roman numerals)",
+   "original_suite": "caught (2 failing tests)",
+   "differential": "caught (~690 diffs per 100k cases)"
+  },
+  {
+   "bug": "\\p{Decimal_Number} ported as an ASCII digit test",
+   "original_suite": "caught (2 failing tests)",
+   "differential": "caught (~3.6k diffs per 100k cases)"
+  },
+  {
+   "bug": "separator run matched atomically (no backtracking onto a trailing '_')",
+   "original_suite": "caught (1 failing test)",
+   "differential": "caught (~840 diffs per 100k cases)"
+  }
+ ],
+ "bench": [
+  {
+   "name": "short ascii (foo-bar)",
+   "original_ns": 623,
+   "rust_ns": 448
+  },
+  {
+   "name": "mixed case (XMLHttpRequest)",
+   "original_ns": 1738,
+   "rust_ns": 878
+  },
+  {
+   "name": "long sentence (120 chars)",
+   "original_ns": 4148,
+   "rust_ns": 1986
+  },
+  {
+   "name": "unicode words",
+   "original_ns": 1259,
+   "rust_ns": 666
+  }
+ ],
+ "bench_note": "ns per call, Node 22 vs the shim, best of 9: 1.4-2.1x. Several regex passes with Unicode property classes in JavaScript become one scan in Rust.",
+ "findings": [
+  "String.prototype.toLowerCase applies Final_Sigma (a word-final capital sigma becomes final sigma); char::to_lowercase does not.",
+  "\\p{Lu} is General_Category=Lu; char::is_uppercase is the Uppercase property (adds Other_Uppercase such as Roman numerals).",
+  "\\p{Nd} digits of every script take part in the number rules.",
+  "Unicode tables were generated from the Node runtime itself (ICU 78.3, Unicode 17.0), so the port follows the engine's Unicode version rather than Rust's.",
+  "A separator run followed by '_' backtracks in the original regex; an atomic match changes results."
+ ]
+}

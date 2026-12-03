@@ -24,7 +24,13 @@ fn main() {
     println!("parse {p:.0}");
     let mut v = Value::Null;
     let _ = parse::<false>(&mut v, &doc);
-    println!("serialize {:.0}", best(50, || sink += v.serialize(false).len()));
-    println!("prettify {:.0}", best(50, || sink += v.serialize(true).len()));
+    println!(
+        "serialize {:.0}",
+        best(50, || sink += v.serialize(false).len())
+    );
+    println!(
+        "prettify {:.0}",
+        best(50, || sink += v.serialize(true).len())
+    );
     std::process::exit(i32::from(sink == 42));
 }
