@@ -18,7 +18,7 @@ to Rust with the `port-to-rust` skill. Every port is checked the same way:
 | [jsmn](jsmn/) | C | 64 / 64 | 2M, 0 diffs | 0 / 3 | **3 / 3** | 0.93–1.21× |
 | [picojson](picojson/) | C++ | 254 / 254 ¹ | 2M × 2 builds, 0 diffs | 0 / 4 | **4 / 4** | 1.16–1.57× |
 | [utfcpp](utfcpp/) | C++ | 76 / 76 | 2M, 0 diffs | 1 / 4 | **4 / 4** | 0.86–1.18× |
-| [wcwidth](wcwidth/) | Python | 1975 / 1975 | 2M, 0 diffs | 1 / 4 | **4 / 4** | **30–57×** |
+| [wcwidth](wcwidth/) | Python | 1975 / 1975 | 2M, 0 diffs | 1 / 4 | **4 / 4** | **3.7–57×** |
 | [markupsafe](markupsafe/) | Python | 79 / 79 | 2M, 0 diffs (vs Python **and** C) | 1 / 4 | **4 / 4** | 1.3–2.0× |
 | [bytes.js](bytes.js/) | JavaScript | 30 / 30 | 2M, 0 diffs | 0 / 5 | **5 / 5** | 0.6–1.1× · keep in JS |
 | [camelcase](camelcase/) | JavaScript | 33 / 33 | 2M, 0 diffs | 4 / 5 | **5 / 5** | 1.4–2.1× |

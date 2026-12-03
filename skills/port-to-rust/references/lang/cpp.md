@@ -140,3 +140,16 @@ mod ffi {
 - Static initialization order and global constructors → explicit init in `main` or
   `LazyLock`.
 - Floating-point: `std::cout` default precision is 6 significant digits.
+  `printf("%.17g")` is not shortest round-trip (`0.1` → `0.10000000000000001`); write it
+  with Rust's `{:.16e}` and reformat like `%g`.
+- `strtod`-based number grammars accept what `strtod` accepts (`01`, `1.`, `-.5`,
+  hex floats, `inf`) and depend on the C locale. Port the grammar, not JSON's.
+- Exceptions thrown from deep inside (`std::overflow_error` from a value constructor)
+  escape the function's documented error path. Map them separately.
+- Two code paths that "do the same thing" can disagree (utfcpp's validator and decoder
+  classify `"\xC0"` differently). Port each one; never merge them into a shared helper.
+- When a function throws, iterators and output it already advanced or appended stay
+  that way. Keep it.
+- Header-only libraries: the C++ tests include the header, so port the implementation
+  and keep a thin header that forwards to Rust, or translate the tests one for one and
+  check the test count matches the C++ run.

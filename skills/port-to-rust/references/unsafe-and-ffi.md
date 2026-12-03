@@ -42,6 +42,12 @@ risk lives. Keep the unsafe surface small, documented, and tested.
   rich types on each side.
 - One side allocates, the same side frees. Export `xxx_free` functions for every
   Rust-allocated object handed out.
+- Into managed runtimes (Node, JVM, Python), building host objects is the expensive
+  part. Prefer caller-owned buffers that Rust fills with numbers (offsets, lengths,
+  flags), one concatenated string instead of many, and events the host replays instead
+  of callbacks. Build the host's objects on the host side; that also keeps identity
+  semantics (Java's `Integer` cache, `is` checks in Python). Measured numbers:
+  `lang/typescript.md` §9, `lang/java.md` §11.
 - Opaque handles: hand out `*mut Opaque` (boxed Rust object), never expose Rust
   struct layout unless `#[repr(C)]`.
 

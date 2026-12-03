@@ -114,8 +114,21 @@ strict aliasing violations, shift overflow, null deref, data races.
 - `c2rust transpile compile_commands.json` gives a compiling unsafe baseline for very
   large codebases; then make each module safe while tests stay green.
 
+Header-only libraries configured by macros (jsmn's `JSMN_STRICT`, `JSMN_PARENT_LINKS`):
+export one set of symbols per configuration (`jsmn_parse__strict`, …) and let a C
+caller pick one with `-Djsmn_parse=jsmn_parse__strict`; its source does not change. Work
+on the caller's structs in place (`#[repr(C)]` mirrors) so incremental parsing and
+"count only" modes keep working.
+
 ## 9. Testing specifics
 - Link the original C into a Rust test crate via `cc` + `bindgen` and differential-
   test functions in-process with `proptest` — fast and precise.
 - Fuzz parsers with `cargo fuzz`, comparing C and Rust outputs per input.
 - Run the original C test suite against the Rust `staticlib` during incremental steps.
+- Generate inputs with embedded NULs. C string code stops at the first NUL even when a
+  length says there is more; a port that loops over a slice reads on, and suites rarely
+  test it (jsmn case study).
+- Compare the whole state after an error (token counters, cursors, output buffers), not
+  only the return code: C error paths often allocate or advance first.
+- Plain `char` is signed on x86 and unsigned on ARM; bytes ≥ 0x80 can take a different
+  branch. Pin the target and test high bytes.

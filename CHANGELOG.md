@@ -1,5 +1,49 @@
 # Changelog
 
+## 1.3.0
+- **Benchmark on public code** ([`benchmark/`](benchmark/)):
+  - Tier A: the analyzer on 140 popular repositories (7 languages, 3.2M lines), picked
+    mechanically and pinned to commits. 140/140 analyzed. Every disagreement with GitHub
+    was checked by hand.
+  - Tier B: 14 libraries ported end to end, 2 per language. Upstream suites pass on
+    Rust (4,446/4,446), and 31M differential inputs gave 0 diffs. In the mutation
+    check, the original suites caught 18 of 56 injected porting bugs; differential
+    testing caught all 56. Each port has a README, `results.json` and a reproducible
+    harness.
+- Skill updates from the benchmark findings:
+  - Phase 3 has a **worth-it check**: measure the boundary cost before translating.
+    3 of 14 ports were better left in the host language.
+  - FFI boundary design for managed runtimes: caller-owned buffers, concatenated
+    strings, event replay instead of callbacks, host-side object construction.
+    Measured on Node-API and JNI.
+  - Semantic pitfalls:
+    - whitespace sets of JS `trim`, Java `trim` and Python `split`;
+    - Final_Sigma, `\p{Lu}` vs `is_uppercase`;
+    - V8 `pow` rounding;
+    - error-path side effects and partial output;
+    - `sort_by` panics on non-transitive comparators.
+  - Language guides:
+    - C: NUL inside a length, signed `char`, macro-configured header-only libraries.
+    - C++: `%.17g`, `strtod` grammar, diverging decoders, state after a throw.
+    - Python: `lru_cache` keys, `None` vs missing, introspection, PEP 489, existing
+      C seams.
+    - TypeScript: `replace` patterns, `decodeURIComponent`, inherited object keys,
+      Node-API boundary numbers, drivers inside the project's test runner, `grep -a`.
+    - Java: returning offsets, event replay, critical arrays,
+      `OmitStackTraceInFastThrow`, old `--release` targets.
+  - Testing: in-process differential drivers, mutants kept as a re-runnable script,
+    measured suite-vs-differential numbers.
+- `analyze_project.py` fixes found by Tier A:
+  - C++ headers in mixed C/C++ projects.
+  - MSBuild and Xcode projects.
+  - `*Tests/` directories, `-test` C/C++ files and plain `test.js`/`tests.py` files
+    counted as tests.
+  - Non-source test files (SQL, TAP, shell) listed.
+  - Objective-C/Swift/Kotlin reported.
+  - ProGuard `.pro` no longer taken for qmake.
+- README evidence redesigned around the benchmark; charts are generated from
+  `results.json`.
+
 ## 1.2.0
 - **Go and Java support.** New guides `lang/go.md` and `lang/java.md`: type mapping,
   zero values/nil and slice aliasing, errors/panic/defer, goroutines and channels,

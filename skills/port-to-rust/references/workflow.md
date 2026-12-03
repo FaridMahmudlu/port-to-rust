@@ -103,6 +103,17 @@ For strangler fig:
 3. Switch the original's call sites to the binding, one module at a time, behind a
    build flag or env var so you can A/B the two implementations.
 4. Run the full original test suite after each switch.
+5. Send inputs the port does not model (rare argument types, locales, engine-dependent
+   ranges) to the original code instead of guessing. Count how many calls Rust serves
+   and report it.
+
+**Worth-it check (do it before translating).** Each crossing costs ~50–150 ns through
+PyO3, Node-API, cgo or JNI, and more when Rust builds host objects. Time one call of the
+original function and one empty boundary call. If the function is small and its runtime
+JIT-compiles it well (V8, HotSpot), a port cannot be faster at that boundary: move the
+boundary up to a coarser API, or tell the user it is better left in the host language.
+In the benchmark, 3 of 14 ports (bytes.js, semver4j, FastCSV) ended with that verdict;
+the same check found 30–57× gains for pure-Python code (wcwidth).
 
 ## Phase 4 — Translate
 
@@ -143,6 +154,10 @@ Do not:
 4. For parsers, decoders, and anything ported from C/C++, add a `cargo fuzz` target
    and run it for a bounded time (e.g. `-max_total_time=300`).
 5. Record diff counts in the log. Fix Rust, re-run, until zero.
+6. Scale: run millions of generated inputs over several seeds (the benchmark ports
+   used 2M per library). Most semantic bugs show up at a rate of a few per 100k cases.
+   Generators must include the traps from `semantic-pitfalls.md` (Unicode whitespace,
+   lone surrogates, NUL, other scripts' digits, float ties, huge exponents).
 
 **Gate:** 0 diffs. Any accepted difference must be listed under "Approved deviations"
 in the log with the user's approval.

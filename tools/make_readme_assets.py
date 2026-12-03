@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Generate the README images in docs/assets/ (light and dark variants).
 
-All numbers come from the case studies' MIGRATION_LOG.md files; edit DATA below when
-they change and re-run:  python3 tools/make_readme_assets.py
+Tier B numbers are read from benchmark/tier-b/*/results.json; the case-study totals in
+STATS come from case-studies/*/MIGRATION_LOG.md. Re-run after either changes:
+    python3 tools/make_readme_assets.py
 Standard library only.
 """
 from __future__ import annotations
 
+import json
 import math
 import os
 from html import escape
@@ -26,26 +28,42 @@ THEMES = {
                  rust="#fb923c", rustbox="#c2410c", fillblue="#257de0", chip="#21262d"),
 }
 
-# --- data (from case-studies/*/MIGRATION_LOG.md) --------------------------------
-DIFF = [  # project, language, differential comparisons
-    ("benhoyt/inih", "C", 1_340_000),
-    ("python-semver", "Python", 1_000_000),
-    ("vercel/ms", "TypeScript", 262_974),
+# --- data ----------------------------------------------------------------------------
+ROOT = os.path.join(os.path.dirname(__file__), "..")
+TIER_B = [  # directory, display name, language (chart order)
+    ("tiny-AES-c", "tiny-AES-c", "C"), ("jsmn", "jsmn", "C"),
+    ("picojson", "picojson", "C++"), ("utfcpp", "utfcpp", "C++"),
+    ("wcwidth", "wcwidth", "Python"), ("markupsafe", "markupsafe", "Python"),
+    ("bytes.js", "bytes.js", "JavaScript"), ("camelcase", "camelcase", "JavaScript"),
+    ("i18n-js", "i18n-js", "TypeScript"), ("react-navigation", "react-navigation", "TypeScript"),
+    ("go-humanize", "go-humanize", "Go"), ("go-version", "go-version", "Go"),
+    ("semver4j", "semver4j", "Java"), ("FastCSV", "FastCSV", "Java"),
 ]
-SPEED = [  # label, original/rust time ratio (>1 = Rust faster)
-    ("python-semver · _nat_cmp", 1206 / 340),
-    ("vercel/ms · parse", 147 / 43.5),
-    ("python-semver · compare", 1.80 / 1.03),
-    ("inih · native Rust API", 357 / 215),
-    ("inih · drop-in C ABI", 222 / 215),
-    ("python-semver · parse", 3.76 / 3.78),
-    ("vercel/ms · format", 25 / 33),
-]
+KEEP_IN_HOST = {"bytes.js", "semver4j", "FastCSV"}  # verdicts in their READMEs
+
+
+def load_tier_b():
+    rows = []
+    for d, name, lang in TIER_B:
+        with open(os.path.join(ROOT, "benchmark", "tier-b", d, "results.json"), encoding="utf-8") as fh:
+            r = json.load(fh)
+        muts = r["mutation"] if isinstance(r["mutation"], list) else [r["mutation"]]
+        ratios = [b["original_ns"] / b["rust_ns"] for b in r["bench"]]
+        rows.append(dict(name=name, lang=lang, tests=r["original_tests"]["passed"],
+                         suite=[m["original_suite"].startswith("caught") for m in muts],
+                         diff=[m["differential"].startswith("caught") for m in muts],
+                         lo=min(ratios), hi=max(ratios)))
+    return rows
+
+
+ROWS = load_tier_b()
+CASE_STUDY_TESTS, CASE_STUDY_INPUTS = 759, 2.6e6  # case-studies/*/MIGRATION_LOG.md
+TIER_B_INPUTS = 31e6  # benchmark/tier-b/README.md
 STATS = [
-    ("3", "real open-source projects"),
-    ("2.6M", "differential comparisons"),
+    (str(len(ROWS) + 3), "real projects, 7 languages"),
+    (f"{(CASE_STUDY_INPUTS + TIER_B_INPUTS) / 1e6:.1f}M", "differential inputs"),
     ("0", "behavior differences"),
-    ("759", "original tests passing on Rust"),
+    (f"{CASE_STUDY_TESTS + sum(r['tests'] for r in ROWS):,}", "original tests passing on Rust"),
 ]
 PHASES = [
     ("0", "Recon", "analysis report"),
@@ -102,70 +120,91 @@ def bar_h_left(x_end, y, w, h, color, r=4):
 
 # --- charts ---------------------------------------------------------------------------
 
-def chart_evidence(t):
-    W, H = 880, 250
-    left, right, top = 210, 150, 78
-    row = 46
-    maxv = 1_400_000
-    plot_w = W - left - right
-    b = [txt(28, 38, "Differential testing: Rust vs the original, same inputs", t, 18, weight=650),
-         txt(28, 60, "Comparisons per case study. Every one returned identical output.", t, 13, "ink2")]
-    for gx in (0, 500_000, 1_000_000):
-        x = left + plot_w * gx / maxv
-        b.append(f'<line x1="{x:.1f}" y1="{top - 6}" x2="{x:.1f}" y2="{top + row * len(DIFF)}" '
-                 f'stroke="{t["grid"] if gx else t["axis"]}" stroke-width="1"/>')
-        lab = "0" if gx == 0 else f"{gx / 1e6:g}M"
-        b.append(txt(x, top + row * len(DIFF) + 18, lab, t, 11, "ink2", anchor="middle"))
-    for i, (name, lang, v) in enumerate(DIFF):
+def chart_mutation(t):
+    W, row, top, left = 880, 28, 112, 232
+    n = len(ROWS)
+    H = top + row * n + 74
+    sq, gap = 14, 5
+    col_a, col_b = left + 30, left + 330
+    caught_a = sum(sum(r["suite"]) for r in ROWS)
+    caught_b = sum(sum(r["diff"]) for r in ROWS)
+    total = sum(len(r["suite"]) for r in ROWS)
+    b = [txt(28, 38, "Injected porting bugs: which test net catches them?", t, 18, weight=650),
+         txt(28, 60, "Each square is one plausible porting bug, injected into a finished port one at "
+                     "a time.", t, 13, "ink2"),
+         txt(col_a, top - 18, "Original test suite (unmodified)", t, 13, weight=650),
+         txt(col_b, top - 18, "Differential testing", t, 13, weight=650)]
+
+    def square(x, y, caught):
+        if caught:
+            return f'<rect x="{x:.1f}" y="{y:.1f}" width="{sq}" height="{sq}" rx="3" fill="{t["blue"]}"/>'
+        return (f'<rect x="{x + 0.75:.1f}" y="{y + 0.75:.1f}" width="{sq - 1.5}" height="{sq - 1.5}" '
+                f'rx="3" fill="none" stroke="{t["red"]}" stroke-width="1.5"/>')
+
+    for i, r in enumerate(ROWS):
         y = top + i * row
-        b.append(txt(left - 14, y + 15, name, t, 14, weight=600, anchor="end"))
-        b.append(txt(left - 14, y + 31, lang, t, 12, "ink2", anchor="end"))
-        w = plot_w * v / maxv
-        b.append(bar_h(left, y + 6, w, 24, t["blue"]))
-        lab = f"{v / 1e6:.2f}M" if v >= 1e6 else f"{v / 1e3:.0f}k"
-        b.append(txt(left + w + 10, y + 23, f"{lab}  ·  0 diffs", t, 13, weight=600))
-    return svg(W, H, "".join(b), "Differential testing results per case study", t)
+        if i and r["lang"] != ROWS[i - 1]["lang"]:
+            b.append(f'<line x1="28" y1="{y - 6:.1f}" x2="{W - 28}" y2="{y - 6:.1f}" stroke="{t["grid"]}"/>')
+        if i == 0 or r["lang"] != ROWS[i - 1]["lang"]:
+            b.append(txt(28, y + 12, r["lang"], t, 12, "ink2"))
+        b.append(txt(left, y + 12, r["name"], t, 13, weight=600, anchor="end"))
+        for col, key in ((col_a, "suite"), (col_b, "diff")):
+            for j, c in enumerate(r[key]):
+                b.append(square(col + j * (sq + gap), y, c))
+            k = len(r[key])
+            b.append(txt(col + k * (sq + gap) + 6, y + 12, f"{sum(r[key])} / {k}", t, 12, "ink2"))
+    y = top + row * n + 8
+    b.append(f'<line x1="28" y1="{y:.1f}" x2="{W - 28}" y2="{y:.1f}" stroke="{t["axis"]}"/>')
+    b.append(txt(left, y + 26, "All 14 libraries", t, 14, weight=700, anchor="end"))
+    b.append(txt(col_a, y + 26, f"{caught_a} of {total} caught ({100 * caught_a / total:.0f}%)", t, 15, weight=700))
+    b.append(txt(col_b, y + 26, f"{caught_b} of {total} caught", t, 15, "good", 700))
+    lx = W - 250
+    b.append(square(lx, 22, True) + txt(lx + 22, 34, "caught", t, 12, "ink2"))
+    b.append(square(lx + 96, 22, False) + txt(lx + 118, 34, "missed", t, 12, "ink2"))
+    return svg(W, H, "".join(b), f"Mutation check on 14 ports: original suites caught {caught_a} of "
+                                 f"{total} injected bugs, differential testing caught {caught_b}", t)
 
 
 def chart_speed(t):
-    W = 880
-    row = 34
-    top, left, right = 84, 250, 120
-    H = top + row * len(SPEED) + 50
-    lo, hi = 0.5, 4.0
+    W, row, top, left, right = 880, 28, 92, 232, 150
+    n = len(ROWS)
+    H = top + row * n + 48
+    lo, hi = 0.25, 64.0
     plot_w = W - left - right
 
     def X(v):
         return left + plot_w * (math.log(v) - math.log(lo)) / (math.log(hi) - math.log(lo))
 
-    base = X(1.0)
-    b = [txt(28, 38, "Speed vs the original (same inputs, same machine)", t, 18, weight=650),
-         txt(28, 60, "Ratio of original time to Rust time, log scale. Right of 1× is faster; "
-                     "slower results are shown, not hidden.", t, 13, "ink2")]
-    for g in (0.5, 1, 2, 4):
+    b = [txt(28, 38, "Speed vs the original: the full range per library", t, 18, weight=650),
+         txt(28, 60, "Original time ÷ Rust time across each library's benchmark cases, log scale. "
+                     "Left of 1× is slower; nothing is hidden.", t, 13, "ink2")]
+    for g in (0.25, 0.5, 1, 2, 4, 8, 16, 32, 64):
         x = X(g)
-        b.append(f'<line x1="{x:.1f}" y1="{top - 8}" x2="{x:.1f}" y2="{top + row * len(SPEED)}" '
+        b.append(f'<line x1="{x:.1f}" y1="{top - 10}" x2="{x:.1f}" y2="{top + row * n - 4}" '
                  f'stroke="{t["axis"] if g == 1 else t["grid"]}" stroke-width="1"/>')
-        b.append(txt(x, top + row * len(SPEED) + 18, f"{g:g}×", t, 11, "ink2", anchor="middle"))
-    for i, (name, r) in enumerate(SPEED):
-        y = top + i * row
-        b.append(txt(left - 14, y + 17, name, t, 13, anchor="end"))
-        same = abs(r - 1) < 0.05
-        color = t["neutral"] if same else (t["blue"] if r > 1 else t["red"])
-        if r >= 1:
-            b.append(bar_h(base, y + 5, max(X(r) - base, 3), 18, color))
-            end = max(X(r), base + 3)
-        else:
-            b.append(bar_h_left(base, y + 5, base - X(r), 18, color))
-            end = base
-        if same:
-            lab = "≈ same"
-        elif r > 1:
-            lab = f"{r:.1f}× faster"
-        else:
-            lab = f"{1 / r:.1f}× slower"
-        b.append(txt(end + 10, y + 19, lab, t, 13, weight=600))
-    return svg(W, H, "".join(b), "Rust speed relative to the original implementation", t)
+        b.append(txt(x, top + row * n + 14, f"{g:g}×", t, 11, "ink2", anchor="middle"))
+    for i, r in enumerate(ROWS):
+        y = top + i * row + 6
+        if i == 0 or r["lang"] != ROWS[i - 1]["lang"]:
+            b.append(txt(28, y + 4, r["lang"], t, 12, "ink2"))
+        b.append(txt(left - 14, y + 4, r["name"], t, 13, weight=600, anchor="end"))
+        a, z = X(r["lo"]), X(r["hi"])
+        one = X(1.0)
+        if a < one:
+            b.append(f'<line x1="{a:.1f}" y1="{y}" x2="{min(z, one):.1f}" y2="{y}" stroke="{t["red"]}" '
+                     f'stroke-width="6" stroke-linecap="round"/>')
+        if z > one:
+            b.append(f'<line x1="{max(a, one):.1f}" y1="{y}" x2="{z:.1f}" y2="{y}" stroke="{t["blue"]}" '
+                     f'stroke-width="6" stroke-linecap="round"/>')
+        for v in (r["lo"], r["hi"]):
+            c = t["blue"] if v >= 1 else t["red"]
+            b.append(f'<circle cx="{X(v):.1f}" cy="{y}" r="5" fill="{c}" stroke="{t["surface"]}" stroke-width="2"/>')
+        lab = f"{r['lo']:.1f}–{r['hi']:.1f}×" if r["hi"] < 10 else f"{r['lo']:.1f}–{r['hi']:.0f}×"
+        b.append(txt(W - right + 14, y + 4, lab, t, 12, weight=600))
+        if r["name"] in KEEP_IN_HOST:
+            b.append(txt(W - right + 76, y + 4, "keep in host", t, 11, "ink2"))
+    return svg(W, H, "".join(b), "Speed of each Rust port relative to the original, as a range "
+                                 "over its benchmark cases", t)
 
 
 def stats_strip(t):
@@ -181,8 +220,7 @@ def stats_strip(t):
         color = "good" if v == "0" else "ink"
         b.append(txt(cx, 62, v, t, 36, color, 700, "middle"))
         b.append(txt(cx, 90, lab, t, 13, "ink2", anchor="middle"))
-    return svg(W, H, "".join(b), "Key results: 3 projects, 2.6M comparisons, 0 differences, "
-                                 "759 original tests passing", t)
+    return svg(W, H, "".join(b), "Key results: " + ", ".join(f"{v} {lab}" for v, lab in STATS), t)
 
 
 def workflow(t):
@@ -259,7 +297,7 @@ def banner(t):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    for name, fn in [("banner", banner), ("stats", stats_strip), ("evidence", chart_evidence),
+    for name, fn in [("banner", banner), ("stats", stats_strip), ("mutation", chart_mutation),
                      ("speed", chart_speed), ("workflow", workflow)]:
         for mode, t in THEMES.items():
             path = os.path.join(OUT, f"{name}-{mode}.svg")

@@ -1,6 +1,6 @@
 {
   "name": "port-to-rust",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "description": "Port C, C++, Python, TypeScript/JavaScript, React Native, Go, and Java projects to Rust with provably identical behavior: test-first, module-by-module, differential testing, unsafe auditing, and quality gates.",
   "author": {
     "name": "Farid Mahmudlu",

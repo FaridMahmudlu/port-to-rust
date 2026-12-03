@@ -13,7 +13,7 @@
 
 <sub>by <a href="https://faridmahmudlu.dev">Farid Mahmudlu</a></sub>
 
-**[Why](#why) · [Evidence](#evidence) · [How it works](#how-it-works) · [Install](#installation) · [Usage](#usage) · [Case studies](case-studies/)**
+**[Why](#why) · [Evidence](#evidence) · [How it works](#how-it-works) · [Install](#installation) · [Usage](#usage) · [Benchmark](benchmark/)**
 
 </div>
 
@@ -32,45 +32,78 @@ original.
 
 ## Evidence
 
-The skill was run end to end on three real open-source projects. Every number below
-comes from the plans, logs and harnesses in [`case-studies/`](case-studies/).
+The skill was tested on **17 real open-source projects in 7 languages**: 14 libraries
+in the [benchmark](benchmark/tier-b/) (2 per language) and 3 earlier
+[case studies](case-studies/). Each port runs the project's own test suite against Rust,
+then millions of generated inputs through the original and the port side by side.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/stats-dark.svg">
-  <img alt="3 real projects, 2.6M differential comparisons, 0 behavior differences, 759 original tests passing on Rust" src="docs/assets/stats-light.svg">
+  <img alt="17 real projects in 7 languages, 33.6M differential inputs, 0 behavior differences, 5,205 original tests passing on Rust" src="docs/assets/stats-light.svg">
 </picture>
 
+### The original test suite is not enough
+
+After each port was finished, plausible porting bugs were injected one at a time: a
+whitespace set taken from Rust instead of the source language, an ASCII-only digit test,
+a float tie rounded the other way. The project's own tests caught **18 of 56**.
+Differential testing caught **all 56**. This is why the skill never accepts "the tests
+pass" as proof.
+
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/evidence-dark.svg">
-  <img alt="Differential testing: inih 1.34M comparisons, python-semver 1.00M, vercel/ms 263k; 0 differences in each" src="docs/assets/evidence-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mutation-dark.svg">
+  <img alt="Mutation check on 14 ports: original suites caught 18 of 56 injected bugs, differential testing caught 56 of 56" src="docs/assets/mutation-light.svg">
 </picture>
+
+### Rust is not always faster, and the skill says so
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/assets/speed-dark.svg">
-  <img alt="Speed vs the original, log scale: python-semver _nat_cmp 3.5x faster, ms parse 3.4x, compare 1.7x, inih native 1.7x, C ABI and semver parse about the same, ms format 1.3x slower" src="docs/assets/speed-light.svg">
+  <img alt="Speed range of each port vs the original, log scale, from 0.4x to 57x; bytes.js, semver4j and FastCSV are better left in their host language" src="docs/assets/speed-light.svg">
 </picture>
+
+Pure-Python code gained the most (wcwidth up to 57×). Small functions that V8 or HotSpot
+already JIT-compile well got **slower** behind Node-API or JNI, because one call across
+the boundary costs as much as the whole function. For three libraries the honest result
+was "keep it in the host language". The skill now checks this before translating.
 
 <details>
 <summary><b>Table view of the charts</b></summary>
 
-| Project | Source | Strategy | Proof of equivalence | Performance vs original |
-|---------|--------|----------|----------------------|-------------------------|
-| [vercel/ms](case-studies/ms/) | TypeScript | full port, crate | 144/144 ported Jest tests; 0 diffs in 11,400 golden + 251,574 stress requests | `parse` 3.4× faster than Node; `format` ~1.3× slower (tens of ns either way) |
-| [benhoyt/inih](case-studies/inih/) | C | strangler: safe core + drop-in C ABI | **unmodified** C test suite 16/16 against Rust; 1.34M differential parses, 0 diffs; ASan/UBSan clean | C ABI ≈ C; native Rust API 1.7× faster |
-| [python-semver](case-studies/python-semver/) | Python | strangler via PyO3 | **unmodified** pytest suite 599/599 against the hybrid; 1M differential operations, 0 diffs | `compare` 1.7×, `_nat_cmp` 3.5× faster; `parse` unchanged (Python shell dominates) |
+| Project | Language | Original tests on Rust | Differential | Bugs caught: original suite / differential | Speed vs original |
+|---|---|---:|---|:---:|---|
+| [tiny-AES-c](benchmark/tier-b/tiny-AES-c/) | C | 19 / 19 | 6M sequences, 0 diffs | 1 / 3 · **3 / 3** | 0.86–1.26× |
+| [jsmn](benchmark/tier-b/jsmn/) | C | 64 / 64 | 2M, 0 diffs | 0 / 3 · **3 / 3** | 0.93–1.21× |
+| [picojson](benchmark/tier-b/picojson/) | C++ | 254 / 254 | 2M × 2 builds, 0 diffs | 0 / 4 · **4 / 4** | 1.16–1.57× |
+| [utfcpp](benchmark/tier-b/utfcpp/) | C++ | 76 / 76 | 2M, 0 diffs | 1 / 4 · **4 / 4** | 0.86–1.18× |
+| [wcwidth](benchmark/tier-b/wcwidth/) | Python | 1975 / 1975 | 2M, 0 diffs | 1 / 4 · **4 / 4** | 3.7–57× |
+| [markupsafe](benchmark/tier-b/markupsafe/) | Python | 79 / 79 | 2M, 0 diffs | 1 / 4 · **4 / 4** | 1.3–2.0× |
+| [bytes.js](benchmark/tier-b/bytes.js/) | JavaScript | 30 / 30 | 2M, 0 diffs | 0 / 5 · **5 / 5** | 0.6–1.1× (keep in JS) |
+| [camelcase](benchmark/tier-b/camelcase/) | JavaScript | 33 / 33 | 2M, 0 diffs | 4 / 5 · **5 / 5** | 1.4–2.1× |
+| [i18n-js](benchmark/tier-b/i18n-js/) | TypeScript | 190 / 190 | 2M, 0 diffs | 0 / 5 · **5 / 5** | 1.2–2.0× |
+| [react-navigation](benchmark/tier-b/react-navigation/) | TypeScript | 390 / 390 | 2M, 0 diffs | 4 / 5 · **5 / 5** | 0.4–9.3× |
+| [go-humanize](benchmark/tier-b/go-humanize/) | Go | 86 / 86 | 2M, 0 diffs | 0 / 1 · **1 / 1** | 0.8–3.6× |
+| [go-version](benchmark/tier-b/go-version/) | Go | 37 / 37 | 2M, 0 diffs | 0 / 2 · **2 / 2** | 0.7–11.4× |
+| [semver4j](benchmark/tier-b/semver4j/) | Java | 279 / 279 | 2M, 0 diffs | 1 / 6 · **6 / 6** | 0.4–2.4× (keep in Java) |
+| [FastCSV](benchmark/tier-b/FastCSV/) | Java | 934 / 934 | 2M reads, 0 diffs | 5 / 5 · **5 / 5** | 0.6–1.0× (keep in Java) |
+| [vercel/ms](case-studies/ms/) | TypeScript | 144 / 144 ported | 263k, 0 diffs | | 0.8–3.4× |
+| [benhoyt/inih](case-studies/inih/) | C | 16 / 16 | 1.34M, 0 diffs | | 1.0–1.7× |
+| [python-semver](case-studies/python-semver/) | Python | 599 / 599 | 1M, 0 diffs | | 1.0–3.5× |
+
+picojson's C++ test macros were translated one for one; every other suite runs unmodified.
 
 </details>
 
-> [!IMPORTANT]
-> **Mutation check.** In two of the three ports, a bug deliberately injected into the
-> port passed the original test suite, even at 100% line coverage in
-> python-semver. Only differential testing caught it. That is why the skill does not
-> accept "the tests pass" as proof.
+Every trap these ports hit went back into the skill's references: Unicode whitespace sets
+in each language, Final_Sigma, engine-generated Unicode tables, float formatting ties,
+V8's `pow`, Java's `split`/`trim`/`Integer` cache, `decodeURIComponent`, NUL handling in
+C, error-path side effects, Rust's `sort_by` panicking on non-transitive comparators,
+and how to design a Node-API or JNI boundary that does not eat the speedup. The ports
+also turned up real upstream bugs, such as semver4j's `isEqualTo` failing for versions
+≥ 128 (Integer identity).
 
-Findings that went back into the skill: float shortest-digit ties (Rust vs JS/Python),
-JS `/i` case folding without `u`, C `isspace` and `\v`, Python `$` before a final
-newline, Unicode `Nd` digits and Unicode-version mismatches, lone surrogates, and FFI
-boundary granularity.
+The analyzer was also run on [140 popular repositories](benchmark/#tier-a-analyzer-on-140-repositories)
+(3.2M lines): 140/140 analyzed, and the 8 analyzer bugs it exposed are fixed.
 
 ## How it works
 
@@ -117,7 +150,7 @@ skills/port-to-rust/
 ├── SKILL.md                        # entry point: directives, phases, gates
 ├── references/
 │   ├── workflow.md                 # step-by-step for every phase
-│   ├── semantic-pitfalls.md        # ~13 categories of silent behavior changes
+│   ├── semantic-pitfalls.md        # 13 categories of silent behavior changes
 │   ├── testing-equivalence.md      # golden, differential, property, fuzz testing
 │   ├── unsafe-and-ffi.md           # strangler-fig migration, C ABI, PyO3, napi-rs, UniFFI
 │   ├── crate-mapping.md            # library → crate equivalents

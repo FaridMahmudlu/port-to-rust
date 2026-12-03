@@ -4,7 +4,7 @@ description: Port an existing codebase written in C, C++, Python, TypeScript/Jav
 license: MIT
 metadata:
   author: "Farid Mahmudlu (https://faridmahmudlu.dev)"
-  version: "1.2.0"
+  version: "1.3.0"
   languages: "c, cpp, python, typescript, javascript, react-native, go, java"
 ---
 
@@ -88,6 +88,10 @@ Full step-by-step instructions: [references/workflow.md](references/workflow.md)
 - **Incremental / strangler fig**: everything else. Rust modules replace originals one
   at a time behind an FFI/binding boundary; the system stays shippable at every step.
   See [references/unsafe-and-ffi.md](references/unsafe-and-ffi.md).
+- **Worth-it check** before translating: time the original function and an empty
+  boundary call. Small functions that V8 or HotSpot already JIT-compile well do not get
+  faster behind Node-API or JNI; move the boundary up or say so
+  ([workflow.md Phase 3](references/workflow.md)).
 
 ### Phase 4 — Translate (per module)
 - Translate faithfully, preserving names (converted to Rust casing), structure, and
@@ -102,8 +106,9 @@ Full step-by-step instructions: [references/workflow.md](references/workflow.md)
 - Add property-based tests (`proptest`) for pure functions; fuzz parsers and anything
   ported from C/C++ (`cargo fuzz`).
 - Any diff → fix the Rust side (never the expectations), unless the user decides otherwise.
-- Do not skip differential testing because the original suite is strong: in real ports,
-  100%-coverage suites missed semantic bugs that differential testing caught.
+- Do not skip differential testing because the original suite is strong: on 14 real
+  libraries, the original suites caught 18 of 56 injected porting bugs; differential
+  testing caught all 56. Generate millions of inputs that include the pitfalls.
 
 ### Phase 6 — Harden
 - `bash scripts/verify.sh` runs: fmt, clippy (pedantic warnings reported), tests,

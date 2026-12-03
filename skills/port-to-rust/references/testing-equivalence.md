@@ -106,6 +106,12 @@ python3 <skill>/scripts/diff_test.py \
 
 Exit code is non-zero when any case differs, so it can gate CI.
 
+For libraries, an in-process driver is faster than `diff_test.py`: one program (or test
+file) seeds a PRNG, generates cases, calls the original and the port, and prints one
+JSON line per case or only the differing ones. Compare return values, exception type
+**and message**, and state left behind after errors. Run it inside the original's own
+runtime and test runner, so both sides see the same transpiler, flags and locale.
+
 To find inputs nobody thought of, generate extra case directories (random, boundary,
 corpus files from production with user permission) and feed them through the same tool.
 
@@ -181,7 +187,12 @@ Green tests only matter if they would turn red on a wrong port. Before sign-off:
 3. Restore the code (`git diff` must be empty) and record a table in `MIGRATION_LOG.md`:
    bug → caught by which layer.
 
-In the case studies (`case-studies/` in the skill's repository) the original suites,
-even at 100% coverage, missed one bug of each port (C `\v` whitespace; Python `$` before
-`\n`); differential testing caught both. Do not skip differential testing because the
-original suite is strong.
+Measured on 14 real libraries in 7 languages (`benchmark/tier-b/` in the skill's
+repository): the original suites caught **18 of 56** injected porting bugs; differential
+testing caught **all 56**. The bugs the suites missed were the typical ones: whitespace
+sets, Unicode tables, float formatting ties, `split`/`trim` rules, error-path side
+effects. Do not skip differential testing because the original suite is strong.
+
+Pick mutants from the traps you actually handled in this port, not random operator
+flips. Keep them as a script (`mutants.py`: file, exact old text, new text) so the check
+can be re-run, and verify each anchor still matches after `cargo fmt`.

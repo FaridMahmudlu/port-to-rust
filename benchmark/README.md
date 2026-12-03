@@ -62,6 +62,7 @@ Every disagreement was checked by hand:
 | `proto-ssl-test.c`-style test files missed | masscan | `-test`/`test-` C/C++ names |
 | SQL / TAP / shell tests invisible | pgvector, trojan | reported as non-source test files |
 | Objective-C, Swift, Kotlin silently ignored | react-native-maps, yabai | counted and reported as "not parsed" |
+| Plain `test.js` / `tests.py` files not counted as tests (found during Tier B) | microsoft/BitNet, vadimdemedes/ink | `^tests?\.(py\|js\|ts…)$` is a test file |
 | (regression caught during the fix) ProGuard `.pro` files taken for qmake | 13 Android repos | `.pro` counts only with `SOURCES`/`TEMPLATE`/`QT` |
 
 ## Tier B: full ports
@@ -75,5 +76,5 @@ Details per project: [`tier-b/`](tier-b/).
 | Differential testing | **31M inputs, 0 diffs** |
 | Injected porting bugs caught by the original suites | **18 / 56** (32%) |
 | Injected porting bugs caught by differential testing | **56 / 56** |
-| Faster than the original | 10 of 14; 3 are better left in the host language |
+| Speed vs the original | 0.4–57×; 3 of 14 are better left in the host language |
 

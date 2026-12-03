@@ -214,8 +214,23 @@ original JUnit suite then runs unchanged against Rust.
 - **FFM API** (`java.lang.foreign`, final in JDK 22): call a plain C ABI exported by
   Rust without JNI glue. Same boundary rules as `unsafe-and-ffi.md` §3.
 - **UniFFI** generates Kotlin bindings, usable from JVM code.
-- JNI calls cost far more than a Java method call. Benchmark with JMH and keep the
-  boundary coarse.
+- JNI calls cost far more than a Java method call (~100 ns with array pinning).
+  Benchmark with JMH and keep the boundary coarse. Patterns that worked in the
+  semver4j and FastCSV case studies:
+  - **Return offsets, not objects.** Rust fills an `int[]` with a status, offsets and
+    numbers; Java calls `substring` and builds the objects. Every field, exception
+    message and boxed `Integer` (and its cache identity) is then built exactly as before.
+  - **No callbacks into Java.** Instead of calling a handler per field, Rust writes
+    events (type, offset, length) to an `int[]` and Java replays them in order. When
+    the array is full, Rust saves its state and returns; Java calls again.
+  - **Zero-copy arrays.** `GetPrimitiveArrayCritical` on the caller's `char[]`/`int[]`
+    (no other JNI calls while held; release in every path). The thin `jni-sys` crate is
+    enough for this.
+  - Side effects before an exception: write back exactly the fields the Java code had
+    already updated when it threw.
+- Measure first: HotSpot's JIT makes small parsers fast (semver4j: 86 ns per version).
+  Two of the case studies were slower through JNI, and the honest verdict was "keep in
+  Java".
 
 ## 12. Testing specifics
 - JUnit `@Test` → `#[test]`; `@ParameterizedTest` + `@CsvSource` → `rstest` cases;
@@ -226,3 +241,12 @@ original JUnit suite then runs unchanged against Rust.
 - Mockito mocks → trait-based injection (`mockall`).
 - Capture CLI goldens with `scripts/diff_test.py --original "java -cp build App"`; pin
   `-Duser.language`, `-Duser.country`, `-Duser.timezone`, and `-Dstdout.encoding`.
+- Run both sides of a differential test with `-XX:-OmitStackTraceInFastThrow`. After
+  many exceptions, C2 starts throwing preallocated `NullPointerException`s without a
+  message, at a timing-dependent point, and messages differ spuriously.
+- Old build targets: current JDKs cannot compile `source 1.7`; compile with
+  `javac --release 8`. Old Mockito/cglib needs
+  `--add-opens java.base/java.lang=ALL-UNNAMED` on JDK 17+. Run the upstream suite this
+  way on the original first, so the baseline is the same.
+- Java `String`s may hold lone surrogates. Build generated inputs from UTF-16 code
+  units and print results ASCII-escaped, or the encoder replaces them with `?`.

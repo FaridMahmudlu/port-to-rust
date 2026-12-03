@@ -162,6 +162,25 @@ Lessons from the python-semver case study:
 - An upstream optional "native backend" import of a third-party package is a
   supply-chain risk: do not install unknown packages to satisfy it.
 
+Lessons from the wcwidth and markupsafe case studies:
+- **Caches are behavior.** An `@lru_cache` function treats `1`, `1.0` and `True` as the
+  same key, so an invalid argument can return a cached answer. Clear the cache per case
+  in differential tests, and say in the log whether the port keeps the cache.
+- **`None` is not "missing".** PyO3 `Option<T>` parameters cannot tell `f(x, None)`
+  from `f(x)`. Take `*args, **kwargs` in the shell when the original distinguishes them,
+  and hand unusual calls to the Python code.
+- **Introspection is tested.** Suites check `__module__`, `__name__`, signatures and
+  identity (`escape(s) is s` when nothing changes). The C seam markupsafe replaces
+  returns the same object and keeps the input's storage kind; so must the port.
+- **Module init is tested.** A suite that re-imports the extension expects a new
+  module object (PEP 489 multi-phase init). Use a PyO3 version that supports it (0.30
+  did; 0.25 did not).
+- **Install at the existing seam.** If the package already has an optional C module
+  (`_speedups`), replace that module: upstream's tests already run once per backend.
+- **Generate tables from the interpreter** (`unicodedata`, the package's own width
+  tables), then build a fast lookup from the same function and check them against each
+  other for every code point. wcwidth went from 3× slower than its C extension to equal.
+
 Type conversions: `Vec<T>` ↔ `list`, `HashMap`/`IndexMap` ↔ `dict` (enable the
 `indexmap` feature of PyO3), `num-bigint` ↔ `int` (feature `num-bigint`),
 `chrono` ↔ `datetime` (feature `chrono`).

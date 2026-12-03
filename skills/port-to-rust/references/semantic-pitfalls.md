@@ -65,9 +65,18 @@ is UB; JS `|0` wraps modulo 2^32. Replicate deliberately.
   may not (`-252687581194786.125`: JS/Python `…786.12`, Rust `…786.13`). Found by
   differential testing in the `ms` case study. Fix: re-render with `{:.(k-1)e}` (exact
   half-even) and keep it only if it round-trips; test with random IEEE-754 bit patterns.
+- `pow` is not always correctly rounded. V8's `10 ** 26 !== 1e26` (also k = 29, 34,
+  36, …), while Rust's `powf` and the literal agree. Every power of ten up to 1e22 is an
+  exact double and safe; beyond that, results depend on the engine. Fall back to the
+  original there, or port the engine's algorithm (Go's `math.Pow` was ported in the
+  go-humanize case study).
 - Summation order changes results. Keep the original loop order; do not switch to
   `iter().sum()` over parallel iterators.
 - C/C++ may use x87 extended precision or `-ffast-math`. Check compiler flags.
+- A comparator that is not a total order (non-transitive, as in go-version's prerelease
+  compare) makes Rust's `sort`/`sort_by` **panic** (Rust 1.81+), while Go, Java and C
+  just produce some order. Port the original sort algorithm when the comparator is
+  suspect.
 - `NaN` comparisons: Rust `f64` is `PartialOrd`; sorting needs `total_cmp`, which
   orders `NaN` differently than Python/JS sort. Replicate the original comparator.
 
@@ -92,7 +101,16 @@ is UB; JS `|0` wraps modulo 2^32. Replicate deliberately.
   `SS`); C `toupper` is ASCII/locale-based. Use `to_ascii_uppercase` to match C.
 - `split()` without args in Python splits on runs of whitespace and drops empties —
   Rust: `split_whitespace()`. `str.split(",")` keeps empties — Rust: `split(',')`.
-- `strip()`/`trim()` whitespace definitions differ slightly (Unicode vs ASCII).
+- `strip()`/`trim()` whitespace sets all differ. JS `trim()` strips U+FEFF and keeps
+  U+0085; Rust `char::is_whitespace` does the reverse. Java `trim()` strips every code
+  unit ≤ U+0020 (NUL included) and keeps NBSP. Python `str.split()` also splits on
+  U+001C..U+001F. Write the exact predicate; in the case studies the original suites
+  missed this every time.
+- Lowercasing is contextual. JS `toLowerCase` and Python `lower()` turn a word-final
+  `Σ` into `ς` (Final_Sigma); Rust `char::to_lowercase` cannot. `str::to_lowercase`
+  handles it, per-character code does not.
+- Unicode property classes: `\p{Lu}` is not `char::is_uppercase` (which adds
+  Other_Uppercase: Roman numerals, circled letters), `\p{Nd}` is every script's digits.
 - Comparison/sorting: byte order (Rust, C `strcmp`) vs UTF-16 order (JS default sort)
   differ for characters outside the BMP. JS `localeCompare` is locale-sensitive.
 - Lone surrogates: Python `str` and JS strings can hold unpaired surrogates
@@ -241,6 +259,12 @@ is UB; JS `|0` wraps modulo 2^32. Replicate deliberately.
 
 - C/C++ argument evaluation order is unspecified; Rust is left-to-right. If the
   original depends on the compiler's choice, pin behavior with a test.
+- Error paths have side effects. A C parser that allocates a token and then returns an
+  error, or a C++ iterator that has moved when it throws, leaves observable state.
+  Reordering a check ("validate first") passes most suites; compare the whole state
+  after errors, not only the return value.
+- Partial output is observable: appended output, a partly built tree, a counter
+  incremented before an exception. Keep it.
 - Short-circuit operators are the same, but Python `and`/`or` return operands, not
   booleans (`x or default`).
 - Default mutable arguments in Python (`def f(x=[])`) persist across calls — a real,

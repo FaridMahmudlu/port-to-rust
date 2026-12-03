@@ -109,7 +109,20 @@
 - `Math.round` rounds .5 toward +∞; `Math.max()` of nothing is `-Infinity`;
   `Math.min/max` with `NaN` returns `NaN`.
 - `str.length`, `charAt`, `slice`, `substring`, `charCodeAt` are UTF-16 based.
-- `toUpperCase`/`toLowerCase` are Unicode-aware (like Rust's).
+- `toUpperCase`/`toLowerCase` are Unicode-aware, and `toLowerCase` applies Final_Sigma
+  (`"ΑΣ".toLowerCase() == "ας"`): use `str::to_lowercase`, not per-`char` mapping.
+- `trim()` strips U+FEFF and keeps U+0085, unlike `char::is_whitespace`.
+- `str.replace(string, string)` replaces the **first** match only, and the replacement
+  is a pattern: `$&`, `` $` ``, `$'` and `$$` are expanded. Any user-supplied format or
+  unit string that goes through `replace` needs a `js_replace_first` helper.
+- `decodeURIComponent` throws `URIError` on overlong UTF-8, encoded surrogates and bad
+  escapes. `String::from_utf8_lossy` is not a port. Code that catches the error and
+  decodes piece by piece (query-string) depends on exactly when it throws.
+- Lookups in a plain object (`UNITS[key]`) also find inherited keys: `constructor`,
+  `toString`, `__proto__`. Model them, or send such keys to the original.
+- `10 ** k` / `Math.pow` are not correctly rounded for large `k` (pitfalls §2).
+- Regex backtracking is behavior: a greedy `[_.\- ]+` followed by `_` backtracks;
+  an atomic hand-written scanner changes the result.
 - `localeCompare`, `Intl.*` → `icu` crates; pin locale.
 - `Array.prototype.sort()` without comparator sorts by UTF-16 string value.
 - `==` coercions: never port `==` mechanically; determine the actual types at each site.
@@ -149,6 +162,20 @@ Yew) — which is a rewrite, not a port. Tell the user plainly.
 4. Run the **unchanged** Jest/Vitest suite.
 5. Repeat; finally replace the Node entry point with a Rust binary if desired.
 
+Boundary cost decides whether the port pays off. One Node-API call costs ~100–150 ns,
+and creating JS objects, arrays or strings from Rust costs more. In the
+react-navigation case study the first binding (returning `#[napi(object)]` structs and
+`Vec`s) was **4× slower than the JavaScript**; the same Rust code behind a lean
+boundary was 1.7–3.3× faster:
+- Let JS own the output: pass a reusable `Int32Array`, fill it from Rust (offsets,
+  lengths, flags), return the count or the size needed.
+- Return one concatenated string plus lengths and slice it in JS, instead of an array
+  of strings.
+- Build JS-visible objects (null-prototype objects, class instances) in the wrapper.
+- Measure a minimal call first. A small function that V8 already compiles well (the
+  bytes.js case study: ~200 ns per call) cannot get faster across the boundary.
+  "Keep it in JavaScript" is a valid result; report it.
+
 ## 10. Testing specifics
 - Jest/Vitest snapshot files are ready-made goldens: convert them to `insta` snapshots
   or fixture files.
@@ -156,3 +183,8 @@ Yew) — which is a rewrite, not a port. Tell the user plainly.
 - Supertest HTTP tests → `axum` + `tower::ServiceExt::oneshot` or `reqwest` against a
   test server; compare status, relevant headers, and body bytes.
 - Generate library fixtures with a small Node script calling the original exports.
+- For TypeScript projects, run the differential driver **inside the project's own test
+  runner** (vitest/jest): one driver file is copied into the upstream tree and into the
+  shim tree, so both go through the same transpiler and module setup.
+- Jest and Vitest output can contain control characters; `grep` then treats it as
+  binary and prints nothing. Use `grep -a` in scripts that parse test counts.
