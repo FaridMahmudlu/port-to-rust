@@ -16,177 +16,186 @@
   body { font-family: var(--sans); color: var(--ink); -webkit-font-smoothing: antialiased; }
   #bg { position: absolute; inset: 0; }
   #grid { position: absolute; inset: -80px;
-    background-image: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
     background-size: 64px 64px; }
-  #glow { position: absolute; width: 1400px; height: 1400px; border-radius: 50%;
+  #glow { position: absolute; width: 1500px; height: 1500px; border-radius: 50%;
     background: radial-gradient(circle, rgba(251,146,60,.10) 0%, rgba(251,146,60,0) 60%); }
   #vignette { position: absolute; inset: 0;
     background: radial-gradient(ellipse at center, rgba(11,15,20,0) 45%, rgba(5,7,10,.85) 100%); }
-  .scene { position: absolute; inset: 0; opacity: 0; will-change: transform, opacity; }
+  .scene { position: absolute; inset: 0; display: none; }
   .abs { position: absolute; }
-
-  /* terminal */
-  .term { position: absolute; background: var(--surface); border: 1px solid var(--border);
-    border-radius: 16px; box-shadow: 0 40px 120px rgba(0,0,0,.55), 0 0 0 1px rgba(255,255,255,.02) inset;
-    overflow: hidden; }
-  .term .bar { height: 52px; border-bottom: 1px solid var(--border); display: flex; align-items: center;
-    padding: 0 22px; gap: 10px; background: var(--surface2); }
-  .term .dot { width: 13px; height: 13px; border-radius: 50%; background: #3a4554; }
-  .term .title { margin-left: 18px; font: 500 17px var(--mono); color: var(--ink2); }
-  .term .body { padding: 30px 36px; font: 400 25px/1.62 var(--mono); color: var(--ink); white-space: pre; }
-  .caret { display: inline-block; width: 13px; height: 29px; background: var(--rust);
-    vertical-align: -5px; margin-left: 2px; }
-  .muted { color: var(--ink3); } .dim { color: var(--ink2); }
-  .ok { color: var(--green); } .bad { color: var(--red); } .acc { color: var(--rust); } .bl { color: var(--blue); }
-
-  .headline { font: 750 92px/1.06 var(--display); letter-spacing: -2.5px; }
-  .h2 { font: 700 60px/1.1 var(--display); letter-spacing: -1.5px; }
-  .sub { font: 450 30px/1.4 var(--sans); color: var(--ink2); }
+  .center { left: 0; width: 1920px; text-align: center; }
+  .headline { font: 760 100px/1.05 var(--display); letter-spacing: -3px; }
+  .h2 { font: 720 64px/1.1 var(--display); letter-spacing: -1.6px; }
+  .sub { font: 450 32px/1.4 var(--sans); color: var(--ink2); }
   .eyebrow { font: 600 20px var(--mono); letter-spacing: 3px; text-transform: uppercase; color: var(--rust); }
-
-  /* example cards */
-  .card { position: absolute; width: 500px; height: 380px; top: 360px; background: var(--surface);
-    border: 1px solid var(--border); border-radius: 18px; padding: 34px 36px; }
-  .card .lang { font: 600 19px var(--mono); color: var(--ink2); letter-spacing: 2px; text-transform: uppercase; }
-  .card .row { margin-top: 26px; }
-  .card .who { font: 600 16px var(--mono); letter-spacing: 1.5px; color: var(--ink3); text-transform: uppercase; }
-  .card .code { font: 500 26px var(--mono); margin-top: 8px; white-space: pre; }
-  .card .neq { position: absolute; right: 30px; top: 26px; font: 700 34px var(--mono); color: var(--red); }
-
-  /* chips */
+  .pill { position: absolute; height: 64px; padding: 0 30px; border-radius: 32px; display: flex; align-items: center;
+    gap: 12px; font: 650 30px var(--sans); background: var(--surface2); border: 1px solid var(--border); white-space: nowrap; }
+  .card { position: absolute; background: var(--surface); border: 1px solid var(--border); border-radius: 22px; }
+  .cardhead { padding: 26px 34px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 14px;
+    font: 650 26px var(--sans); }
+  .tag { font: 600 17px var(--mono); letter-spacing: 1.5px; text-transform: uppercase; padding: 6px 12px; border-radius: 8px;
+    background: var(--surface2); color: var(--ink2); }
+  .row { display: flex; justify-content: space-between; padding: 14px 34px; font: 500 28px var(--sans); color: var(--ink2); }
+  .row b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+  .total { border-top: 1px dashed var(--border); margin-top: 6px; padding-top: 20px; }
+  .total b { font-size: 34px; }
+  .search { margin: 20px 34px 0; padding: 16px 20px; border-radius: 12px; background: var(--surface2); font: 500 25px var(--sans);
+    display: flex; justify-content: space-between; color: var(--ink2); }
+  .sp { display: inline-block; width: 18px; height: 22px; border-bottom: 3px solid var(--rust); vertical-align: -2px; margin-left: 2px; }
+  .badge { position: absolute; height: 60px; padding: 0 26px; border-radius: 30px; display: flex; align-items: center; gap: 12px;
+    font: 650 27px var(--sans); border: 1px solid var(--border); background: var(--surface); white-space: nowrap; }
   .chip { position: absolute; height: 58px; padding: 0 28px; border-radius: 29px; background: var(--surface2);
     border: 1px solid var(--border); font: 600 24px var(--sans); display: flex; align-items: center; white-space: nowrap; }
-  .rustbox { position: absolute; width: 250px; height: 210px; border-radius: 26px; background: var(--rustdeep);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    box-shadow: 0 30px 90px rgba(194,65,12,.35); }
-
-  /* phase rail */
-  .phase { position: absolute; left: 0; width: 470px; height: 74px; border-radius: 14px; border: 1px solid var(--border);
-    background: var(--surface); display: flex; align-items: center; padding: 0 24px; gap: 18px; }
-  .phase .n { font: 600 17px var(--mono); color: var(--ink3); width: 26px; }
-  .phase .nm { font: 650 25px var(--sans); }
-  .phase .gt { margin-left: auto; font: 500 16px var(--mono); color: var(--ink3); text-align: right; }
-  .phase .tick { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
-    font: 700 17px var(--sans); color: #0b0f14; background: var(--green); }
-
-  .stat { position: absolute; top: 400px; width: 420px; text-align: center; }
-  .stat .v { font: 760 118px var(--display); letter-spacing: -3px; font-variant-numeric: tabular-nums; }
-  .stat .l { font: 500 26px var(--sans); color: var(--ink2); margin-top: 8px; }
-
-  .sq { position: absolute; width: 40px; height: 40px; border-radius: 8px; }
-  .gridtitle { position: absolute; font: 650 30px var(--sans); }
-  .gridcount { position: absolute; font: 760 72px var(--display); letter-spacing: -2px; font-variant-numeric: tabular-nums; }
-
-  .cmd { position: absolute; left: 50%; transform: translateX(-50%); padding: 26px 44px; border-radius: 16px;
-    background: var(--surface); border: 1px solid var(--border); font: 500 34px var(--mono); white-space: nowrap; }
-  .agent { position: absolute; height: 54px; padding: 0 26px; border-radius: 27px; border: 1px solid var(--border);
-    background: var(--surface2); font: 600 22px var(--sans); color: var(--ink); display: flex; align-items: center; }
+  .rustbox { position: absolute; width: 250px; height: 200px; border-radius: 26px; background: var(--rustdeep);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .step { position: absolute; top: 300px; width: 500px; height: 560px; }
+  .step .num { font: 700 20px var(--mono); color: var(--rust); letter-spacing: 2px; }
+  .step .ttl { font: 720 46px var(--display); letter-spacing: -1px; margin-top: 10px; }
+  .step .txt { font: 450 25px/1.4 var(--sans); color: var(--ink2); margin-top: 10px; height: 72px; }
+  .stage { position: absolute; left: 0; top: 230px; width: 500px; height: 300px; border-radius: 20px;
+    background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+  .blk { position: absolute; width: 64px; height: 30px; border-radius: 7px; }
+  .stat { position: absolute; top: 410px; width: 420px; text-align: center; }
+  .stat .v { font: 760 128px var(--display); letter-spacing: -3px; font-variant-numeric: tabular-nums; }
+  .stat .l { font: 500 28px var(--sans); color: var(--ink2); margin-top: 6px; }
+  .bar { position: absolute; left: 160px; width: 1600px; }
+  .bar .lab { font: 650 32px var(--sans); display: flex; justify-content: space-between; }
+  .bar .track { margin-top: 18px; height: 34px; border-radius: 17px; background: #1a2230; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 17px; width: 0; }
+  .verdict { position: absolute; top: 420px; width: 760px; height: 330px; padding: 40px 44px; }
+  .verdict .k { font: 600 19px var(--mono); letter-spacing: 2px; text-transform: uppercase; color: var(--ink3); }
+  .verdict .n { font: 700 40px var(--display); margin-top: 14px; letter-spacing: -.5px; }
+  .verdict .r { font: 760 64px var(--display); margin-top: 26px; letter-spacing: -1.5px; }
+  .verdict .d { font: 600 28px var(--sans); margin-top: 14px; display: flex; align-items: center; gap: 12px; }
+  .agent { position: absolute; height: 76px; padding: 0 36px; border-radius: 38px; border: 1px solid var(--border);
+    background: var(--surface2); font: 650 32px var(--sans); display: flex; align-items: center; white-space: nowrap; }
+  .cmd { position: absolute; left: 50%; padding: 22px 40px; border-radius: 16px;
+    background: var(--surface); border: 1px solid var(--border); font: 500 30px var(--mono); white-space: nowrap; }
 </style>
 </head>
 <body>
 <div id="bg"><div id="grid"></div><div id="glow"></div><div id="vignette"></div></div>
 
-<!-- S1: hook -->
-<div class="scene" id="s1">
-  <div class="term" id="s1term" style="left:410px; top:250px; width:1100px; height:470px">
-    <div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="title">~/my-project</div></div>
-    <div class="body" id="s1body"></div>
+<!-- A: hook and problem -->
+<div class="scene" id="A">
+  <div class="abs center headline" id="aRust" style="top:360px; font-size:150px; letter-spacing:-5px">Rust</div>
+  <div class="pill" id="aFast" style="left:640px; top:560px"><span style="color:var(--green)">⚡</span>faster</div>
+  <div class="pill" id="aSafe" style="left:1000px; top:560px"><span style="color:var(--green)">🛡</span>safer</div>
+
+  <div class="card" id="aBefore" style="left:270px; top:200px; width:620px; height:560px">
+    <div class="cardhead"><span class="tag">Before</span>Your app today</div>
+    <div class="row" style="margin-top:14px">Coffee<b>$3.25</b></div>
+    <div class="row">Croissant<b>$4.245</b></div>
+    <div class="row total" id="aTot1">Total<b>$7.50</b></div>
+    <div class="search" id="aS1"><span>Search: “blue shoes<span class="sp"></span>”</span><b style="color:var(--ink)">12 results</b></div>
   </div>
-  <div class="abs headline" id="s1h" style="left:0; width:1920px; top:770px; text-align:center; font-size:76px"></div>
+  <div class="card" id="aAfter" style="left:1030px; top:200px; width:620px; height:560px">
+    <div class="cardhead"><span class="tag" style="color:var(--rust)">After</span>Rewritten in Rust</div>
+    <div class="row" style="margin-top:14px">Coffee<b>$3.25</b></div>
+    <div class="row">Croissant<b>$4.245</b></div>
+    <div class="row total" id="aTot2">Total<b id="aTot2v">$7.49</b></div>
+    <div class="search" id="aS2"><span>Search: “blue shoes<span class="sp"></span>”</span><b id="aS2v" style="color:var(--red)">0 results</b></div>
+  </div>
+  <div class="abs" id="aNeq" style="left:922px; top:410px; font:760 76px var(--display); color:var(--red)">≠</div>
+  <div class="badge" id="aB1" style="top:830px"><span style="color:var(--green)">✓</span>Nothing crashes</div>
+  <div class="badge" id="aB2" style="top:830px"><span style="color:var(--green)">✓</span>Tests pass</div>
+  <div class="badge" id="aB3" style="top:830px; border-color:rgba(235,98,99,.6); background:rgba(235,98,99,.12)"><span style="color:var(--red)">✗</span>The bug reaches your users</div>
 </div>
 
-<!-- S2: silent differences -->
-<div class="scene" id="s2">
-  <div class="abs eyebrow" id="s2e" style="left:160px; top:150px">Same code. Different behavior.</div>
-  <div class="abs h2" id="s2t" style="left:160px; top:195px; width:1600px">No compiler catches these.</div>
-  <div class="card" id="c1" style="left:160px">
-    <div class="lang">Python → Rust</div><div class="neq">≠</div>
-    <div class="row"><div class="who">original</div><div class="code">-7 // 2   <span class="dim">→</span> <span class="ok">-4</span></div></div>
-    <div class="row"><div class="who">naive port</div><div class="code">-7 / 2    <span class="dim">→</span> <span class="bad">-3</span></div></div>
-    <div class="row dim" style="font:450 21px var(--sans); margin-top:30px">floor vs truncating division</div>
-  </div>
-  <div class="card" id="c2" style="left:710px">
-    <div class="lang">JavaScript → Rust</div><div class="neq">≠</div>
-    <div class="row"><div class="who">original</div><div class="code">"&#92;uFEFFid".trim()
-<span class="dim">→</span> <span class="ok">"id"</span></div></div>
-    <div class="row"><div class="who">naive port</div><div class="code">s.trim() <span class="dim">→</span> <span class="bad">"&#92;u{FEFF}id"</span></div></div>
-    <div class="row dim" style="font:450 21px var(--sans); margin-top:30px">different whitespace sets</div>
-  </div>
-  <div class="card" id="c3" style="left:1260px">
-    <div class="lang">JavaScript → Rust</div><div class="neq">≠</div>
-    <div class="row"><div class="who">original</div><div class="code">String(-252687581194786.125)
-<span class="dim">→</span> <span class="ok">…786.12</span></div></div>
-    <div class="row"><div class="who">naive port</div><div class="code">format!("{}", x) <span class="dim">→</span> <span class="bad">…786.13</span></div></div>
-    <div class="row dim" style="font:450 21px var(--sans); margin-top:30px">float formatting ties</div>
-  </div>
-  <div class="abs sub" id="s2c" style="left:0; width:1920px; top:820px; text-align:center">Each one passes a typical test suite.</div>
-</div>
-
-<!-- S3: logo -->
-<div class="scene" id="s3">
-  <svg class="abs" id="s3curves" width="1920" height="1080" style="left:0;top:0"></svg>
-  <div id="s3chips"></div>
-  <div class="rustbox" id="s3rust" style="left:1490px; top:435px">
+<!-- B: logo -->
+<div class="scene" id="B">
+  <svg class="abs" id="bCurves" width="1920" height="1080" style="left:0;top:0"></svg>
+  <div id="bChips"></div>
+  <div class="rustbox" id="bRust" style="left:1500px; top:440px">
     <div style="font:800 54px var(--display); color:#fff; letter-spacing:-1px">Rust</div>
-    <div style="font:500 22px var(--mono); color:#fff; margin-top:10px; opacity:.92">0 diffs ✓</div>
+    <div style="font:600 22px var(--sans); color:#fff; margin-top:10px; opacity:.92">same behavior ✓</div>
   </div>
-  <div class="abs" id="s3title" style="left:150px; top:330px">
-    <div class="headline" style="font-size:132px; letter-spacing:-4px">port-to-rust</div>
-    <div class="sub" style="font-size:38px; margin-top:26px; color:var(--ink)">An agent skill that ports projects to Rust</div>
-    <div class="sub" style="font-size:38px; color:var(--rust); font-weight:600">and proves nothing changed.</div>
+  <div class="abs" id="bTitle" style="left:150px; top:360px">
+    <div class="headline" style="font-size:136px; letter-spacing:-4px">port-to-rust</div>
+    <div class="sub" style="font-size:38px; margin-top:24px; color:var(--ink)">A free skill for your</div>
+    <div class="sub" style="font-size:38px; color:var(--rust); font-weight:650">AI coding assistant.</div>
   </div>
 </div>
 
-<!-- S4: terminal demo -->
-<div class="scene" id="s4">
-  <div class="term" id="s4term" style="left:110px; top:110px; width:1170px; height:860px">
-    <div class="bar"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="title">~/semver4j — port-to-rust</div></div>
-    <div class="body" id="s4body" style="font-size:22px; line-height:1.58"></div>
+<!-- C: how it works -->
+<div class="scene" id="C">
+  <div class="abs eyebrow center" style="top:130px">How it works</div>
+  <div class="abs h2 center" style="top:170px">Three steps. Every piece checked.</div>
+  <div class="step" id="st1" style="left:150px">
+    <div class="num">STEP 1</div><div class="ttl">Record</div><div class="txt">how your program behaves today</div>
+    <div class="stage" id="stg1"></div>
   </div>
-  <div class="abs" id="s4rail" style="left:1340px; top:110px; width:470px; height:860px"></div>
+  <div class="step" id="st2" style="left:710px">
+    <div class="num">STEP 2</div><div class="ttl">Move</div><div class="txt">to Rust, one small piece at a time</div>
+    <div class="stage" id="stg2">
+      <div class="abs" style="left:40px; top:24px; font:600 20px var(--sans); color:var(--ink2)">Your code</div>
+      <div class="abs" style="left:356px; top:24px; font:600 20px var(--sans); color:var(--rust)">Rust</div>
+    </div>
+  </div>
+  <div class="step" id="st3" style="left:1270px">
+    <div class="num">STEP 3</div><div class="ttl">Prove</div><div class="txt">old and new, side by side, until every answer matches</div>
+    <div class="stage" id="stg3">
+      <div class="abs" style="left:0; width:500px; top:46px; text-align:center; font:600 20px var(--sans); color:var(--ink2)">inputs compared</div>
+      <div class="abs" id="cCount" style="left:0; width:500px; top:80px; text-align:center; font:760 72px var(--display); letter-spacing:-2px; font-variant-numeric:tabular-nums">0</div>
+      <div class="abs" style="left:0; width:500px; top:190px; text-align:center; font:600 20px var(--sans); color:var(--ink2)">differences</div>
+      <div class="abs" id="cDiff" style="left:0; width:500px; top:218px; text-align:center; font:760 48px var(--display); color:var(--green)">0</div>
+    </div>
+  </div>
 </div>
 
-<!-- S5: stats -->
-<div class="scene" id="s5">
-  <div class="abs eyebrow" style="left:0; width:1920px; top:220px; text-align:center">Benchmarked on real open-source code</div>
-  <div class="abs h2" style="left:0; width:1920px; top:268px; text-align:center">17 projects. 7 languages. Every port checked.</div>
-  <div class="stat" id="st1" style="left:120px"><div class="v" id="st1v">0</div><div class="l">real projects</div></div>
-  <div class="stat" id="st2" style="left:540px"><div class="v" id="st2v">0</div><div class="l">differential inputs</div></div>
-  <div class="stat" id="st3" style="left:960px"><div class="v" id="st3v" style="color:var(--green)">0</div><div class="l">behavior differences</div></div>
-  <div class="stat" id="st4" style="left:1380px"><div class="v" id="st4v">0</div><div class="l">original tests pass on Rust</div></div>
-  <div class="abs sub" id="s5c" style="left:0; width:1920px; top:720px; text-align:center">C · C++ · Python · JavaScript · TypeScript · Go · Java</div>
+<!-- D: tested -->
+<div class="scene" id="D">
+  <div class="abs eyebrow center" style="top:230px">Tested on real open-source code</div>
+  <div class="stat" id="d1" style="left:120px"><div class="v" id="d1v">17</div><div class="l">real projects</div></div>
+  <div class="stat" id="d2" style="left:540px"><div class="v" id="d2v">7</div><div class="l">languages</div></div>
+  <div class="stat" id="d3" style="left:960px"><div class="v" id="d3v">33.6M</div><div class="l">comparisons</div></div>
+  <div class="stat" id="d4" style="left:1380px"><div class="v" id="d4v" style="color:var(--green)">0</div><div class="l">differences</div></div>
 </div>
 
-<!-- S6: mutation -->
-<div class="scene" id="s6">
-  <div class="abs eyebrow" style="left:160px; top:120px">Mutation check · 56 injected porting bugs</div>
-  <div class="abs h2" style="left:160px; top:166px">Passing tests are not proof.</div>
-  <div class="gridtitle" style="left:160px; top:330px">The project's own test suite</div>
-  <div class="gridtitle" style="left:1010px; top:330px">Differential testing</div>
-  <div id="g1"></div><div id="g2"></div>
-  <div class="gridcount" id="g1c" style="left:160px; top:620px">0 / 56</div>
-  <div class="gridcount" id="g2c" style="left:1010px; top:620px; color:var(--green)">0 / 56</div>
-  <div class="abs sub" id="g1l" style="left:160px; top:712px; font-size:26px">caught by the original tests</div>
-  <div class="abs sub" id="g2l" style="left:1010px; top:712px; font-size:26px">caught by differential testing</div>
-  <div class="abs" id="g3" style="left:160px; top:840px; width:1600px; font:450 27px/1.5 var(--sans); color:var(--ink2)">Missed by the suites: whitespace sets, Unicode tables, float ties, <span style="font-family:var(--mono); font-size:24px">split</span>/<span style="font-family:var(--mono); font-size:24px">trim</span> rules, error-path side effects.</div>
+<!-- E: planted bugs -->
+<div class="scene" id="E">
+  <div class="abs eyebrow" style="left:160px; top:200px">Bugs planted on purpose</div>
+  <div class="abs h2" id="eT" style="left:160px; top:240px">56 hidden bugs. Who finds them?</div>
+  <div class="bar" id="eB1" style="top:450px">
+    <div class="lab"><span>The projects’ own tests</span><span id="eB1v" style="font-variant-numeric:tabular-nums">0 found</span></div>
+    <div class="track"><div class="fill" id="eB1f" style="background:var(--red)"></div></div>
+  </div>
+  <div class="bar" id="eB2" style="top:640px">
+    <div class="lab"><span>port-to-rust’s side-by-side check</span><span id="eB2v" style="color:var(--green); font-variant-numeric:tabular-nums">0 found</span></div>
+    <div class="track"><div class="fill" id="eB2f" style="background:var(--green)"></div></div>
+  </div>
 </div>
 
-<!-- S7: speed -->
-<div class="scene" id="s7">
-  <div class="abs eyebrow" style="left:160px; top:96px">Benchmarks · original time ÷ Rust time</div>
-  <div class="abs h2" style="left:160px; top:142px">Honest numbers, including the slow ones.</div>
-  <svg class="abs" id="s7svg" width="1700" height="760" style="left:160px; top:250px"></svg>
+<!-- F: honest -->
+<div class="scene" id="F">
+  <div class="abs eyebrow center" style="top:200px">Honest by design</div>
+  <div class="abs h2 center" style="top:240px">Will Rust really make it faster?<br><span style="color:var(--ink2); font-size:46px; font-weight:600">It measures first, then tells you.</span></div>
+  <div class="card verdict" id="f1" style="left:170px">
+    <div class="k">Python text library</div><div class="n">Measuring text width</div>
+    <div class="r" style="color:var(--green)">up to 57× faster</div>
+    <div class="d" style="color:var(--green)">✓ Worth porting</div>
+  </div>
+  <div class="card verdict" id="f2" style="left:990px">
+    <div class="k">Small JavaScript helper</div><div class="n">Formatting file sizes</div>
+    <div class="r" style="color:var(--ink2)">slower in Rust</div>
+    <div class="d" style="color:var(--rust)">→ Keep it in JavaScript</div>
+  </div>
 </div>
 
-<!-- S8: CTA -->
-<div class="scene" id="s8">
-  <div class="abs headline" id="s8t" style="left:0; width:1920px; top:250px; text-align:center; font-size:120px; letter-spacing:-4px">port-to-rust</div>
-  <div class="abs sub" style="left:0; width:1920px; top:400px; text-align:center; color:var(--ink)">Port to Rust. <span style="color:var(--rust); font-weight:600">Prove nothing changed.</span></div>
-  <div class="cmd" id="s8cmd" style="top:500px"><span class="muted">›</span> /plugin marketplace add <span class="acc">FaridMahmudlu/port-to-rust</span></div>
-  <div id="s8agents"></div>
-  <div class="abs sub" id="s8u" style="left:0; width:1920px; top:850px; text-align:center; font:500 30px var(--mono); color:var(--ink)">github.com/FaridMahmudlu/port-to-rust</div>
-  <div class="abs" id="s8m" style="left:0; width:1920px; top:905px; text-align:center; font:500 22px var(--sans); color:var(--ink3)">Open source · MIT</div>
+<!-- G: agents -->
+<div class="scene" id="G">
+  <div class="abs eyebrow center" style="top:420px">Works with your AI coding assistant</div>
+  <div id="gAgents"></div>
+</div>
+
+<!-- H: end -->
+<div class="scene" id="H">
+  <div class="abs headline center" id="hT" style="top:300px; font-size:132px; letter-spacing:-4px">port-to-rust</div>
+  <div class="abs sub center" id="hS" style="top:460px; font-size:40px; color:var(--ink)">Move to Rust. <span style="color:var(--rust); font-weight:650">Prove nothing changed.</span></div>
+  <div class="cmd" id="hCmd" style="top:580px">github.com/FaridMahmudlu/<span style="color:var(--rust)">port-to-rust</span></div>
+  <div class="abs center" id="hM" style="top:700px; font:500 26px var(--sans); color:var(--ink2)">Free and open source</div>
 </div>
 
 <script>
@@ -196,322 +205,224 @@ const P = (t, a, b) => clamp((t - a) / (b - a));
 const eOut = x => 1 - Math.pow(1 - x, 3);
 const eInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 const eExpo = x => x === 1 ? 1 : 1 - Math.pow(2, -10 * x);
-const eBack = x => { const c = 1.5; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
-const $ = id => document.getElementById(id);
+const eBack = x => { const c = 1.4; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
 const lerp = (a, b, x) => a + (b - a) * x;
+const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString("en-US");
 function el(tag, cls, parent, html) { const e = document.createElement(tag); if (cls) e.className = cls;
   if (html !== undefined) e.innerHTML = html; parent.appendChild(e); return e; }
-function show(e, x, dy = 0, scale = 1) { // x in [0,1]
-  e.style.opacity = x; e.style.transform = `translateY(${(1 - x) * dy}px) scale(${lerp(scale, 1, x)})`; }
+// appear: opacity + rise, x in [0,1]
+function show(e, x, dy = 24, extra = "") { e.style.opacity = x; e.style.transform = `translateY(${(1 - x) * dy}px) ${extra}`; }
+const IN = .38; // standard entrance duration (snappier than v1)
 
-// ---------- timeline ----------
-const T = { s1: [0, 6.6], s2: [6.6, 13.4], s3: [13.4, 19.6], s4: [19.6, 33.4], s5: [33.4, 39.6],
-            s6: [39.6, 47.4], s7: [47.4, 53.0], s8: [53.0, 59.0] };
-const DURATION = 59.0;
-const CUES = []; // {t, type, gain}
+// ---------- narration timeline ----------
+const VO = window.VO_DATA; // {durations:{id:s}, words:{id:[[w,a,b]]}} injected by render.js
+const ORDER = ["faster", "quietly", "ships", "intro", "record", "move", "prove", "tested", "planted", "honest", "agents", "tagline"];
+const GAP = { faster: .7, quietly: .45, ships: .45, intro: 1.6, record: .8, move: .4, prove: .4, tested: 1.0,
+              planted: .9, honest: .9, agents: .85, tagline: .8 };
+const S = {}; let tt = 0;
+for (const id of ORDER) { tt += GAP[id]; S[id] = tt; tt += VO.durations[id]; }
+const END = (k) => S[k] + VO.durations[k];
+const DURATION = +(END("tagline") + 2.6).toFixed(2);
+function W(id, word, n = 0) { // absolute start time of the n-th token starting with `word`
+  const hits = VO.words[id].filter(w => w[0].toLowerCase().startsWith(word.toLowerCase()));
+  if (!hits.length) throw new Error(`word ${word} not in ${id}`);
+  return S[id] + Math.max(0, hits[Math.min(n, hits.length - 1)][1]);
+}
+const SPEECH = ORDER.map(id => [S[id], END(id), id]);
+
+// scene windows: each starts in a gap and ends in the next gap
+const SC = {
+  A: [0, S.intro - GAP.intro + .15],
+  B: [S.intro - GAP.intro + .15, S.record - .35],
+  C: [S.record - .35, S.tested - .45],
+  D: [S.tested - .45, S.planted - .4],
+  E: [S.planted - .4, S.honest - .4],
+  F: [S.honest - .4, S.agents - .4],
+  G: [S.agents - .4, S.tagline - .35],
+  H: [S.tagline - .35, DURATION],
+};
+const CUES = [];
 const cue = (t, type, gain = 1) => CUES.push({ t: +t.toFixed(4), type, gain });
 
-function sceneFade(t, id, inDur = .55, outDur = .45, mode = "rise") {
-  const [a, b] = T[id]; const s = $(id);
-  const i = eOut(P(t, a, a + inDur)), o = eInOut(P(t, b - outDur, b));
-  const vis = t >= a && t < b;
-  s.style.display = vis ? "block" : "none";
-  if (!vis) return;
+function scene(t, id, outDur = .32) {
+  const [a, b] = SC[id]; const s = $(id); const vis = t >= a && t < b;
+  s.style.display = vis ? "block" : "none"; if (!vis) return false;
+  const i = eOut(P(t, a, a + .32)), o = eInOut(P(t, b - outDur, b));
   s.style.opacity = Math.min(i, 1 - o);
-  const sc = mode === "zoom" ? lerp(1.04, 1, i) * lerp(1, .97, o) : 1;
-  s.style.transform = `translateY(${(1 - i) * 26 - o * 18}px) scale(${sc})`;
-  s.style.filter = o > 0 ? `blur(${o * 8}px)` : (i < 1 ? `blur(${(1 - i) * 6}px)` : "none");
+  s.style.transform = `translateY(${(1 - i) * 18 - o * 14}px) scale(${lerp(1.015, 1, i)})`;
+  s.style.filter = o > 0 ? `blur(${o * 6}px)` : "none";
+  return true;
 }
-for (const k in T) { cue(T[k][0], "whoosh", k === "s1" ? 0 : 1); }
+// transitions: soft swish centred in each gap between scenes
+["B", "C", "D", "E", "F", "G", "H"].forEach(k => cue(SC[k][0], "swish", k === "B" ? 0 : .8));
 
-// typing: returns visible prefix; registers key cues
-function typer(text, start, cps, gain = .55) {
-  const times = []; let tt = start;
-  for (let i = 0; i < text.length; i++) {
-    const ch = text[i];
-    tt += (1 / cps) * (ch === " " ? 1.25 : (",.".includes(ch) ? 1.6 : 1)) * (0.82 + 0.36 * ((i * 7919) % 13) / 13);
-    times.push(tt);
-    if (ch !== " ") cue(tt, "key", gain * (0.8 + 0.4 * ((i * 104729) % 7) / 7));
-  }
-  return { end: tt, at: t => { let n = 0; while (n < times.length && times[n] <= t) n++; return text.slice(0, n); } };
-}
-const caret = t => (Math.floor(t * 2.2) % 2 === 0) ? '<span class="caret"></span>' : '<span class="caret" style="opacity:0"></span>';
-
-// ---------- S1 ----------
-const s1prompt = typer("Convert this project to Rust.", .9, 17);
-const s1lines = [
-  [s1prompt.end + .45, '<span class="dim">  Translating 12 files…</span>'],
-  [s1prompt.end + 1.05, '<span class="ok">  ✓</span> cargo build     <span class="dim">finished</span>'],
-  [s1prompt.end + 1.45, '<span class="ok">  ✓</span> cargo test      <span class="dim">14 passed</span>'],
-];
-s1lines.forEach(([t0], i) => cue(t0, i ? "tick" : "soft", i ? .8 : .5));
-const s1H = [[3.95, "It compiles."], [4.5, "The tests pass."]];
-cue(3.95, "pop", .7); cue(4.5, "pop", .7); cue(5.15, "impact", 1);
-function S1(t) {
-  sceneFade(t, "s1", .01, .5);
-  if (t >= T.s1[1]) return;
-  show($("s1term"), eOut(P(t, .15, .75)), 30, .97);
-  let html = '<span class="acc">›</span> ' + s1prompt.at(t);
-  if (t < s1prompt.end + .3) html += caret(t);
-  for (const [t0, line] of s1lines) if (t >= t0) html += "\n" + line;
-  $("s1body").innerHTML = html;
-  const shift = eInOut(P(t, 3.7, 4.2));
-  $("s1term").style.transform = `translateY(${-110 * shift}px) scale(${lerp(1, .92, shift)})`;
-  $("s1term").style.opacity = lerp(1, .45, shift);
-  let h = "";
-  if (t >= 3.95) h += `<span style="opacity:${eOut(P(t, 3.95, 4.25))}">It compiles. </span>`;
-  if (t >= 4.5) h += `<span style="opacity:${eOut(P(t, 4.5, 4.8))}">The tests pass.</span>`;
-  const bad = eOut(P(t, 5.15, 5.45));
-  h += `<br><span class="bad" style="display:inline-block; opacity:${bad}; transform:scale(${lerp(1.12, 1, bad)})">And the behavior changed.</span>`;
-  $("s1h").style.top = "640px";
-  $("s1h").innerHTML = h;
+// ---------- A ----------
+const tFaster = W("faster", "faster"), tSafer = W("faster", "safer");
+const tRounds = W("ships", "rounds"), tSpace = W("ships", "space"), tCrash = W("ships", "Nothing"),
+      tTests = W("ships", "tests"), tBug = W("ships", "bug");
+function A(t) {
+  if (!scene(t, "A")) return;
+  const ph2 = S.quietly - .25; // hook -> app comparison
+  const hook = 1 - eInOut(P(t, ph2, ph2 + .35));
+  const tR = W("faster", "Rust") - .1; const r = eOut(P(t, tR, tR + IN));
+  $("aRust").style.opacity = Math.min(r, hook);
+  $("aRust").style.transform = `scale(${lerp(.94, 1, r)}) translateY(${(1 - hook) * -40}px)`;
+  $("aRust").style.letterSpacing = lerp(10, -5, eExpo(P(t, tR, tR + .85))) + "px";
+  show($("aFast"), Math.min(eBack(P(t, tFaster - .05, tFaster - .05 + IN)), hook), 30);
+  show($("aSafe"), Math.min(eBack(P(t, tSafer - .05, tSafer - .05 + IN)), hook), 30);
+  const c1 = eOut(P(t, ph2 + .2, ph2 + .2 + IN)), c2 = eOut(P(t, ph2 + .35, ph2 + .35 + IN));
+  show($("aBefore"), c1, 40); show($("aAfter"), c2, 40);
+  // rounding difference
+  const k1 = eOut(P(t, tRounds, tRounds + .3));
+  $("aTot2").style.color = k1 > 0 ? "var(--red)" : ""; $("aTot2v").style.color = k1 > 0 ? "var(--red)" : "";
+  $("aTot2").style.background = `rgba(235,98,99,${.12 * k1})`;
+  const nq = eBack(P(t, tRounds + .05, tRounds + .05 + IN));
+  $("aNeq").style.opacity = clamp(nq); $("aNeq").style.transform = `scale(${lerp(1.6, 1, clamp(nq))})`;
+  // space difference
+  const k2 = eOut(P(t, tSpace, tSpace + IN));
+  $("aS1").style.opacity = k2; $("aS2").style.opacity = k2;
+  $("aS2").style.boxShadow = `0 0 0 2px rgba(235,98,99,${.7 * eOut(P(t, tSpace + .25, tSpace + .55))}) inset`;
+  // badges centred as a row
+  const bs = [["aB1", tCrash], ["aB2", tTests], ["aB3", tBug]];
+  let total = 0; bs.forEach(([id]) => total += $(id).offsetWidth + 22); total -= 22;
+  let x = (1920 - total) / 2;
+  bs.forEach(([id, tw]) => { const e = $(id); e.style.left = x + "px"; x += e.offsetWidth + 22;
+    show(e, eBack(P(t, tw - .05, tw - .05 + IN)), 26); });
 }
 
-// ---------- S2 ----------
-const s2a = T.s2[0];
-["c1", "c2", "c3"].forEach((id, i) => { cue(s2a + .9 + i * .45, "pop", .85); cue(s2a + 1.9 + i * .45, "error", .55); });
-cue(s2a + 3.9, "soft", .6);
-function S2(t) {
-  sceneFade(t, "s2");
-  if (t < T.s2[0] || t >= T.s2[1]) return;
-  const r = t - s2a;
-  show($("s2e"), eOut(P(r, .15, .6)), 16); show($("s2t"), eOut(P(r, .3, .8)), 20);
-  ["c1", "c2", "c3"].forEach((id, i) => {
-    const c = $(id); const x = eBack(P(r, .9 + i * .45, 1.45 + i * .45));
-    c.style.opacity = clamp(x); c.style.transform = `translateY(${(1 - x) * 60}px)`;
-    const n = c.querySelector(".neq"); const k = eOut(P(r, 1.9 + i * .45, 2.2 + i * .45));
-    n.style.opacity = k; n.style.transform = `scale(${lerp(1.8, 1, k)})`;
-    c.style.borderColor = k > 0 ? `rgba(235,98,99,${.15 + .35 * k})` : "";
-  });
-  show($("s2c"), eOut(P(r, 3.9, 4.4)), 14);
-}
-
-// ---------- S3 ----------
-const LANGS = ["C", "C++", "Python", "TypeScript", "React Native", "Go", "Java"];
-const s3a = T.s3[0];
-const chipEls = LANGS.map((l, i) => { const c = el("div", "chip", $("s3chips"), l); return c; });
+// ---------- B ----------
+const LANGS = ["C", "C++", "Python", "JavaScript", "TypeScript", "Go", "Java"];
+const chipEls = LANGS.map(l => el("div", "chip", $("bChips"), l));
 const curves = LANGS.map(() => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  p.setAttribute("fill", "none"); p.setAttribute("stroke", "#3a4554"); p.setAttribute("stroke-width", "2");
-  $("s3curves").appendChild(p); return p; });
-cue(s3a + .05, "riser", .8);
-LANGS.forEach((_, i) => cue(s3a + .35 + i * .09, "tick", .45));
-cue(s3a + 1.55, "impact", .9); cue(s3a + 1.55, "shimmer", .6);
-cue(s3a + 2.3, "soft", .5);
-function S3(t) {
-  sceneFade(t, "s3", .4, .5, "zoom");
-  if (t < T.s3[0] || t >= T.s3[1]) return;
-  const r = t - s3a;
-  const cx = 1180, top = 300, gap = 70;
+  p.setAttribute("fill", "none"); p.setAttribute("stroke-width", "2"); $("bCurves").appendChild(p); return p; });
+const bA = SC.B[0];
+const tReveal = bA + .75; // Rust box lands in the gap, before the narrator speaks
+cue(bA + .02, "swell", .75); cue(tReveal, "bloom", .9);
+function B(t) {
+  if (!scene(t, "B")) return;
+  const cx = 1190, top = 310, gap = 68;
   chipEls.forEach((c, i) => {
-    const x = eOut(P(r, .35 + i * .09, .85 + i * .09));
-    const w = c.offsetWidth; const y = top + i * gap;
-    c.style.left = (cx - w + (1 - x) * -80) + "px"; c.style.top = y + "px"; c.style.opacity = x;
-    const d = eInOut(P(r, .7 + i * .07, 1.5 + i * .07));
-    const x0 = cx + 8, y0 = y + 29, x1 = 1488, y1 = 540;
-    curves[i].setAttribute("d", `M${x0},${y0} C${x0 + 160},${y0} ${x1 - 160},${y1} ${x1},${y1}`);
+    const a0 = bA + .05 + i * .05; const x = eOut(P(t, a0, a0 + IN));
+    const w = c.offsetWidth, y = top + i * gap;
+    c.style.left = (cx - w - (1 - x) * 60) + "px"; c.style.top = y + "px"; c.style.opacity = x;
+    const d = eInOut(P(t, bA + .25 + i * .04, bA + .75 + i * .04));
+    const x0 = cx + 8, y0 = y + 29, x1 = 1498, y1 = 540;
+    curves[i].setAttribute("d", `M${x0},${y0} C${x0 + 150},${y0} ${x1 - 150},${y1} ${x1},${y1}`);
     const L = curves[i].getTotalLength(); curves[i].setAttribute("stroke-dasharray", L);
     curves[i].setAttribute("stroke-dashoffset", L * (1 - d));
-    curves[i].setAttribute("stroke", d >= 1 ? "#c2410c" : "#3a4554");
-    curves[i].setAttribute("opacity", d >= 1 ? .7 : 1);
+    curves[i].setAttribute("stroke", d >= 1 ? "#c2410c" : "#3a4554"); curves[i].setAttribute("opacity", d >= 1 ? .75 : 1);
   });
-  const rb = eBack(P(r, 1.45, 2.0)); const rbox = $("s3rust");
-  rbox.style.opacity = clamp(rb * 1.4); rbox.style.transform = `scale(${lerp(.6, 1, rb)})`;
-  rbox.style.boxShadow = `0 30px ${90 + 60 * Math.sin(P(r, 1.5, 2.6) * Math.PI)}px rgba(194,65,12,${.35 + .25 * Math.sin(P(r, 1.5, 2.6) * Math.PI)})`;
-  const tt = $("s3title"); const k = eOut(P(r, 2.2, 2.9));
-  tt.style.opacity = k; tt.style.transform = `translateX(${(1 - k) * -40}px)`;
-  tt.style.clipPath = `inset(0 ${(1 - eExpo(P(r, 2.2, 3.1))) * 100}% 0 0)`;
+  const rb = eBack(P(t, tReveal - .15, tReveal + .3)); const box = $("bRust");
+  box.style.opacity = clamp(rb * 1.4); box.style.transform = `scale(${lerp(.7, 1, rb)})`;
+  const glow = Math.sin(P(t, tReveal, tReveal + 1.2) * Math.PI);
+  box.style.boxShadow = `0 30px ${90 + 70 * glow}px rgba(194,65,12,${.35 + .3 * glow})`;
+  const k = eOut(P(t, S.intro - .1, S.intro + .45)); const tt2 = $("bTitle");
+  tt2.style.opacity = k; tt2.style.transform = `translateX(${(1 - k) * -36}px)`;
+  tt2.style.clipPath = `inset(0 ${(1 - eExpo(P(t, S.intro - .1, S.intro + .7))) * 100}% 0 0)`;
 }
 
-// ---------- S4 ----------
-const s4a = T.s4[0];
-const PHASES = [["0", "Recon", "analysis"], ["1", "Capture", "baseline"], ["2", "Design", "approved"],
-  ["3", "Strategy", "worth-it"], ["4", "Translate", "clippy clean"], ["5", "Prove", "0 diffs"],
-  ["6", "Harden", "audited"], ["7", "Finalize", "report"]];
-const phaseEls = PHASES.map(([n, nm, g], i) => { const p = el("div", "phase", $("s4rail"),
-  `<div class="n">${n}</div><div class="nm">${nm}</div><div class="gt">${g}</div>`);
-  p.style.top = (i * 106) + "px"; return p; });
-const s4prompt = typer("Port semver4j to Rust. Behavior must stay exactly the same.", s4a + .7, 24, .45);
-const L = (cls, txt) => `<span class="${cls}">${txt}</span>`;
-const s4steps = [ // [time offset after prompt, phase index or -1, html]
-  [.5, 0, `${L("acc", "Phase 0")}  ${L("dim", "Recon")}       Java · Maven · porting order ready`],
-  [1.15, 1, `${L("acc", "Phase 1")}  ${L("dim", "Capture")}     baseline: ${L("ok", "279 / 279")} upstream tests pass`],
-  [1.8, 2, `${L("acc", "Phase 2")}  ${L("dim", "Design")}      MIGRATION_PLAN.md ${L("dim", "→")} ${L("ok", "approved")}`],
-  [2.45, 3, `${L("acc", "Phase 3")}  ${L("dim", "Strategy")}    strangler via JNI · boundary cost measured`],
-  [3.1, 4, `${L("acc", "Phase 4")}  ${L("dim", "Translate")}   Semver parser ${L("dim", "→")} rust/src/lib.rs · clippy clean`],
-  [3.75, 5, `${L("acc", "Phase 5")}  ${L("dim", "Prove")}       upstream suite on Rust   ${L("ok", "279 / 279 ✓")}`],
-  [4.35, -1, "DIFF"],
-  [6.35, -1, `                     mutation check           ${L("ok", "6 / 6 caught ✓")}`],
-  [7.0, 6, `${L("acc", "Phase 6")}  ${L("dim", "Harden")}      unsafe audited · cargo audit · cargo deny ${L("ok", "✓")}`],
-  [7.65, 7, `${L("acc", "Phase 7")}  ${L("dim", "Finalize")}    benchmarks + report · quirks preserved`],
-];
-const DIFF_START = s4prompt.end + 4.35, DIFF_END = DIFF_START + 1.7;
-s4steps.forEach(([o, ph]) => { const t0 = s4prompt.end + o; if (ph >= 0) cue(t0 + .02, "tick", .75); else cue(t0, "soft", .45); });
-for (let k = 0; k < 16; k++) cue(DIFF_START + .1 + k * (1.5 / 16), "count", .32);
-cue(DIFF_END, "success", .75);
-cue(s4prompt.end + 8.2, "success", .55);
-function S4(t) {
-  sceneFade(t, "s4");
-  if (t < T.s4[0] || t >= T.s4[1]) return;
-  const r = t - s4a;
-  show($("s4term"), eOut(P(r, .1, .6)), 30, .98);
-  let html = L("acc", "›") + " " + s4prompt.at(t);
-  if (t < s4prompt.end + .25) html += caret(t);
-  html += "\n";
-  let active = -1;
-  for (const [o, ph, line] of s4steps) {
-    const t0 = s4prompt.end + o; if (t < t0) break;
-    if (line === "DIFF") {
-      const x = P(t, DIFF_START + .1, DIFF_END);
-      const n = Math.round(2e6 * eInOut(x)); const bar = 22; const f = Math.round(bar * eInOut(x));
-      html += `\n                     differential ${L("bl", "█".repeat(f))}${L("muted", "░".repeat(bar - f))} ${fmt(n).padStart(9)} · ${x >= 1 ? L("ok", "0 diffs ✓") : L("dim", "0 diffs")}`;
-    } else html += "\n" + line;
-    if (ph >= 0) active = ph;
-  }
-  $("s4body").innerHTML = html;
-  phaseEls.forEach((p, i) => {
-    const t0 = s4steps.find(s => s[1] === i); const tOn = s4prompt.end + t0[0];
-    const k = eOut(P(t, tOn, tOn + .35));
-    const done = i < active || (i === active && i === 7 && t > tOn + .6) || (i === 5 && t >= DIFF_END + .7 && active > 5);
-    const appear = eOut(P(r, .3 + i * .06, .8 + i * .06));
-    p.style.opacity = appear * lerp(.45, 1, k);
-    p.style.transform = `translateX(${(1 - appear) * 40}px) scale(${i === active ? lerp(1, 1.035, k) : 1})`;
-    p.style.borderColor = i === active ? "#fb923c" : (i < active || done ? "#2f5d3a" : "");
-    p.style.background = i === active ? "rgba(251,146,60,.10)" : "";
-    const g = p.querySelector(".gt");
-    if (i < active || (i === 7 && t > tOn + .6)) {
-      if (!p.querySelector(".tick")) { g.style.display = "none"; el("div", "tick", p, "✓"); }
-    } else { const tk = p.querySelector(".tick"); if (tk) tk.remove(); g.style.display = ""; }
+// ---------- C ----------
+const ROWS1 = ["Total → $7.50", "“blue shoes ” → 12 results", "Empty cart → $0.00", "Bad input → error E42"];
+const r1 = ROWS1.map((txt, i) => { const d = el("div", "abs", $("stg1"),
+  `<span style="color:var(--green)">●</span>&nbsp;&nbsp;${txt}`);
+  d.style.left = "36px"; d.style.top = (40 + i * 62) + "px"; d.style.font = "500 23px var(--sans)"; d.style.color = "#cbd3dd"; return d; });
+const BLK = 6;
+const blocks = Array.from({ length: BLK }, () => el("div", "blk", $("stg2")));
+const tRec = S.record, tMove = S.move, tProve = S.prove;
+function C(t) {
+  if (!scene(t, "C")) return;
+  [["st1", tRec], ["st2", tMove], ["st3", tProve]].forEach(([id, ts], i) => {
+    const e = $(id); const k = eOut(P(t, SC.C[0] + .1 + i * .08, SC.C[0] + .1 + i * .08 + IN));
+    const act = t >= ts ? 1 : 0;
+    show(e, k * lerp(.38, 1, eOut(P(t, ts - .1, ts + .25))), 30);
+    e.querySelector(".stage").style.borderColor = act ? "rgba(251,146,60,.55)" : "";
+  });
+  ROWS1.forEach((_, i) => show(r1[i], eOut(P(t, tRec + .5 + i * .32, tRec + .5 + i * .32 + IN)), 14));
+  // blocks move one by one from left stack to right stack
+  const dur = VO.durations.move;
+  blocks.forEach((b, i) => {
+    const k = BLK - 1 - i; // top block leaves first and lands at the bottom
+    const y0 = 230 - i * 34, x0 = 40, x1 = 356;
+    const m = eInOut(P(t, tMove + .35 + k * (dur - .6) / BLK, tMove + .35 + k * (dur - .6) / BLK + .45));
+    const yTarget = 230 - k * 34;
+    b.style.left = lerp(x0, x1, m) + "px"; b.style.top = (lerp(y0, yTarget, m) - Math.sin(m * Math.PI) * 50) + "px";
+    b.style.background = m > .5 ? "#c2410c" : "#334052";
+    b.style.width = "100px";
+  });
+  const pc = eInOut(P(t, tProve + .6, END("prove") - .3));
+  $("cCount").textContent = fmt(2000000 * pc);
+  const done = eOut(P(t, END("prove") - .3, END("prove")));
+  $("cDiff").textContent = "0"; $("cDiff").style.transform = `scale(${1 + .15 * Math.sin(done * Math.PI)})`;
+}
+
+// ---------- D ----------
+const tSeventeen = W("tested", "seventeen"), tSeven = W("tested", "seven", 1),
+      tMillion = W("tested", "thirty"), tZero = W("tested", "Zero");
+function D(t) {
+  if (!scene(t, "D")) return;
+  [["d1", tSeventeen, 17, v => fmt(v)], ["d2", tSeven, 7, v => fmt(v)], ["d3", tMillion, 33.6, v => v.toFixed(1) + "M"],
+   ["d4", tZero, 0, () => "0"]].forEach(([id, tw, v, f]) => {
+    show($(id), eBack(P(t, tw - .1, tw - .1 + IN)), 40);
+    $(id + "v").textContent = f(v * eOut(P(t, tw - .1, tw + .7)));
   });
 }
 
-// ---------- S5 ----------
-const s5a = T.s5[0];
-const STATS = [["st1", 17, v => fmt(v)], ["st2", 33.6, v => v.toFixed(1) + "M"], ["st3", 0, v => "0"], ["st4", 5205, v => fmt(v)]];
-STATS.forEach((_, i) => { cue(s5a + .6 + i * .35, "pop", .7); for (let k = 0; k < 8; k++) cue(s5a + .65 + i * .35 + k * .12, "count", .22); });
-cue(s5a + 2.4, "success", .5);
-function S5(t) {
-  sceneFade(t, "s5");
-  if (t < T.s5[0] || t >= T.s5[1]) return;
-  const r = t - s5a;
-  STATS.forEach(([id, v, f], i) => {
-    const a = .6 + i * .35; show($(id), eBack(P(r, a, a + .55)), 40);
-    $(id + "v").textContent = f(v * eOut(P(r, a, a + 1.3)));
-  });
-  show($("s5c"), eOut(P(r, 2.6, 3.1)), 14);
+// ---------- E ----------
+const tMissed = W("planted", "missed"), tCaught = W("planted", "caught");
+function E(t) {
+  if (!scene(t, "E")) return;
+  show($("eT"), eOut(P(t, SC.E[0] + .1, SC.E[0] + .1 + IN)), 20);
+  show($("eB1"), eOut(P(t, S.planted + .3, S.planted + .3 + IN)), 20);
+  show($("eB2"), eOut(P(t, tMissed + .4, tMissed + .4 + IN)), 20);
+  const f1 = eInOut(P(t, tMissed - .2, tMissed + .8)), f2 = eInOut(P(t, tCaught - .3, tCaught + .9));
+  $("eB1f").style.width = (100 * 18 / 56 * f1) + "%"; $("eB1v").textContent = `${Math.round(18 * f1)} of 56 found`;
+  $("eB2f").style.width = (100 * f2) + "%"; $("eB2v").textContent = `${Math.round(56 * f2)} of 56 found`;
 }
 
-// ---------- S6 ----------
-const s6a = T.s6[0];
-// per-library suite results (benchmark/tier-b results.json), in chart order
-const MUT = [[1,3],[0,3],[0,4],[1,4],[1,4],[1,4],[0,5],[4,5],[0,5],[4,5],[0,1],[0,2],[1,6],[5,5]];
-const suiteCaught = []; MUT.forEach(([c, n]) => { for (let i = 0; i < n; i++) suiteCaught.push(i < c); });
-const SQ = 46, COLS = 14;
-function mkGrid(parent, x0) { return suiteCaught.map((_, i) => { const s = el("div", "sq", parent);
-  s.style.left = (x0 + (i % COLS) * SQ) + "px"; s.style.top = (400 + Math.floor(i / COLS) * SQ) + "px"; return s; }); }
-const g1 = mkGrid($("g1"), 160), g2 = mkGrid($("g2"), 1010);
-const G1S = s6a + 1.0, G2S = s6a + 3.6, STEP = .032;
-suiteCaught.forEach((c, i) => { if (i % 2 === 0) cue(G1S + i * STEP, c ? "tick" : "dull", c ? .35 : .22); });
-suiteCaught.forEach((_, i) => { if (i % 2 === 0) cue(G2S + i * STEP, "tick", .3); });
-cue(G1S + 56 * STEP + .15, "error", .6); cue(G2S + 56 * STEP + .15, "success", .8); cue(G2S + 56 * STEP + .6, "soft", .45);
-function S6(t) {
-  sceneFade(t, "s6");
-  if (t < T.s6[0] || t >= T.s6[1]) return;
-  const paint = (arr, start, caughtFn) => { let n = 0; arr.forEach((s, i) => {
-    const k = eBack(P(t, start + i * STEP, start + i * STEP + .25)); const c = caughtFn(i);
-    s.style.opacity = .25 + .75 * clamp(k * 2);
-    s.style.transform = `scale(${lerp(.5, 1, clamp(k))})`;
-    if (t >= start + i * STEP) { if (c) n++;
-      s.style.background = c ? "#3b8eea" : "transparent";
-      s.style.border = c ? "none" : "2.5px solid #eb6263"; }
-    else { s.style.background = "#1c2430"; s.style.border = "none"; }
-  }); return n; };
-  const n1 = paint(g1, G1S, i => suiteCaught[i]);
-  const n2 = paint(g2, G2S, () => true);
-  $("g1c").textContent = `${n1} / 56`; $("g2c").textContent = `${n2} / 56`;
-  const e1 = eOut(P(t, G1S + 56 * STEP + .1, G1S + 56 * STEP + .5));
-  $("g1c").style.color = e1 > .5 ? "#eb6263" : "#eef1f5";
-  const e2 = eOut(P(t, G2S + 56 * STEP + .1, G2S + 56 * STEP + .5));
-  $("g2c").style.transform = `scale(${1 + .08 * Math.sin(e2 * Math.PI)})`; $("g2c").style.transformOrigin = "left center";
-  show($("g3"), eOut(P(t, G2S + 56 * STEP + .6, G2S + 56 * STEP + 1.1)), 14);
+// ---------- F ----------
+const tTells = W("honest", "If");
+function F(t) {
+  if (!scene(t, "F")) return;
+  show($("f1"), eOut(P(t, tTells - .2, tTells - .2 + IN)), 40);
+  show($("f2"), eOut(P(t, tTells + .2, tTells + .2 + IN)), 40);
 }
 
-// ---------- S7 ----------
-const s7a = T.s7[0];
-const SPEED = [["tiny-AES-c",.86,1.26],["jsmn",.93,1.21],["picojson",1.16,1.57],["utfcpp",.86,1.18],["wcwidth",3.72,56.9],
-  ["markupsafe",1.29,1.96],["bytes.js",.61,1.08],["camelcase",1.39,2.09],["i18n-js",1.19,2.03],["react-navigation",.39,9.26],
-  ["go-humanize",.78,3.64],["go-version",.68,11.39],["semver4j",.37,2.39],["FastCSV",.59,1.02]];
-const KEEP = new Set(["bytes.js", "semver4j", "FastCSV"]);
-const NS = "http://www.w3.org/2000/svg";
-function svgEl(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; }
-const svg7 = $("s7svg"); const X0 = 300, X1 = 1250, LO = .25, HI = 64;
-const X = v => X0 + (X1 - X0) * (Math.log(v) - Math.log(LO)) / (Math.log(HI) - Math.log(LO));
-const ROWH = 48;
-for (const g of [.25, .5, 1, 2, 4, 8, 16, 32, 64]) {
-  svgEl("line", { x1: X(g), x2: X(g), y1: 0, y2: ROWH * 14, stroke: g === 1 ? "#5d6a7a" : "#1f2833", "stroke-width": g === 1 ? 2 : 1 }, svg7);
-  const tx = svgEl("text", { x: X(g), y: ROWH * 14 + 32, "text-anchor": "middle", fill: "#93a0b0", "font-family": "Inter", "font-size": 20 }, svg7);
-  tx.textContent = g + "×";
-}
-const sp = SPEED.map(([n, lo, hi], i) => { const y = i * ROWH + 24;
-  const t1 = svgEl("text", { x: X0 - 26, y: y + 7, "text-anchor": "end", fill: "#eef1f5", "font-family": "Inter", "font-size": 22, "font-weight": 600 }, svg7); t1.textContent = n;
-  const red = svgEl("line", { y1: y, y2: y, stroke: "#eb6263", "stroke-width": 10, "stroke-linecap": "round" }, svg7);
-  const blue = svgEl("line", { y1: y, y2: y, stroke: "#3b8eea", "stroke-width": 10, "stroke-linecap": "round" }, svg7);
-  const lab = svgEl("text", { x: X1 + 30, y: y + 7, fill: "#eef1f5", "font-family": "JetBrains Mono", "font-size": 20, "font-weight": 600 }, svg7);
-  lab.textContent = `${lo.toFixed(1)}–${hi < 10 ? hi.toFixed(1) : Math.round(hi)}×`;
-  let keep = null; if (KEEP.has(n)) { keep = svgEl("text", { x: X1 + 140, y: y + 7, fill: "#93a0b0", "font-family": "Inter", "font-size": 19 }, svg7); keep.textContent = "keep in host language"; }
-  return { y, lo, hi, red, blue, lab, keep, t1 }; });
-SPEED.forEach((_, i) => cue(s7a + .6 + i * .1, "tick", .3));
-cue(s7a + 2.4, "soft", .5);
-function S7(t) {
-  sceneFade(t, "s7");
-  if (t < T.s7[0] || t >= T.s7[1]) return;
-  const r = t - s7a;
-  sp.forEach((s, i) => {
-    const k = eOut(P(r, .6 + i * .1, 1.4 + i * .1));
-    const lo = Math.exp(lerp(0, Math.log(s.lo), k)), hi = Math.exp(lerp(0, Math.log(s.hi), k));
-    const one = X(1);
-    s.red.setAttribute("x1", X(lo)); s.red.setAttribute("x2", Math.min(X(hi), one)); s.red.setAttribute("opacity", lo < .999 ? 1 : 0);
-    s.blue.setAttribute("x1", Math.max(X(lo), one)); s.blue.setAttribute("x2", X(hi)); s.blue.setAttribute("opacity", hi > 1.001 ? 1 : 0);
-    const a = eOut(P(r, .4 + i * .1, .9 + i * .1));
-    s.t1.setAttribute("opacity", a); s.lab.setAttribute("opacity", eOut(P(r, 1.2 + i * .1, 1.6 + i * .1)));
-    if (s.keep) s.keep.setAttribute("opacity", eOut(P(r, 2.4, 2.9)));
-  });
-}
-
-// ---------- S8 ----------
-const s8a = T.s8[0];
-const AGENTS = ["Claude Code", "Codex", "Cursor", "Gemini CLI", "GitHub Copilot", "any AGENTS.md agent"];
-const agentEls = AGENTS.map(a => el("div", "agent", $("s8agents"), a));
-cue(s8a + .2, "impact", .7); cue(s8a + .2, "shimmer", .5);
-AGENTS.forEach((_, i) => cue(s8a + 1.6 + i * .08, "tick", .3));
-cue(s8a + 1.0, "pop", .6); cue(s8a + 2.4, "soft", .5);
-cue(DURATION - 1.6, "outro", .3);
-function S8(t) {
-  sceneFade(t, "s8", .5, 1.1);
-  if (t < T.s8[0]) return;
-  const r = t - s8a;
-  const k = eOut(P(r, .2, .9)); $("s8t").style.opacity = k;
-  $("s8t").style.transform = `scale(${lerp(1.08, 1, k)})`; $("s8t").style.letterSpacing = lerp(4, -4, eExpo(P(r, .2, 1.2))) + "px";
-  show($("s8cmd"), eOut(P(r, 1.0, 1.5)), 20);
-  $("s8cmd").style.transform += " translateX(-50%)";
-  let total = 0; agentEls.forEach(a => total += a.offsetWidth + 16); total -= 16;
+// ---------- G ----------
+const AG = [["Claude Code", "Claude"], ["Codex", "Codex"], ["Cursor", "Cursor"], ["Gemini CLI", "Gemini"], ["GitHub Copilot", "GitHub"]];
+const agEls = AG.map(([n]) => el("div", "agent", $("gAgents"), n));
+function G(t) {
+  if (!scene(t, "G")) return;
+  let total = 0; agEls.forEach(a => total += a.offsetWidth + 20); total -= 20;
   let x = (1920 - total) / 2;
-  agentEls.forEach((a, i) => { a.style.left = x + "px"; a.style.top = "680px"; x += a.offsetWidth + 16;
-    show(a, eOut(P(r, 1.6 + i * .08, 2.1 + i * .08)), 18); });
-  show($("s8u"), eOut(P(r, 2.4, 2.9)), 12); show($("s8m"), eOut(P(r, 2.6, 3.1)), 12);
+  agEls.forEach((a, i) => { a.style.left = x + "px"; a.style.top = "490px"; x += a.offsetWidth + 20;
+    const tw = W("agents", AG[i][1]); show(a, eBack(P(t, tw - .08, tw - .08 + IN)), 30); });
+}
+
+// ---------- H ----------
+const tH = S.tagline;
+cue(END("tagline") + .15, "bloom", .6);
+function H(t) {
+  if (!scene(t, "H", 1.2)) return;
+  const k = eOut(P(t, tH - .3, tH + .3)); $("hT").style.opacity = k;
+  $("hT").style.transform = `scale(${lerp(1.05, 1, k)})`;
+  $("hT").style.letterSpacing = lerp(6, -4, eExpo(P(t, tH - .3, tH + .8))) + "px";
+  show($("hS"), eOut(P(t, W("tagline", "Move") - .1, W("tagline", "Move") + .3)), 16);
+  const c = eOut(P(t, W("tagline", "prove") - .1, W("tagline", "prove") + .35));
+  $("hCmd").style.opacity = c; $("hCmd").style.transform = `translateX(-50%) translateY(${(1 - c) * 16}px)`;
+  show($("hM"), eOut(P(t, W("tagline", "prove") + .15, W("tagline", "prove") + .55)), 12);
 }
 
 // ---------- background ----------
 function BG(t) {
   $("grid").style.transform = `translate(${(t * 6) % 64}px, ${(t * 3) % 64}px)`;
-  const g = $("glow");
-  g.style.left = (260 + 600 * Math.sin(t * .11)) + "px"; g.style.top = (-300 + 200 * Math.cos(t * .09)) + "px";
-  const fadeIn = eOut(P(t, 0, .6)), fadeOut = 1 - eInOut(P(t, DURATION - 1.0, DURATION));
-  document.body.style.opacity = Math.min(fadeIn, fadeOut);
+  const g = $("glow"); g.style.left = (200 + 640 * Math.sin(t * .09)) + "px"; g.style.top = (-320 + 220 * Math.cos(t * .07)) + "px";
+  document.body.style.opacity = Math.min(eOut(P(t, 0, .5)), 1 - eInOut(P(t, DURATION - .9, DURATION)));
 }
 
-window.render = t => { BG(t); S1(t); S2(t); S3(t); S4(t); S5(t); S6(t); S7(t); S8(t); };
-window.META = { duration: DURATION, cues: CUES.sort((a, b) => a.t - b.t) };
+window.render = t => { BG(t); A(t); B(t); C(t); D(t); E(t); F(t); G(t); H(t); };
+window.META = { duration: DURATION, cues: CUES.sort((a, b) => a.t - b.t),
+  speech: SPEECH.map(([a, b, id]) => ({ id, start: +a.toFixed(4), end: +b.toFixed(4) })) };
 window.render(0);
 </script>
 </body>

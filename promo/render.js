@@ -1,3 +1,4 @@
+// VO_JSON=<durations.json from tts.py> must be set.
 // Usage: node render.js stills <outdir> t1 t2 ...   |   node render.js video <out.mp4> [fps]   |   node render.js cues <out.json>
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -6,6 +7,17 @@ const path = require('path'), fs = require('fs');
   const [mode, out, ...rest] = process.argv.slice(2);
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
+  const vo = JSON.parse(fs.readFileSync(process.env.VO_JSON, 'utf8'));
+  // Lines without word timings (e.g. a human recording) get even estimates from the script.
+  const script = JSON.parse(fs.readFileSync(require('path').join(__dirname, 'voiceover.json'), 'utf8'));
+  vo.words = vo.words || {};
+  for (const line of script.lines) {
+    if (vo.words[line.id]) continue;
+    const ws = line.text.split(/\s+/), total = ws.join(' ').length, d = vo.durations[line.id];
+    let pos = 0;
+    vo.words[line.id] = ws.map(w => { const a = pos / total * d; pos += w.length + 1; return [w, a, pos / total * d]; });
+  }
+  await page.addInitScript(d => { window.VO_DATA = d; }, vo);
   await page.goto('file://' + path.join(__dirname, 'scene.html'));
   await page.evaluate(() => document.fonts.ready);
   const meta = await page.evaluate(() => window.META);

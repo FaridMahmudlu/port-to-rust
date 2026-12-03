@@ -1,0 +1,18 @@
+{
+ "voice": "am_michael",
+ "speed": 1.0,
+ "lines": [
+  {"id": "faster", "text": "Rewriting software in Rust can make it faster, and safer."},
+  {"id": "quietly", "text": "But when code moves from one language to another, small things change quietly."},
+  {"id": "ships", "text": "A number rounds a little differently. A space is treated differently. Nothing crashes, the tests still pass, and the bug reaches your users."},
+  {"id": "intro", "text": "Port to Rust is a free skill for your AI coding assistant, built to stop exactly that."},
+  {"id": "record", "text": "First, it records how your program behaves today."},
+  {"id": "move", "text": "Then it moves your code to Rust, one small piece at a time."},
+  {"id": "prove", "text": "And it runs the old and the new version side by side, on millions of inputs, until every answer matches."},
+  {"id": "tested", "text": "We tested it on seventeen real open-source projects, in seven languages. More than thirty-three million comparisons. Zero differences."},
+  {"id": "planted", "text": "When we planted bugs on purpose, the projects' own tests missed most of them. The side-by-side check caught every single one."},
+  {"id": "honest", "text": "And it's honest. If Rust won't make your code faster, it tells you."},
+  {"id": "agents", "text": "It works with Claude Code, Codex, Cursor, Gemini CLI, and GitHub Copilot."},
+  {"id": "tagline", "text": "Port to Rust. Move to Rust, and prove nothing changed."}
+ ]
+}

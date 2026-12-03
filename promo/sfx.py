@@ -1,12 +1,21 @@
 #!/usr/bin/env python3
-"""Synthesize the promo's sound design from the timeline's cue list.
+"""Mix the promo's soundtrack: voice-over, a soft music bed and motion sounds.
 
-    node render.js cues cues.json && python3 sfx.py cues.json audio.wav
+    VO_JSON=vo/durations.json node render.js cues meta.json
+    python3 sfx.py meta.json vo/ audio.wav
 
-Every sound is generated here (filtered noise, sines, envelopes, a shared
-convolution reverb); no samples are used. Deterministic: fixed seed.
+meta.json comes from the timeline (window.META): duration, motion cues and
+the speech windows. vo/ holds one <id>.wav per voice-over line (tts.py).
+
+Rules the mix follows:
+  * motion sounds never play over speech: they are hard-gated (with short
+    fades) to silence inside every speech window;
+  * the music bed ducks about 9 dB under the voice and comes back up in the
+    gaps;
+  * everything is synthesized (no samples) and deterministic (fixed seed).
 """
 import json
+import os
 import sys
 import wave
 
@@ -27,17 +36,12 @@ def env_exp(dur, decay, attack=0.002):
     return a * np.exp(-t / decay)
 
 
-def bp(x, lo, hi, order=2):
-    sos = signal.butter(order, [lo, hi], btype="band", fs=SR, output="sos")
-    return signal.sosfilt(sos, x)
-
-
 def lp(x, f, order=2):
-    return signal.sosfilt(signal.butter(order, f, btype="low", fs=SR, output="sos"), x)
+    return signal.sosfilt(signal.butter(order, f, btype="low", fs=SR, output="sos"), x, axis=0)
 
 
 def hp(x, f, order=2):
-    return signal.sosfilt(signal.butter(order, f, btype="high", fs=SR, output="sos"), x)
+    return signal.sosfilt(signal.butter(order, f, btype="high", fs=SR, output="sos"), x, axis=0)
 
 
 def norm(x, peak=1.0):
@@ -46,202 +50,191 @@ def norm(x, peak=1.0):
 
 
 def mono(x, pan=0.0):
-    """Equal-power pan to stereo, pan in [-1, 1]."""
     a = (pan + 1) * np.pi / 4
     return np.stack([x * np.cos(a), x * np.sin(a)], axis=1)
 
 
-# ---------- sound designs ----------
-
-def key(var):
-    d = 0.05
-    n = rng.standard_normal(int(d * SR))
-    click = bp(n, 2200 + 900 * var, 7000) * env_exp(d, 0.004, 0.0004)
-    body = np.sin(2 * np.pi * (170 + 40 * var) * t_axis(d)) * env_exp(d, 0.007, 0.001)
-    return mono(norm(click * 0.8 + body * 0.35, 0.3), (var - 0.5) * 0.5), 0.05
-
-
-def tick(var):
-    d = 0.12
-    t = t_axis(d)
-    tone = (np.sin(2 * np.pi * 2350 * t) + 0.35 * np.sin(2 * np.pi * 3520 * t)) * env_exp(d, 0.018, 0.001)
-    n = hp(rng.standard_normal(len(t)), 5000) * env_exp(d, 0.002, 0.0003)
-    return mono(norm(tone + 0.4 * n, 0.28), (var - 0.5) * 0.6), 0.12
+def smooth(x, attack, release):
+    """One-pole envelope follower with separate attack/release times."""
+    a, r = np.exp(-1 / (attack * SR)), np.exp(-1 / (release * SR))
+    y = np.empty_like(x)
+    s = 0.0
+    for i, v in enumerate(x):
+        c = a if v > s else r
+        s = c * s + (1 - c) * v
+        y[i] = s
+    return y
 
 
-def count(var):
-    d = 0.04
-    t = t_axis(d)
-    x = np.sin(2 * np.pi * (3900 + 300 * var) * t) * env_exp(d, 0.006, 0.0005)
-    return mono(norm(x, 0.14), (var - 0.5) * 0.8), 0.04
+# ---------- harmony: the bed and the chimes share one progression ----------
+
+CHORD_LEN = 4.8
+CHORDS = [  # Am - F - C - G, warm low voicings
+    (110.00, 164.81, 220.00, 261.63, 329.63),
+    (87.31, 130.81, 220.00, 261.63, 349.23),
+    (130.81, 196.00, 261.63, 329.63, 392.00),
+    (98.00, 146.83, 196.00, 246.94, 293.66),
+]
 
 
-def dull(var):
-    d = 0.08
-    t = t_axis(d)
-    x = lp(np.sin(2 * np.pi * 620 * t) + 0.3 * rng.standard_normal(len(t)), 1800) * env_exp(d, 0.012, 0.001)
-    return mono(norm(x, 0.14), (var - 0.5) * 0.4), 0.1
+def chord_at(t, final_from):
+    return CHORDS[0] if t >= final_from else CHORDS[int(t // CHORD_LEN) % len(CHORDS)]
 
 
-def soft(var):
-    d = 0.18
-    t = t_axis(d)
-    f = 920 - 260 * (t / d)
-    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_exp(d, 0.045, 0.004)
-    return mono(lp(norm(x, 0.28), 4000)), 0.2
+def bed(duration, final_from):
+    t = t_axis(duration)
+    out = np.zeros((len(t), 2))
+    # chord regions with raised-cosine crossfades
+    bounds = list(np.arange(0, final_from, CHORD_LEN)) + [final_from, duration]
+    bounds = sorted(set(round(b, 4) for b in bounds if b <= duration))
+    xf = 1.2
+    for i in range(len(bounds) - 1):
+        a, b = bounds[i], bounds[i + 1]
+        notes = chord_at(a + 1e-3, final_from)
+        w = np.clip((t - (a - xf / 2)) / xf, 0, 1) * np.clip(((b + xf / 2) - t) / xf, 0, 1)
+        w = np.sin(w * np.pi / 2) ** 2
+        lo, hi = max(0, int((a - xf) * SR)), min(len(t), int((b + xf) * SR))
+        tt = t[lo:hi]
+        for j, f in enumerate(notes):
+            amp = 1.0 / (1 + 0.35 * j)
+            for k, det in enumerate((-0.0025, 0.0025)):
+                ph = 2 * np.pi * f * (1 + det) * tt + j + k * 1.7
+                tone = np.sin(ph) + 0.22 * np.sin(2 * ph) + 0.06 * np.sin(3 * ph)
+                swell = 1 + 0.18 * np.sin(2 * np.pi * (0.11 + 0.03 * j) * tt + j)
+                out[lo:hi, k] += amp * tone * swell * w[lo:hi]
+    out = lp(out, 1400, 4)
+    air = lp(hp(rng.standard_normal((len(t), 2)), 400), 2500) * 0.015
+    out = out + air
+    fade = np.minimum(1, t / 2.5) * np.minimum(1, (duration - t) / 3.0)
+    return norm(out * fade[:, None], 1.0)
 
 
-def pop(var):
-    d = 0.16
-    t = t_axis(d)
-    f = 240 + 520 * np.exp(-t / 0.012)
-    x = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_exp(d, 0.035, 0.0008)
-    n = bp(rng.standard_normal(len(t)), 1500, 6000) * env_exp(d, 0.003, 0.0003)
-    return mono(norm(x + 0.25 * n, 0.32), (var - 0.5) * 0.3), 0.25
+# ---------- motion sounds (soft, airy, never percussive) ----------
 
-
-def error(var):
-    d = 0.34
-    t = t_axis(d)
-    x = sum(signal.sawtooth(2 * np.pi * f * t) for f in (138, 141.5))
-    x = lp(x, 900, 4) * env_exp(d, 0.09, 0.006)
-    x2 = np.sin(2 * np.pi * 70 * t) * env_exp(d, 0.08, 0.004)
-    return mono(norm(x + 0.8 * x2, 0.3)), 0.3
-
-
-def success(var):
-    d = 1.4
-    t = t_axis(d)
-    out = np.zeros(len(t))
-    for delay, f0 in ((0.0, 987.77), (0.075, 1479.98)):
-        k = int(delay * SR)
-        tt = t[: len(t) - k]
-        tone = sum(a * np.sin(2 * np.pi * f0 * m * tt) * np.exp(-tt / (0.38 / m))
-                   for m, a in ((1, 1.0), (2, 0.18), (3, 0.06)))
-        tone *= np.clip(tt / 0.003, 0, 1)
-        out[k:] += tone
-    return mono(norm(out, 0.24)), 0.45
-
-
-def whoosh(var):
-    pre, d = 0.32, 0.95
+def swish(var, notes):
+    """Airy lowpassed whoosh that sweeps gently left to right."""
+    pre, d = 0.28, 0.75
     t = t_axis(d)
     n = rng.standard_normal((len(t), 2))
-    shape = np.exp(-((t - pre) / 0.17) ** 2)
-    centre = 400 + 2600 * np.exp(-((t - pre) / 0.2) ** 2)
+    shape = np.exp(-((t - pre) / 0.16) ** 2)
+    centre = 500 + 1500 * np.exp(-((t - pre) / 0.18) ** 2)
     out = np.zeros_like(n)
-    block = 512
+    block = 256
     for ch in range(2):
         zi = None
         for s in range(0, len(t), block):
-            c = centre[s]
-            sos = signal.butter(2, [max(c * 0.45, 60), min(c * 1.9, 20000)], btype="band", fs=SR, output="sos")
+            sos = signal.butter(2, centre[s], btype="low", fs=SR, output="sos")
             if zi is None:
-                zi = signal.sosfilt_zi(sos) * 0
+                zi = np.zeros((sos.shape[0], 2))
             y, zi = signal.sosfilt(sos, n[s:s + block, ch], zi=zi)
             out[s:s + block, ch] = y
-    pan = np.clip((t - pre) / 0.35, -1, 1)
-    gl, gr = np.cos((pan + 1) * np.pi / 4), np.sin((pan + 1) * np.pi / 4)
-    out[:, 0] *= shape * gl * 1.4
-    out[:, 1] *= shape * gr * 1.4
-    return norm(out, 0.32), 0.35, pre
+    pan = np.clip((t - pre) / 0.4, -0.6, 0.6)
+    out[:, 0] *= shape * np.cos((pan + 1) * np.pi / 4)
+    out[:, 1] *= shape * np.sin((pan + 1) * np.pi / 4)
+    return norm(hp(out, 150), 0.16), 0.25, pre
 
 
-def riser(var):
-    d = 1.5
+def swell(var, notes):
+    """Soft pad that rises into the title reveal and fades out."""
+    pre, d = 0.4, 1.4
     t = t_axis(d)
-    prog = t / d
-    n = rng.standard_normal(len(t))
-    noise = hp(n, 800) * prog ** 2.4
-    f = 180 + 900 * prog ** 2
-    tone = np.sin(2 * np.pi * np.cumsum(f) / SR) * prog ** 3 * 0.25
-    x = (noise * 0.55 + tone) * np.minimum(1, (d - t) / 0.03)
-    st = np.stack([x, np.roll(x, 37)], axis=1)
-    return norm(st, 0.2), 0.3
+    shape = np.where(t < pre, (t / pre) ** 2, np.exp(-(t - pre) / 0.3))
+    x = sum(np.sin(2 * np.pi * f * 2 * t + i) / (1 + i) for i, f in enumerate(notes[1:4]))
+    air = lp(hp(rng.standard_normal(len(t)), 1200), 5000) * 0.25
+    return mono(norm((x + air) * shape, 0.14)), 0.5, pre
 
 
-def impact(var):
-    d = 2.2
-    t = t_axis(d)
-    f = 46 + 70 * np.exp(-t / 0.05)
-    sub = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_exp(d, 0.42, 0.002)
-    knock = lp(rng.standard_normal(len(t)), 2500) * env_exp(d, 0.025, 0.0005)
-    body = lp(rng.standard_normal(len(t)), 300) * env_exp(d, 0.18, 0.002)
-    x = np.tanh(1.6 * (sub + 0.35 * knock + 0.3 * body))
-    return mono(norm(x, 0.36)), 0.5
-
-
-def shimmer(var):
-    d = 2.0
+def bloom(var, notes):
+    """Soft mallet chord (the bed's current chord, two octaves up)."""
+    d = 3.0
     t = t_axis(d)
     out = np.zeros((len(t), 2))
-    for i in range(9):
-        f = rng.uniform(2400, 6200)
-        k = int(rng.uniform(0, 0.55) * SR)
+    for i, f0 in enumerate(notes[1:5]):
+        f = f0 * 4 if f0 < 200 else f0 * 2
+        k = int(i * 0.045 * SR)
         tt = t[: len(t) - k]
-        tone = np.sin(2 * np.pi * f * tt) * np.exp(-tt / 0.25) * np.clip(tt / 0.004, 0, 1)
-        out[k:] += mono(tone, rng.uniform(-0.8, 0.8))
-    return norm(out, 0.09), 0.8
+        tone = sum(a * np.sin(2 * np.pi * f * m * tt) * np.exp(-tt / (0.9 / m))
+                   for m, a in ((1, 1.0), (2, 0.12), (4, 0.03)))
+        tone *= np.clip(tt / 0.006, 0, 1)
+        out[k:] += mono(tone, (i - 1.5) * 0.35)
+    return norm(lp(out, 6000), 0.17), 0.7, 0.0
 
 
-def outro(var):
-    d = 2.2
-    t = t_axis(d)
-    n = rng.standard_normal(len(t))
-    x = lp(n, 1400) * np.sin(np.pi * np.clip(t / d, 0, 1)) ** 2
-    sub = np.sin(2 * np.pi * 55 * t) * np.sin(np.pi * np.clip(t / d, 0, 1)) * 0.6
-    return mono(norm(x * 0.5 + sub, 0.22)), 0.5
+DESIGNS = dict(swish=swish, swell=swell, bloom=bloom)
 
 
-DESIGNS = dict(key=key, tick=tick, count=count, dull=dull, soft=soft, pop=pop, error=error,
-               success=success, whoosh=whoosh, riser=riser, impact=impact, shimmer=shimmer, outro=outro)
-
-
-def reverb_ir(dur=1.6):
+def reverb_ir(dur=2.2, decay=0.6):
     t = t_axis(dur)
-    ir = rng.standard_normal((len(t), 2)) * np.exp(-t / 0.42)[:, None]
-    ir = np.stack([lp(ir[:, 0], 6000), lp(ir[:, 1], 5600)], axis=1)
-    ir[: int(0.012 * SR)] = 0  # pre-delay
+    ir = rng.standard_normal((len(t), 2)) * np.exp(-t / decay)[:, None]
+    ir = np.stack([lp(ir[:, 0], 5000), lp(ir[:, 1], 4600)], axis=1)
+    ir[: int(0.02 * SR)] = 0
     return ir / np.sqrt(np.sum(ir ** 2, axis=0))
 
 
-def bed(duration):
-    t = t_axis(duration)
-    x = np.zeros(len(t))
-    for f, a in ((55.0, 1.0), (82.41, 0.55), (110.0, 0.4), (164.81, 0.18)):
-        lfo = 1 + 0.25 * np.sin(2 * np.pi * (0.05 + f / 4000) * t)
-        x += a * lfo * (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 1.003 * t + 1.3))
-    air = lp(hp(rng.standard_normal(len(t)), 300), 1200) * 0.05
-    x = lp(x, 500) + air
-    fade = np.minimum(1, t / 2.0) * np.minimum(1, (duration - t) / 2.5)
-    st = np.stack([x, np.roll(x, int(0.011 * SR))], axis=1) * fade[:, None]
-    return norm(lp(st.T, 320).T, 0.04)
+def read_wav(path):
+    with wave.open(path) as w:
+        sr, ch, sw = w.getframerate(), w.getnchannels(), w.getsampwidth()
+        raw = w.readframes(w.getnframes())
+    x = np.frombuffer(raw, "<i2" if sw == 2 else "<f4").astype(np.float64)
+    if sw == 2:
+        x /= 32768
+    x = x.reshape(-1, ch).mean(axis=1)
+    if sr != SR:
+        g = np.gcd(sr, SR)
+        x = signal.resample_poly(x, SR // g, sr // g)
+    return x
 
 
-def main(cues_path, out_path):
-    meta = json.load(open(cues_path))
+def main(meta_path, vo_dir, out_path):
+    meta = json.load(open(meta_path))
     dur = meta["duration"] + 0.2
     n = int(dur * SR)
-    dry = np.zeros((n, 2))
-    wet_send = np.zeros((n, 2))
+    speech = meta["speech"]
+    final_from = next(s["start"] for s in speech if s["id"] == "tagline") - 0.6
+
+    # voice-over: high-passed, centred, a touch of room
+    vo = np.zeros(n)
+    in_speech = np.zeros(n)
+    for s in speech:
+        x = hp(read_wav(os.path.join(vo_dir, s["id"] + ".wav")), 75)
+        a = int(s["start"] * SR)
+        b = min(n, a + len(x))
+        vo[a:b] += x[: b - a]
+        in_speech[a:int(s["end"] * SR)] = 1.0
+    vo = norm(vo, 0.6)
+
+    # motion sounds, then gated out of every speech window
+    sfx = np.zeros((n, 2))
+    send = np.zeros((n, 2))
     for i, c in enumerate(meta["cues"]):
         if c["gain"] <= 0:
             continue
-        var = (i * 0.618034) % 1.0
-        res = DESIGNS[c["type"]](var)
-        snd, send = res[0], res[1]
-        pre = res[2] if len(res) > 2 else 0.0
-        start = int((c["t"] - pre) * SR)
-        if start < 0:
-            snd, start = snd[-start:], 0
-        end = min(n, start + len(snd))
-        dry[start:end] += snd[: end - start] * c["gain"]
-        wet_send[start:end] += snd[: end - start] * c["gain"] * send
+        snd, rv, pre = DESIGNS[c["type"]]((i * 0.618) % 1, chord_at(c["t"], final_from))
+        a = int((c["t"] - pre) * SR)
+        if a < 0:
+            snd, a = snd[-a:], 0
+        b = min(n, a + len(snd))
+        sfx[a:b] += snd[: b - a] * c["gain"]
+        send[a:b] += snd[: b - a] * c["gain"] * rv
     ir = reverb_ir()
-    wet = np.stack([signal.fftconvolve(wet_send[:, ch], ir[:, ch])[:n] for ch in range(2)], axis=1)
-    mix = dry + 0.32 * wet + bed(dur)
-    mix = hp(mix.T, 28).T
-    mix = np.tanh(mix * 1.15) / np.tanh(1.15)  # gentle saturation, no hard clipping
+    sfx = sfx + 0.35 * np.stack([signal.fftconvolve(send[:, k], ir[:, k])[:n] for k in range(2)], axis=1)
+    gate = 1 - np.clip(smooth(in_speech, 0.03, 0.06) * 1.6, 0, 1)
+    # also keep it shut from 60 ms before each line starts
+    pre = np.zeros(n)
+    for s in speech:
+        pre[max(0, int((s["start"] - 0.06) * SR)):int(s["end"] * SR)] = 1
+    gate = np.minimum(gate, 1 - smooth(pre, 0.02, 0.08))
+    sfx *= gate[:, None]
+
+    # music bed, ducked under the voice
+    duck_env = smooth(np.maximum(in_speech, pre), 0.25, 0.7)
+    duck = 10 ** (-9 * duck_env / 20)
+    music = bed(dur, final_from) * duck[:, None]
+
+    room = np.stack([signal.fftconvolve(vo, reverb_ir(0.8, 0.18)[:, k])[:n] for k in range(2)], axis=1)
+    mix = mono(vo) * np.sqrt(2) * 0.72 + 0.035 * room + 0.075 * music + 0.55 * sfx
+    mix = hp(mix, 30)
+    mix = np.tanh(mix * 1.05) / np.tanh(1.05)
     mix = norm(mix, 0.89)
     pcm = (mix * 32767).astype("<i2")
     with wave.open(out_path, "wb") as w:
@@ -249,8 +242,8 @@ def main(cues_path, out_path):
         w.setsampwidth(2)
         w.setframerate(SR)
         w.writeframes(pcm.tobytes())
-    print(f"wrote {out_path}: {dur:.1f}s, {len(meta['cues'])} cues")
+    print(f"wrote {out_path}: {dur:.1f}s, {len(speech)} lines, {len(meta['cues'])} cues")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1], sys.argv[2])
+    main(*sys.argv[1:4])
