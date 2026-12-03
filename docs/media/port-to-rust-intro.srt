@@ -1,0 +1,171 @@
+1
+00:00:00,550 --> 00:00:02,034
+Your tests passed.
+
+2
+00:00:02,054 --> 00:00:03,965
+Your code still broke.
+
+3
+00:00:04,316 --> 00:00:07,628
+Rewriting in Rust makes software faster and safer.
+
+4
+00:00:07,648 --> 00:00:09,815
+But when code changes languages,
+
+5
+00:00:09,835 --> 00:00:11,901
+tiny details change with it.
+
+6
+00:00:11,921 --> 00:00:14,100
+A price rounds one cent lower.
+
+7
+00:00:14,120 --> 00:00:16,850
+A search with an extra space finds nothing.
+
+8
+00:00:16,870 --> 00:00:17,926
+No crash.
+
+9
+00:00:17,946 --> 00:00:18,926
+No warning.
+
+10
+00:00:18,946 --> 00:00:21,583
+Just a bug your users find first.
+
+11
+00:00:22,330 --> 00:00:23,785
+Meet Port to Rust.
+
+12
+00:00:23,805 --> 00:00:25,135
+The free skill that lets your
+
+13
+00:00:25,155 --> 00:00:27,810
+AI assistant move your code to Rust,
+
+14
+00:00:27,830 --> 00:00:30,255
+and prove that nothing changed.
+
+15
+00:00:30,297 --> 00:00:33,067
+It records how your program behaves today.
+
+16
+00:00:33,087 --> 00:00:34,316
+Moves it to Rust,
+
+17
+00:00:34,336 --> 00:00:36,066
+one piece at a time.
+
+18
+00:00:36,086 --> 00:00:38,829
+Then runs old and new side by side,
+
+19
+00:00:38,849 --> 00:00:42,649
+on millions of inputs, until every answer matches.
+
+20
+00:00:42,807 --> 00:00:45,462
+Seventeen real open-source projects.
+
+21
+00:00:45,482 --> 00:00:46,774
+Seven languages.
+
+22
+00:00:46,794 --> 00:00:48,912
+Thirty-three million comparisons.
+
+23
+00:00:48,932 --> 00:00:50,857
+Zero differences.
+
+24
+00:00:50,920 --> 00:00:53,293
+We hid fifty six bugs on purpose.
+
+25
+00:00:53,313 --> 00:00:55,955
+The projects' own tests found eighteen.
+
+26
+00:00:55,975 --> 00:00:58,713
+Port to Rust found all fifty six.
+
+27
+00:00:58,832 --> 00:01:00,868
+And if Rust won't make your code faster,
+
+28
+00:01:00,888 --> 00:01:01,868
+it tells you,
+
+29
+00:01:01,888 --> 00:01:04,063
+before you spend a week on it.
+
+30
+00:01:04,127 --> 00:01:06,047
+Getting started takes one minute.
+
+31
+00:01:06,067 --> 00:01:07,197
+In Claude Code,
+
+32
+00:01:07,217 --> 00:01:09,649
+add the plugin with two commands.
+
+33
+00:01:09,669 --> 00:01:13,533
+Using Codex, Cursor, Gemini CLI, or Copilot?
+
+34
+00:01:13,553 --> 00:01:14,546
+Clone the repo,
+
+35
+00:01:14,566 --> 00:01:17,541
+and run the install script in your project.
+
+36
+00:01:17,624 --> 00:01:18,600
+Then just ask:
+
+37
+00:01:18,620 --> 00:01:20,562
+port this project to Rust.
+
+38
+00:01:20,582 --> 00:01:22,238
+Your assistant writes a plan,
+
+39
+00:01:22,258 --> 00:01:24,895
+waits for your okay, and gets to work.
+
+40
+00:01:25,217 --> 00:01:26,213
+Port to Rust.
+
+41
+00:01:26,233 --> 00:01:28,226
+Free and open source, on GitHub.
+
+42
+00:01:28,246 --> 00:01:29,125
+Move to Rust.
+
+43
+00:01:29,145 --> 00:01:31,258
+Prove nothing changed.
