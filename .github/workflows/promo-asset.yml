@@ -1,0 +1,26 @@
+name: promo-asset
+
+# Keeps the intro video attached to the latest release whenever it changes.
+on:
+  push:
+    branches: [main]
+    paths: [docs/media/port-to-rust-intro.mp4]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Attach the intro video to the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=$(gh release view --json tagName -q .tagName)
+          gh release upload "$tag" docs/media/port-to-rust-intro.mp4 --clobber
+          echo "attached to $tag"

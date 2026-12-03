@@ -15,6 +15,12 @@
 
 **[Why](#why) · [Evidence](#evidence) · [How it works](#how-it-works) · [Install](#installation) · [Usage](#usage) · [Benchmark](benchmark/)**
 
+<br>
+
+<a href="https://github.com/FaridMahmudlu/port-to-rust/blob/main/docs/media/port-to-rust-intro.mp4"><img src="docs/assets/promo-poster.jpg" width="720" alt="Watch the 90-second intro video"></a>
+
+<sub>90-second intro: the problem, how it works, the evidence, and how to install and use it.</sub>
+
 </div>
 
 ---
