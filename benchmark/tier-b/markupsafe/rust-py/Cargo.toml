@@ -1,0 +1,18 @@
+[package]
+name = "markupsafe-py"
+version = "0.1.0"
+description = "PyO3 module standing in for markupsafe._speedups"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "_speedups"
+crate-type = ["cdylib"]
+
+[dependencies]
+markupsafe-core = { path = "../rust" }
+pyo3 = { version = "0.30", features = ["extension-module"] }
+
+[lints]
+workspace = true

@@ -1,0 +1,59 @@
+{
+ "project": "pallets/markupsafe",
+ "url": "https://github.com/pallets/markupsafe",
+ "commit": "4e11127",
+ "language": "python",
+ "strategy": "strangler at upstream's own seam: the Rust module is installed as markupsafe._speedups (where upstream's optional C extension goes), and Markup.striptags is rebound to call Rust's tag scanner and whitespace collapse; upstream's conftest already runs every test once per backend",
+ "ported_source_lines": 233,
+ "original_tests": {
+  "passed": 79,
+  "total": 79,
+  "unmodified": true,
+  "how": "upstream's pytest suite against the shim; the conftest parametrizes each test over _native and _speedups, so every test ran against both the Python fallback and Rust (pure upstream: 39 passed, 41 skipped as speedups unavailable)"
+ },
+ "fuzz": null,
+ "differential": {
+  "cases": 2000000,
+  "diffs": 0,
+  "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "generator": "harness/diff_driver.py (HTML-ish strings with entities, tags, comments, unclosed tags, every Python whitespace class, all string storage kinds, lone surrogates; objects with __html__, str subclasses, Markup operators and format)",
+  "how": "public API only (escape, escape_silent, soft_str, Markup ops, striptags, unescape) through pure upstream, upstream's C speedups and the shim; 0 diffs against both"
+ },
+ "mutation": [
+  {
+   "bug": "striptags collapses with Rust's char::is_whitespace (misses U+001C..U+001F)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~34k diffs per 100k cases)"
+  },
+  {
+   "bug": "an unclosed comment is treated like a tag (ends at the next '>')",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~4k diffs per 100k cases)"
+  },
+  {
+   "bug": "comment end searched right after '<!' (so '<!-->' closes itself)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~500 diffs per 100k cases)"
+  },
+  {
+   "bug": "apostrophe escaped as &#x27; (html.escape's spelling)",
+   "original_suite": "caught (10 failing tests)",
+   "differential": "caught (~32k diffs per 100k cases)"
+  }
+ ],
+ "bench": [
+  {"name": "escape, nothing to escape", "original_ns": 532, "rust_ns": 371},
+  {"name": "escape, html-ish ascii", "original_ns": 1670, "rust_ns": 1191},
+  {"name": "escape, html-ish unicode", "original_ns": 1761, "rust_ns": 1128},
+  {"name": "escape 64 KB document", "original_ns": 435017, "rust_ns": 336788},
+  {"name": "striptags 30 KB page", "original_ns": 280888, "rust_ns": 143559}
+ ],
+ "bench_note": "ns per call, Python 3.13, pure-Python upstream vs the shim, best of 7. Upstream's C speedups on the same cases: 440 / 1135 / 1106 / 338502 / 296961 ns, so escape() is on par with C (0.95-1.19x) and striptags is 2x faster than both (the scan and collapse move to Rust; unescape stays Python's html.unescape).",
+ "findings": [
+  "str.split() with no argument splits on Python's whitespace, which includes U+001C..U+001F; Rust's char::is_whitespace does not.",
+  "An unclosed tag or comment stops stripping: everything from it on is kept as text.",
+  "'<!-->' is not a complete comment: the search for '-->' starts after '<!--'.",
+  "The C seam returns the same object when nothing needs escaping (identity), and builds the result in the input's storage kind; the Rust module does both.",
+  "Upstream's test_ext_init requires PEP 489 multi-phase init (a fresh module per import). PyO3 0.25 modules are single-phase and fail it; PyO3 0.30 passes."
+ ]
+}

@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["go-humanize/rust", "go-humanize/rust-ffi", "go-version/rust", "go-version/rust-ffi", "jsmn/rust", "jsmn/rust-ffi", "tiny-AES-c/rust", "tiny-AES-c/rust-ffi", "picojson/rust", "utfcpp/rust", "utfcpp/rust-ffi"]
+members = ["go-humanize/rust", "go-humanize/rust-ffi", "go-version/rust", "go-version/rust-ffi", "jsmn/rust", "jsmn/rust-ffi", "tiny-AES-c/rust", "tiny-AES-c/rust-ffi", "picojson/rust", "utfcpp/rust", "utfcpp/rust-ffi", "wcwidth/rust", "wcwidth/rust-py", "markupsafe/rust", "markupsafe/rust-py"]
 
 [workspace.package]
 edition = "2021"

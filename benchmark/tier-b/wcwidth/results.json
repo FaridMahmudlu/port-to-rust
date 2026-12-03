@@ -1,0 +1,60 @@
+{
+ "project": "jquast/wcwidth",
+ "url": "https://github.com/jquast/wcwidth",
+ "commit": "9314851",
+ "language": "python",
+ "strategy": "strangler: a PyO3 module replaces wcwidth() and wcswidth(); harness/make_shim.py copies the package unchanged and rebinds the two functions, so every internal caller (width(), wrap(), clip(), ...) goes through Rust; argument shapes the Rust path does not model are handed to the kept Python originals",
+ "ported_source_lines": 355,
+ "original_tests": {
+  "passed": 1975,
+  "total": 1975,
+  "unmodified": true,
+  "how": "upstream's pytest suite (WCWIDTH_PYTHON=1) run against the shim: 1975 passed, 53 skipped, the same counts as pure upstream; test_package_version deselected in both runs because it reads installed package metadata"
+ },
+ "fuzz": null,
+ "differential": {
+  "cases": 2000000,
+  "diffs": 0,
+  "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "generator": "harness/diff_driver.py (strings around every wcswidth decision: controls, combining and spacing marks, viramas, wide and ambiguous, ZWJ, VS15/VS16, flags, skin tones, lone surrogates; odd n and ambiguous_width values)",
+  "how": "the same seeded calls (wcswidth with and without n/ambiguous_width, wcwidth, width(), non-str inputs) in pure upstream and in the shim; results and exception type+message compared"
+ },
+ "mutation": [
+  {
+   "bug": "negative n treated like None (n cast to an unsigned length)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~3.7k diffs per 100k cases)"
+  },
+  {
+   "bug": "skin-tone modifier absorbed after any base, not only emoji",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~3.8k diffs per 100k cases)"
+  },
+  {
+   "bug": "ZWJ consumes only itself (the joined character is measured)",
+   "original_suite": "caught (6 failing tests)",
+   "differential": "caught (~4k diffs per 100k cases)"
+  },
+  {
+   "bug": "spacing mark (Mc) widens a cluster even with no base before it",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~990 diffs per 100k cases)"
+  }
+ ],
+ "bench": [
+  {"name": "wcswidth latin-1 mixed", "original_ns": 10409, "rust_ns": 239},
+  {"name": "wcswidth CJK", "original_ns": 12234, "rust_ns": 215},
+  {"name": "wcswidth emoji sequences", "original_ns": 14744, "rust_ns": 498},
+  {"name": "wcswidth Devanagari", "original_ns": 19853, "rust_ns": 631},
+  {"name": "width() CJK+emoji", "original_ns": 16971, "rust_ns": 4561}
+ ],
+ "bench_note": "ns per call on 60-character strings, Python 3.13, pure-Python upstream vs the shim, best of 7. Upstream also ships an optional C extension (libwcwidth); it measured 228 / 270 / 398 / 741 / 429 ns on the same cases, so Rust is on par with it. width() is upstream Python calling the Rust wcwidth per character, hence the smaller gain.",
+ "findings": [
+  "wcwidth() is lru_cached and 1.0, True and 1 are equal cache keys: wcwidth(c, ambiguous_width=1.0) returns a cached answer if (c, ambiguous_width=1) was asked recently, and raises TypeError otherwise. Python's wcswidth() fills that cache on every character, the Rust one does not, so error behavior for bad arguments depends on call history in upstream itself.",
+  "Python strings can hold lone surrogates and wcwidth measures them; the Rust side reads the string's code units directly (PyUnicode data), not a UTF-8 copy.",
+  "An explicit ambiguous_width=None raises TypeError while an omitted one means 1; Option<T> parameters in PyO3 conflate the two, so arguments are taken as raw *args/**kwargs.",
+  "The upstream tests assert wcwidth.__module__ == 'wcwidth._wcwidth': a drop-in must keep introspection, not only results.",
+  "Negative n measures nothing (min(n, len) is negative); an unsigned cast measures the whole string.",
+  "The ASCII fast paths run before ambiguous_width is validated, so wcswidth('abc', ambiguous_width='x') returns 3 rather than raising."
+ ]
+}

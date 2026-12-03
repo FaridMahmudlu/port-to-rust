@@ -1,0 +1,10 @@
+[package]
+name = "wcwidth-core"
+version = "0.1.0"
+description = "Rust port of jquast/wcwidth's wcwidth() and wcswidth()"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
