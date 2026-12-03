@@ -1,0 +1,107 @@
+{
+ "project": "dustin/go-humanize",
+ "url": "https://github.com/dustin/go-humanize",
+ "commit": "056ccdc",
+ "language": "go",
+ "strategy": "strangler via cgo: 19 exported functions served by Rust; big.*, times.go and english/ stay in Go",
+ "ported_source_lines": 738,
+ "original_tests": {
+  "passed": 86,
+  "total": 86,
+  "unmodified": true,
+  "how": "original *_test.go files, byte-identical (hash-checked), run against a shim package whose ported functions call Rust through cgo"
+ },
+ "fuzz": {
+  "target": "FuzzComma (original)",
+  "execs": 5820447,
+  "failures": 0
+ },
+ "differential": {
+  "cases": 2000000,
+  "diffs": 0,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "generator": "harness/gen_cases.py"
+ },
+ "mutation": {
+  "bug": "FormatFloat(f,'f',-1) written as Rust's `{}` (no tie-to-even on shortest digits)",
+  "original_suite": "passed (missed the bug)",
+  "differential": "caught (9-20 diffs per 200k cases)"
+ },
+ "bench": [
+  {
+   "name": "Bytes",
+   "original_ns": 332.0,
+   "rust_ns": 190.1
+  },
+  {
+   "name": "IBytes",
+   "original_ns": 319.9,
+   "rust_ns": 226.1
+  },
+  {
+   "name": "ParseBytes",
+   "original_ns": 62.7,
+   "rust_ns": 77.9
+  },
+  {
+   "name": "Comma",
+   "original_ns": 54.9,
+   "rust_ns": 46.2
+  },
+  {
+   "name": "Commaf",
+   "original_ns": 225.7,
+   "rust_ns": 288.8
+  },
+  {
+   "name": "Ftoa",
+   "original_ns": 206.1,
+   "rust_ns": 144.4
+  },
+  {
+   "name": "SI",
+   "original_ns": 276.0,
+   "rust_ns": 247.9
+  },
+  {
+   "name": "ParseSI",
+   "original_ns": 290.5,
+   "rust_ns": 79.9
+  },
+  {
+   "name": "FormatFloat",
+   "original_ns": 300.2,
+   "rust_ns": 386.4
+  },
+  {
+   "name": "Ordinal",
+   "original_ns": 48.9,
+   "rust_ns": 43.5
+  }
+ ],
+ "bench_note": "Native Rust vs native Go, same inputs, best of 5 x 2M calls. Through the cgo shim each call also pays cgo overhead (~40-70 ns).",
+ "findings": [
+  "Go's math.Log on amd64 is assembly (log_amd64.s) that does not normalize subnormals; ported instruction by instruction.",
+  "math.Pow and math.Pow10 are Go's own algorithms (squaring loop; product of two table entries), not libm or correctly rounded 10^n.",
+  "Shortest float formatting: on exact ties Go picks the even digit, Rust rounds up (800762955373780.25 -> Go .2, Rust .3).",
+  "strconv.ParseInt reports the first error in scan order: overflow before an invalid '.' is a range error.",
+  "Go's math.NaN() has bit pattern 0x7FF8000000000001.",
+  "strconv.Quote escapes by Go's own IsPrint table (Unicode 15); unassigned runes like U+209D are escaped.",
+  "Rust's trim_ascii does not trim \\v; Go's TrimSpace does.",
+  "Go ToLower uses simple per-rune case mapping: 'İ' -> 'i' (Rust: \"i\\u{307}\").",
+  "ParseBytes counts runes but slices bytes; invalid UTF-8 decodes per byte (Rust's lossy decoding groups up to 3 bytes).",
+  "RE2 '.' stops at '\\n' and '\\s' is ASCII-only, which decides ParseSI's unit.",
+  "int64(NaN) on amd64 is MinInt64; Rust's `as` saturates NaN to 0."
+ ]
+}

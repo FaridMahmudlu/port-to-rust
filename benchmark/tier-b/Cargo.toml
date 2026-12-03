@@ -1,0 +1,17 @@
+[workspace]
+resolver = "2"
+members = ["go-humanize/rust", "go-humanize/rust-ffi"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+publish = false
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+all = { level = "deny", priority = -1 }
+
+[profile.release]
+debug = 1

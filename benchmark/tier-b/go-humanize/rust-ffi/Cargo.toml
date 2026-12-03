@@ -1,0 +1,16 @@
+[package]
+name = "humanize-ffi"
+version = "0.1.0"
+description = "C ABI over the humanize port, for the Go strangler shim (cgo)"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["staticlib", "rlib"]
+
+[dependencies]
+humanize = { path = "../rust" }
+
+[lints]
+workspace = true

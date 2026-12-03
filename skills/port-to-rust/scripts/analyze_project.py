@@ -172,7 +172,7 @@ RISK_PATTERNS["java"] = {
 RISK_PATTERNS["javascript"] = RISK_PATTERNS["typescript"]
 
 TEST_FILE_RE = re.compile(
-    r"(^test_.*\.py$|.*_test\.py$|.*\.(test|spec)\.(t|j)sx?$|.*_test\.(c|cc|cpp)$|"
+    r"(^tests?\.(py|[cm]?[tj]sx?)$|^test_.*\.py$|.*_test\.py$|.*\.(test|spec)\.(t|j)sx?$|.*_test\.(c|cc|cpp)$|"
     r".*[_-]tests?\.(c|cc|cpp|cxx)$|^tests?[_-].*\.(c|cc|cpp|cxx)$|^test.*\.(c|cc|cpp)$|.*_test\.go$|.*(Test|Tests|IT)\.java$)",
     re.IGNORECASE,
 )
