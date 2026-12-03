@@ -1,6 +1,6 @@
 [workspace]
 resolver = "2"
-members = ["go-humanize/rust", "go-humanize/rust-ffi"]
+members = ["go-humanize/rust", "go-humanize/rust-ffi", "go-version/rust", "go-version/rust-ffi"]
 
 [workspace.package]
 edition = "2021"

@@ -1,0 +1,79 @@
+{
+ "project": "hashicorp/go-version",
+ "url": "https://github.com/hashicorp/go-version",
+ "commit": "5ca63ba",
+ "language": "go",
+ "strategy": "strangler via cgo: version parsing, Compare, constraint parsing/checking and constraint sorting served by Rust; the Version/Constraint structs, String() and JSON/SQL glue stay in Go",
+ "ported_source_lines": 848,
+ "original_tests": {
+  "passed": 37,
+  "total": 37,
+  "unmodified": true,
+  "how": "original *_test.go files, byte-identical (hash-checked), run against a shim package whose ported functions call Rust through cgo"
+ },
+ "fuzz": null,
+ "differential": {
+  "cases": 2000000,
+  "diffs": 0,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "generator": "harness/gen_cases.py"
+ },
+ "mutation": [
+  {
+   "bug": "sort.Stable replaced by Rust's stable sort_by",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught: Rust panics 'user-provided comparison function does not correctly implement a total order'"
+  },
+  {
+   "bug": "Go regexp \\s written as Rust regex \\s (which also matches \\v)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~1100 diffs per 100k cases)"
+  }
+ ],
+ "bench": [
+  {
+   "name": "NewVersion",
+   "original_ns": 979.0,
+   "rust_ns": 478.0
+  },
+  {
+   "name": "Compare",
+   "original_ns": 203.9,
+   "rust_ns": 17.9
+  },
+  {
+   "name": "String",
+   "original_ns": 53.2,
+   "rust_ns": 78.2
+  },
+  {
+   "name": "NewConstraint",
+   "original_ns": 2463.5,
+   "rust_ns": 1105.6
+  },
+  {
+   "name": "Check",
+   "original_ns": 173.8,
+   "rust_ns": 24.2
+  }
+ ],
+ "bench_note": "Native Rust vs native Go, same inputs, best of 5. Through the cgo shim each call also pays cgo overhead (~40-70 ns).",
+ "findings": [
+  "Compare is not transitive for some prerelease inputs; Go's sort.Stable (insertion sort + SymMerge) tolerates that, Rust's sort_by panics. sort.Stable is ported exactly.",
+  "RE2 \\s is [\\t\\n\\f\\r ]; the Rust regex crate's \\s also matches \\v. Spelled out as an explicit class.",
+  "Patterns run on bytes ((?-u), regex::bytes) because Go regexp accepts invalid UTF-8 input.",
+  "Segment overflow: strconv.ParseInt errors are part of the returned message, so the Go error text is reproduced byte for byte.",
+  "go.mod targets go1.16, so the cgo bridge cannot use unsafe.StringData; it reads the string header instead."
+ ]
+}

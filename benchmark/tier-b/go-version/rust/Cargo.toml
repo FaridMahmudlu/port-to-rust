@@ -1,0 +1,16 @@
+[package]
+name = "goversion"
+version = "0.1.0"
+description = "Rust port of hashicorp/go-version"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+# Go's regexp (RE2) and the regex crate share leftmost-first submatch semantics.
+regex = { version = "1", default-features = false, features = ["std", "perf"] }
+# Go strconv.Quote emulation (for %q in error messages), from the go-humanize port.
+humanize = { path = "../../go-humanize/rust" }
+
+[lints]
+workspace = true
