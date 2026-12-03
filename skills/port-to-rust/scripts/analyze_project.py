@@ -52,7 +52,29 @@ BUILD_FILES = {
     "Cargo.toml": "cargo", "Dockerfile": "docker",
     "go.mod": "go-modules", "go.work": "go-modules", "pom.xml": "maven",
     "settings.gradle": "gradle", "settings.gradle.kts": "gradle",
+    "Makefile.am": "autotools", "configure.in": "autotools", "premake5.lua": "premake",
+    "build.zig": "zig", "Package.swift": "swiftpm", "binding.gyp": "node-gyp",
 }
+# Build files recognized by extension (Visual Studio, Xcode, qmake).
+BUILD_SUFFIXES = {".sln": "msbuild", ".vcxproj": "msbuild", ".csproj": "msbuild",
+                  ".pro": "qmake", ".xcodeproj": "xcode", ".xcworkspace": "xcode"}
+
+# Source languages the analyzer counts but does not parse. They still matter: native
+# modules of an RN app, Objective-C glue, a Kotlin Android layer, assembly.
+OTHER_SOURCE_EXT = {
+    ".m": "objective-c", ".mm": "objective-c++", ".swift": "swift", ".kt": "kotlin",
+    ".kts": "kotlin", ".cs": "c#", ".rb": "ruby", ".php": "php", ".lua": "lua",
+    ".zig": "zig", ".s": "assembly", ".asm": "assembly", ".cu": "cuda", ".scala": "scala",
+    ".dart": "dart",
+}
+
+# C++ markers used to decide whether a .h header is C or C++ in mixed projects.
+CPP_HEADER_RE = re.compile(
+    r"^\s*(namespace\b|template\s*<|class\s+\w+[^;]*\{|using\s+namespace\b|"
+    r"#\s*include\s*<(string|vector|memory|map|iostream|utility|type_traits|cstdint|cstddef|"
+    r"algorithm|functional|array|optional|chrono)>)|\bstd::|\bconstexpr\b",
+    re.M,
+)
 
 RISK_PATTERNS = {
     "c": {
@@ -151,16 +173,17 @@ RISK_PATTERNS["javascript"] = RISK_PATTERNS["typescript"]
 
 TEST_FILE_RE = re.compile(
     r"(^test_.*\.py$|.*_test\.py$|.*\.(test|spec)\.(t|j)sx?$|.*_test\.(c|cc|cpp)$|"
-    r".*_tests?\.(c|cc|cpp)$|^test.*\.(c|cc|cpp)$|.*_test\.go$|.*(Test|Tests|IT)\.java$)",
+    r".*[_-]tests?\.(c|cc|cpp|cxx)$|^tests?[_-].*\.(c|cc|cpp|cxx)$|^test.*\.(c|cc|cpp)$|.*_test\.go$|.*(Test|Tests|IT)\.java$)",
     re.IGNORECASE,
 )
-TEST_DIR_NAMES = {"test", "tests", "__tests__", "spec", "specs", "testing", "unittest", "e2e"}
+TEST_DIR_NAMES = {"test", "tests", "__tests__", "spec", "specs", "testing", "unittest", "e2e",
+                  "regress", "regression", "testsuite", "test-suite", "t"}
 
 
 def is_test_path(rel: str) -> bool:
     parts = rel.replace("\\", "/").split("/")
-    if any(p.lower() in TEST_DIR_NAMES for p in parts[:-1]):
-        return True
+    if any(p.lower() in TEST_DIR_NAMES or re.match(r"^[A-Z]\w*[a-z]Tests?$", p) for p in parts[:-1]):
+        return True  # also Xcode/.NET style test targets: FooTests/, BarTest/
     return bool(TEST_FILE_RE.match(parts[-1]))
 
 
@@ -470,25 +493,45 @@ def analyze(root: str, extra_excludes: list, include_aux: bool = False) -> dict:
     skip = SKIP_DIRS | set(extra_excludes)
     files = {}
     build_systems = defaultdict(list)
+    other_sources = defaultdict(lambda: {"files": 0, "loc": 0})
+    other_test_files = []
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = sorted(d for d in dirnames if d not in skip and not d.startswith(".") or d in (".github",))
+        for d in dirnames:
+            if os.path.splitext(d)[1] in BUILD_SUFFIXES:  # Xcode bundles are directories
+                build_systems[BUILD_SUFFIXES[os.path.splitext(d)[1]]].append(
+                    os.path.relpath(os.path.join(dirpath, d), root).replace("\\", "/"))
+        dirnames[:] = [d for d in dirnames if os.path.splitext(d)[1] not in BUILD_SUFFIXES]
         for fn in sorted(filenames):
             full = os.path.join(dirpath, fn)
             rel = os.path.relpath(full, root).replace("\\", "/")
+            ext = os.path.splitext(fn)[1].lower()
             if fn in BUILD_FILES:
                 build_systems[BUILD_FILES[fn]].append(rel)
-            ext = os.path.splitext(fn)[1].lower()
+            elif os.path.splitext(fn)[1] in BUILD_SUFFIXES and not (
+                    ext == ".pro" and not re.search(r"^\s*(SOURCES|TEMPLATE|QT)\s*[+]?=", read_text(full), re.M)):
+                build_systems[BUILD_SUFFIXES[os.path.splitext(fn)[1]]].append(rel)
             if fn.endswith(".d.ts"):
                 continue
             lang = LANG_BY_EXT.get(ext)
             if lang:
                 files[rel] = {"lang": lang}
+            elif ext in OTHER_SOURCE_EXT:
+                o = other_sources[OTHER_SOURCE_EXT[ext]]
+                o["files"] += 1
+                o["loc"] += sum(1 for line in read_text(full).splitlines() if line.strip())
+            if not lang and is_test_path(rel) and ext not in (".md", ".rst", ".png", ".jpg", ".gif"):
+                other_test_files.append(rel)  # pg_regress SQL, TAP .t, shell, expected output
 
     langs_present = {f["lang"] for f in files.values()}
-    header_lang = "cpp" if "cpp" in langs_present and "c" not in langs_present else "c"
-    for info in files.values():
+    for rel, info in files.items():
         if info["lang"] == "c-header":
-            info["lang"] = header_lang
+            if "cpp" not in langs_present:
+                info["lang"] = "c"
+            elif "c" not in langs_present:
+                info["lang"] = "cpp"
+            else:  # mixed project: decide per header from its content
+                info["lang"] = "cpp" if CPP_HEADER_RE.search(read_text(os.path.join(root, rel))) else "c"
 
     all_files = set(files)
     by_basename = defaultdict(list)
@@ -676,6 +719,8 @@ def analyze(root: str, extra_excludes: list, include_aux: bool = False) -> dict:
         "languages": dict(lang_stats),
         "react_native": rn,
         "build_systems": {k: sorted(v) for k, v in build_systems.items()},
+        "other_sources": {k: dict(v) for k, v in sorted(other_sources.items())},
+        "other_test_files": sorted(other_test_files),
         "declared_dependencies": declared,
         "imported_external": {l: dict(c.most_common()) for l, c in external_deps.items()},
         "risk_totals": {l: dict(c.most_common()) for l, c in risk_totals.items()},
@@ -703,6 +748,15 @@ def to_markdown(a: dict, top: int) -> str:
         w(f"| {lang} | {s['files']} | {s['loc']} | {s['test_files']} | {s['test_loc']} "
           f"| {s['aux_files']} | {s['aux_loc']} |")
     w("")
+    if a.get("other_sources"):
+        w("Also present, counted but not parsed (no import graph or risk markers): "
+          + ", ".join(f"{k} ({v['files']} files, {v['loc']} lines)" for k, v in a["other_sources"].items())
+          + ". Decide in the plan whether they stay, are ported, or sit behind FFI.\n")
+    if a.get("other_test_files"):
+        ex = ", ".join(f"`{p}`" for p in a["other_test_files"][:5])
+        w(f"Non-source test files: **{len(a['other_test_files'])}** (for example {ex}). "
+          "These are existing tests too (SQL regression, TAP, shell, expected output); "
+          "use them in Phase 1.\n")
     w("## Build systems / manifests\n")
     if a["build_systems"]:
         for k, v in sorted(a["build_systems"].items()):
