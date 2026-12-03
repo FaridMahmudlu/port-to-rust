@@ -23,6 +23,8 @@
     background: radial-gradient(circle, rgba(251,146,60,.10) 0%, rgba(251,146,60,0) 60%); }
   #vignette { position: absolute; inset: 0;
     background: radial-gradient(ellipse at center, rgba(11,15,20,0) 45%, rgba(5,7,10,.85) 100%); }
+  #flash { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+    background: radial-gradient(ellipse at center, rgba(235,98,99,.0) 30%, rgba(235,98,99,.28) 100%); }
   .scene { position: absolute; inset: 0; display: none; }
   .abs { position: absolute; }
   .center { left: 0; width: 1920px; text-align: center; }
@@ -56,7 +58,7 @@
   .step .txt { font: 450 25px/1.4 var(--sans); color: var(--ink2); margin-top: 10px; height: 72px; }
   .stage { position: absolute; left: 0; top: 230px; width: 500px; height: 300px; border-radius: 20px;
     background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
-  .blk { position: absolute; width: 64px; height: 30px; border-radius: 7px; }
+  .blk { position: absolute; width: 100px; height: 30px; border-radius: 7px; }
   .stat { position: absolute; top: 410px; width: 420px; text-align: center; }
   .stat .v { font: 760 128px var(--display); letter-spacing: -3px; font-variant-numeric: tabular-nums; }
   .stat .l { font: 500 28px var(--sans); color: var(--ink2); margin-top: 6px; }
@@ -69,8 +71,34 @@
   .verdict .n { font: 700 40px var(--display); margin-top: 14px; letter-spacing: -.5px; }
   .verdict .r { font: 760 64px var(--display); margin-top: 26px; letter-spacing: -1.5px; }
   .verdict .d { font: 600 28px var(--sans); margin-top: 14px; display: flex; align-items: center; gap: 12px; }
-  .agent { position: absolute; height: 76px; padding: 0 36px; border-radius: 38px; border: 1px solid var(--border);
-    background: var(--surface2); font: 650 32px var(--sans); display: flex; align-items: center; white-space: nowrap; }
+  /* terminal */
+  .term { position: absolute; left: 260px; top: 290px; width: 1400px; height: 450px; border-radius: 20px;
+    background: #0e131a; border: 1px solid var(--border); overflow: hidden; box-shadow: 0 40px 120px rgba(0,0,0,.45); }
+  .termbar { height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 22px; background: var(--surface);
+    border-bottom: 1px solid var(--border); }
+  .dot { width: 14px; height: 14px; border-radius: 7px; background: #2c3644; }
+  .ttab { margin-left: 14px; height: 40px; padding: 0 20px; border-radius: 10px; display: flex; align-items: center;
+    font: 600 20px var(--sans); color: var(--ink3); white-space: nowrap; }
+  .ttab.on { background: var(--surface2); color: var(--ink); box-shadow: inset 0 -2px 0 var(--rust); }
+  .tbody { padding: 34px 40px; font: 500 27px/1.75 var(--mono); white-space: pre; }
+  .tbody .p { color: var(--rust); }
+  .tbody .o { color: var(--ink2); }
+  .tbody .ok { color: var(--green); }
+  .caret { display: inline-block; width: 14px; height: 30px; background: var(--ink); vertical-align: -5px; margin-left: 2px; }
+  .agent { position: absolute; height: 58px; padding: 0 26px; border-radius: 29px; border: 1px solid var(--border);
+    background: var(--surface2); font: 650 24px var(--sans); display: flex; align-items: center; white-space: nowrap; }
+  /* chat */
+  .bubble { position: absolute; right: 260px; top: 200px; max-width: 980px; padding: 28px 36px; border-radius: 26px 26px 6px 26px;
+    background: #1d2633; border: 1px solid #334052; font: 550 32px/1.4 var(--sans); }
+  .plan { position: absolute; left: 260px; top: 400px; width: 1000px; height: 470px; padding: 0; }
+  .plan .it { display: flex; align-items: center; gap: 20px; padding: 18px 34px; font: 550 28px var(--sans); }
+  .plan .n { width: 40px; height: 40px; border-radius: 20px; background: var(--surface2); color: var(--rust);
+    font: 700 20px var(--mono); display: flex; align-items: center; justify-content: center; }
+  .btn { position: absolute; height: 64px; padding: 0 34px; border-radius: 14px; display: flex; align-items: center; gap: 12px;
+    font: 700 26px var(--sans); white-space: nowrap; }
+  .prog { position: absolute; left: 1300px; top: 400px; width: 360px; height: 470px; padding: 34px; }
+  .star { display: inline-flex; align-items: center; gap: 12px; height: 70px; padding: 0 34px; border-radius: 16px;
+    background: var(--ink); color: #0b0f14; font: 750 28px var(--sans); }
   .cmd { position: absolute; left: 50%; padding: 22px 40px; border-radius: 16px;
     background: var(--surface); border: 1px solid var(--border); font: 500 30px var(--mono); white-space: nowrap; }
 </style>
@@ -78,30 +106,38 @@
 <body>
 <div id="bg"><div id="grid"></div><div id="glow"></div><div id="vignette"></div></div>
 
-<!-- A: hook and problem -->
+<!-- K: hook -->
+<div class="scene" id="K">
+  <div class="abs center" id="kChk" style="top:250px; font:600 26px var(--mono); color:var(--green)">✓ 248 tests passed</div>
+  <div class="abs headline center" id="k1" style="top:330px; font-size:128px; letter-spacing:-4px">Your tests passed.</div>
+  <div class="abs headline center" id="k2" style="top:500px; font-size:128px; letter-spacing:-4px">Your code still <span id="kB" style="color:var(--red)">broke.</span></div>
+</div>
+
+<!-- A: why and the quiet bug -->
 <div class="scene" id="A">
   <div class="abs center headline" id="aRust" style="top:360px; font-size:150px; letter-spacing:-5px">Rust</div>
   <div class="pill" id="aFast" style="left:640px; top:560px"><span style="color:var(--green)">⚡</span>faster</div>
   <div class="pill" id="aSafe" style="left:1000px; top:560px"><span style="color:var(--green)">🛡</span>safer</div>
+  <div class="abs center sub" id="aTiny" style="top:700px; font-size:36px">…but tiny details change with it.</div>
 
-  <div class="card" id="aBefore" style="left:270px; top:200px; width:620px; height:560px">
+  <div class="card" id="aBefore" style="left:270px; top:180px; width:620px; height:560px">
     <div class="cardhead"><span class="tag">Before</span>Your app today</div>
     <div class="row" style="margin-top:14px">Coffee<b>$3.25</b></div>
     <div class="row">Croissant<b>$4.245</b></div>
     <div class="row total" id="aTot1">Total<b>$7.50</b></div>
     <div class="search" id="aS1"><span>Search: “blue shoes<span class="sp"></span>”</span><b style="color:var(--ink)">12 results</b></div>
   </div>
-  <div class="card" id="aAfter" style="left:1030px; top:200px; width:620px; height:560px">
+  <div class="card" id="aAfter" style="left:1030px; top:180px; width:620px; height:560px">
     <div class="cardhead"><span class="tag" style="color:var(--rust)">After</span>Rewritten in Rust</div>
     <div class="row" style="margin-top:14px">Coffee<b>$3.25</b></div>
     <div class="row">Croissant<b>$4.245</b></div>
     <div class="row total" id="aTot2">Total<b id="aTot2v">$7.49</b></div>
     <div class="search" id="aS2"><span>Search: “blue shoes<span class="sp"></span>”</span><b id="aS2v" style="color:var(--red)">0 results</b></div>
   </div>
-  <div class="abs" id="aNeq" style="left:922px; top:410px; font:760 76px var(--display); color:var(--red)">≠</div>
-  <div class="badge" id="aB1" style="top:830px"><span style="color:var(--green)">✓</span>Nothing crashes</div>
-  <div class="badge" id="aB2" style="top:830px"><span style="color:var(--green)">✓</span>Tests pass</div>
-  <div class="badge" id="aB3" style="top:830px; border-color:rgba(235,98,99,.6); background:rgba(235,98,99,.12)"><span style="color:var(--red)">✗</span>The bug reaches your users</div>
+  <div class="abs" id="aNeq" style="left:922px; top:390px; font:760 76px var(--display); color:var(--red)">≠</div>
+  <div class="badge" id="aB1" style="top:820px"><span style="color:var(--ink3)">—</span>No crash</div>
+  <div class="badge" id="aB2" style="top:820px"><span style="color:var(--ink3)">—</span>No warning</div>
+  <div class="badge" id="aB3" style="top:820px; border-color:rgba(235,98,99,.6); background:rgba(235,98,99,.12)"><span style="color:var(--red)">✗</span>Your users find it first</div>
 </div>
 
 <!-- B: logo -->
@@ -112,10 +148,11 @@
     <div style="font:800 54px var(--display); color:#fff; letter-spacing:-1px">Rust</div>
     <div style="font:600 22px var(--sans); color:#fff; margin-top:10px; opacity:.92">same behavior ✓</div>
   </div>
-  <div class="abs" id="bTitle" style="left:150px; top:360px">
+  <div class="abs" id="bTitle" style="left:150px; top:330px">
+    <div class="eyebrow" style="margin-bottom:22px">Meet</div>
     <div class="headline" style="font-size:136px; letter-spacing:-4px">port-to-rust</div>
-    <div class="sub" style="font-size:38px; margin-top:24px; color:var(--ink)">A free skill for your</div>
-    <div class="sub" style="font-size:38px; color:var(--rust); font-weight:650">AI coding assistant.</div>
+    <div class="sub" id="bS1" style="font-size:38px; margin-top:24px; color:var(--ink)">The free skill for your AI coding assistant.</div>
+    <div class="sub" id="bS2" style="font-size:38px; color:var(--rust); font-weight:650">Move to Rust. Prove nothing changed.</div>
   </div>
 </div>
 
@@ -156,14 +193,14 @@
 
 <!-- E: planted bugs -->
 <div class="scene" id="E">
-  <div class="abs eyebrow" style="left:160px; top:200px">Bugs planted on purpose</div>
+  <div class="abs eyebrow" style="left:160px; top:200px">Bugs hidden on purpose</div>
   <div class="abs h2" id="eT" style="left:160px; top:240px">56 hidden bugs. Who finds them?</div>
   <div class="bar" id="eB1" style="top:450px">
     <div class="lab"><span>The projects’ own tests</span><span id="eB1v" style="font-variant-numeric:tabular-nums">0 found</span></div>
     <div class="track"><div class="fill" id="eB1f" style="background:var(--red)"></div></div>
   </div>
   <div class="bar" id="eB2" style="top:640px">
-    <div class="lab"><span>port-to-rust’s side-by-side check</span><span id="eB2v" style="color:var(--green); font-variant-numeric:tabular-nums">0 found</span></div>
+    <div class="lab"><span>port-to-rust</span><span id="eB2v" style="color:var(--green); font-variant-numeric:tabular-nums">0 found</span></div>
     <div class="track"><div class="fill" id="eB2f" style="background:var(--green)"></div></div>
   </div>
 </div>
@@ -184,19 +221,45 @@
   </div>
 </div>
 
-<!-- G: agents -->
-<div class="scene" id="G">
-  <div class="abs eyebrow center" style="top:420px">Works with your AI coding assistant</div>
-  <div id="gAgents"></div>
+<!-- I: install -->
+<div class="scene" id="I">
+  <div class="abs eyebrow center" style="top:120px">Get started</div>
+  <div class="abs h2 center" id="iT" style="top:160px">Install in one minute</div>
+  <div class="term" id="iTerm">
+    <div class="termbar"><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="ttab" id="iTab1">Claude Code</div><div class="ttab" id="iTab2" style="margin-left:4px">Codex · Cursor · Gemini CLI · Copilot</div></div>
+    <div class="tbody" id="iBody"></div>
+  </div>
+  <div id="iAgents"></div>
+  <div class="abs center" id="iWin" style="top:875px; font:500 22px var(--mono); color:var(--ink3)">Windows: .\install.ps1</div>
+</div>
+
+<!-- U: use -->
+<div class="scene" id="U">
+  <div class="abs eyebrow" style="left:260px; top:120px">Then just ask</div>
+  <div class="bubble" id="uAsk"><span id="uAskT"></span></div>
+  <div class="card plan" id="uPlan">
+    <div class="cardhead"><span class="tag" style="color:var(--rust)">Plan</span>MIGRATION_PLAN.md</div>
+    <div class="it" id="uI1"><div class="n">1</div>Record today’s behavior as golden tests</div>
+    <div class="it" id="uI2"><div class="n">2</div>Port module by module, smallest first</div>
+    <div class="it" id="uI3"><div class="n">3</div>Prove each one side by side</div>
+    <div class="btn" id="uOk" style="left:34px; bottom:34px; background:var(--surface2); border:1px solid var(--border)">Approve plan</div>
+  </div>
+  <div class="card prog" id="uProg">
+    <div style="font:600 19px var(--mono); letter-spacing:2px; color:var(--ink3)">PORTING</div>
+    <div id="uMods" style="margin-top:22px"></div>
+  </div>
 </div>
 
 <!-- H: end -->
 <div class="scene" id="H">
-  <div class="abs headline center" id="hT" style="top:300px; font-size:132px; letter-spacing:-4px">port-to-rust</div>
-  <div class="abs sub center" id="hS" style="top:460px; font-size:40px; color:var(--ink)">Move to Rust. <span style="color:var(--rust); font-weight:650">Prove nothing changed.</span></div>
-  <div class="cmd" id="hCmd" style="top:580px">github.com/FaridMahmudlu/<span style="color:var(--rust)">port-to-rust</span></div>
-  <div class="abs center" id="hM" style="top:700px; font:500 26px var(--sans); color:var(--ink2)">Free and open source</div>
+  <div class="abs headline center" id="hT" style="top:250px; font-size:132px; letter-spacing:-4px">port-to-rust</div>
+  <div class="abs sub center" id="hS" style="top:410px; font-size:40px; color:var(--ink)">Move to Rust. <span style="color:var(--rust); font-weight:650">Prove nothing changed.</span></div>
+  <div class="cmd" id="hCmd" style="top:530px">github.com/FaridMahmudlu/<span style="color:var(--rust)">port-to-rust</span></div>
+  <div class="abs center" id="hStar" style="top:670px"><span class="star">★&nbsp;Star on GitHub</span></div>
+  <div class="abs center" id="hM" style="top:790px; font:500 26px var(--sans); color:var(--ink2)">Free · Open source · MIT · Claude Code · Codex · Cursor · Gemini CLI · Copilot</div>
 </div>
+<div id="flash"></div>
 
 <script>
 // ---------- helpers ----------
@@ -211,107 +274,128 @@ const $ = id => document.getElementById(id);
 const fmt = n => Math.round(n).toLocaleString("en-US");
 function el(tag, cls, parent, html) { const e = document.createElement(tag); if (cls) e.className = cls;
   if (html !== undefined) e.innerHTML = html; parent.appendChild(e); return e; }
-// appear: opacity + rise, x in [0,1]
 function show(e, x, dy = 24, extra = "") { e.style.opacity = x; e.style.transform = `translateY(${(1 - x) * dy}px) ${extra}`; }
-const IN = .38; // standard entrance duration (snappier than v1)
+const IN = .34; // entrance duration
 
 // ---------- narration timeline ----------
 const VO = window.VO_DATA; // {durations:{id:s}, words:{id:[[w,a,b]]}} injected by render.js
-const ORDER = ["faster", "quietly", "ships", "intro", "record", "move", "prove", "tested", "planted", "honest", "agents", "tagline"];
-const GAP = { faster: .7, quietly: .45, ships: .45, intro: 1.6, record: .8, move: .4, prove: .4, tested: 1.0,
-              planted: .9, honest: .9, agents: .85, tagline: .8 };
+const ORDER = ["hook1", "hook2", "why", "ships", "intro", "how", "tested", "planted", "honest", "install1", "install2", "use", "cta"];
+const GAP = { hook1: .55, hook2: .45, why: 1.0, ships: .4, intro: 1.45, how: .7, tested: .8, planted: .75, honest: .75,
+              install1: .85, install2: .65, use: .75, cta: 1.0 };
 const S = {}; let tt = 0;
 for (const id of ORDER) { tt += GAP[id]; S[id] = tt; tt += VO.durations[id]; }
 const END = (k) => S[k] + VO.durations[k];
-const DURATION = +(END("tagline") + 2.6).toFixed(2);
+const DURATION = +(END("cta") + 3.0).toFixed(2);
 function W(id, word, n = 0) { // absolute start time of the n-th token starting with `word`
   const hits = VO.words[id].filter(w => w[0].toLowerCase().startsWith(word.toLowerCase()));
   if (!hits.length) throw new Error(`word ${word} not in ${id}`);
   return S[id] + Math.max(0, hits[Math.min(n, hits.length - 1)][1]);
 }
 const SPEECH = ORDER.map(id => [S[id], END(id), id]);
+const mid = k => S[k] - GAP[k] / 2; // middle of the gap before line k
 
-// scene windows: each starts in a gap and ends in the next gap
 const SC = {
-  A: [0, S.intro - GAP.intro + .15],
-  B: [S.intro - GAP.intro + .15, S.record - .35],
-  C: [S.record - .35, S.tested - .45],
-  D: [S.tested - .45, S.planted - .4],
-  E: [S.planted - .4, S.honest - .4],
-  F: [S.honest - .4, S.agents - .4],
-  G: [S.agents - .4, S.tagline - .35],
-  H: [S.tagline - .35, DURATION],
+  K: [0, mid("why")],
+  A: [mid("why"), S.intro - GAP.intro + .1],
+  B: [S.intro - GAP.intro + .1, mid("how")],
+  C: [mid("how"), mid("tested")],
+  D: [mid("tested"), mid("planted")],
+  E: [mid("planted"), mid("honest")],
+  F: [mid("honest"), mid("install1")],
+  I: [mid("install1"), mid("use")],
+  U: [mid("use"), S.cta - GAP.cta + .1],
+  H: [S.cta - GAP.cta + .1, DURATION],
 };
 const CUES = [];
 const cue = (t, type, gain = 1) => CUES.push({ t: +t.toFixed(4), type, gain });
 
-function scene(t, id, outDur = .32) {
+function scene(t, id, outDur = .28) {
   const [a, b] = SC[id]; const s = $(id); const vis = t >= a && t < b;
   s.style.display = vis ? "block" : "none"; if (!vis) return false;
-  const i = eOut(P(t, a, a + .32)), o = eInOut(P(t, b - outDur, b));
+  const i = eOut(P(t, a, a + .28)), o = eInOut(P(t, b - outDur, b));
+  const push = 1 + .025 * P(t, a, b); // slow camera push
   s.style.opacity = Math.min(i, 1 - o);
-  s.style.transform = `translateY(${(1 - i) * 18 - o * 14}px) scale(${lerp(1.015, 1, i)})`;
+  s.style.transform = `translateY(${(1 - i) * 18 - o * 14}px) scale(${lerp(1.02, 1, i) * push})`;
   s.style.filter = o > 0 ? `blur(${o * 6}px)` : "none";
   return true;
 }
-// transitions: soft swish centred in each gap between scenes
-["B", "C", "D", "E", "F", "G", "H"].forEach(k => cue(SC[k][0], "swish", k === "B" ? 0 : .8));
+["C", "D", "E", "F", "I", "U"].forEach(k => cue(SC[k][0], "swish", .8));
+const MUSIC = S.why - GAP.why + .12; // the music drops in after the hook
+cue(MUSIC, "hit", 1);
+
+// ---------- K: hook ----------
+function K(t) {
+  $("flash").style.opacity = 0;
+  if (!scene(t, "K", .2)) return;
+  const a = eOut(P(t, S.hook1 - .2, S.hook1 + .25));
+  show($("k1"), a, 20); show($("kChk"), eOut(P(t, S.hook1 + .1, S.hook1 + .45)), 12);
+  const dim = eOut(P(t, S.hook2 - .3, S.hook2));
+  $("k1").style.opacity = a * lerp(1, .35, dim); $("kChk").style.opacity *= lerp(1, .35, dim);
+  const b = eOut(P(t, S.hook2 - .1, S.hook2 + .25)); show($("k2"), b, 20);
+  const tb = W("hook2", "broke");
+  const g = Math.max(0, 1 - P(t, tb, tb + .55)) * (t >= tb ? 1 : 0);
+  const dx = 10 * g * Math.sin(t * 97), dy = 3 * g * Math.cos(t * 71);
+  $("kB").style.textShadow = g > 0 ? `${dx}px ${dy}px 0 rgba(235,98,99,.75), ${-dx}px 0 0 rgba(59,142,234,.6)` : "none";
+  $("kB").style.display = "inline-block";
+  $("kB").style.transform = `translateX(${g * 6 * Math.sin(t * 131)}px) scale(${1 + .06 * g})`;
+  $("flash").style.opacity = .9 * g;
+}
 
 // ---------- A ----------
-const tFaster = W("faster", "faster"), tSafer = W("faster", "safer");
-const tRounds = W("ships", "rounds"), tSpace = W("ships", "space"), tCrash = W("ships", "Nothing"),
-      tTests = W("ships", "tests"), tBug = W("ships", "bug");
+const tFaster = W("why", "faster"), tSafer = W("why", "safer"), tTiny = W("why", "tiny");
+const tCent = W("ships", "cent"), tSpace = W("ships", "space"), tCrash = W("ships", "crash") - .2,
+      tWarn = W("ships", "warning") - .2, tUsers = W("ships", "bug");
 function A(t) {
   if (!scene(t, "A")) return;
-  const ph2 = S.quietly - .25; // hook -> app comparison
-  const hook = 1 - eInOut(P(t, ph2, ph2 + .35));
-  const tR = W("faster", "Rust") - .1; const r = eOut(P(t, tR, tR + IN));
+  const ph2 = S.ships - .25;
+  const hook = 1 - eInOut(P(t, ph2, ph2 + .3));
+  const tR = W("why", "Rust") - .1; const r = eOut(P(t, tR, tR + IN));
   $("aRust").style.opacity = Math.min(r, hook);
   $("aRust").style.transform = `scale(${lerp(.94, 1, r)}) translateY(${(1 - hook) * -40}px)`;
   $("aRust").style.letterSpacing = lerp(10, -5, eExpo(P(t, tR, tR + .85))) + "px";
   show($("aFast"), Math.min(eBack(P(t, tFaster - .05, tFaster - .05 + IN)), hook), 30);
   show($("aSafe"), Math.min(eBack(P(t, tSafer - .05, tSafer - .05 + IN)), hook), 30);
-  const c1 = eOut(P(t, ph2 + .2, ph2 + .2 + IN)), c2 = eOut(P(t, ph2 + .35, ph2 + .35 + IN));
+  show($("aTiny"), Math.min(eOut(P(t, tTiny - .1, tTiny + .25)), hook), 16);
+  const c1 = eOut(P(t, ph2 + .15, ph2 + .15 + IN)), c2 = eOut(P(t, ph2 + .28, ph2 + .28 + IN));
   show($("aBefore"), c1, 40); show($("aAfter"), c2, 40);
-  // rounding difference
-  const k1 = eOut(P(t, tRounds, tRounds + .3));
+  const k1 = eOut(P(t, tCent, tCent + .3));
   $("aTot2").style.color = k1 > 0 ? "var(--red)" : ""; $("aTot2v").style.color = k1 > 0 ? "var(--red)" : "";
   $("aTot2").style.background = `rgba(235,98,99,${.12 * k1})`;
-  const nq = eBack(P(t, tRounds + .05, tRounds + .05 + IN));
+  const nq = eBack(P(t, tCent + .05, tCent + .05 + IN));
   $("aNeq").style.opacity = clamp(nq); $("aNeq").style.transform = `scale(${lerp(1.6, 1, clamp(nq))})`;
-  // space difference
-  const k2 = eOut(P(t, tSpace, tSpace + IN));
+  const k2 = eOut(P(t, tSpace - .2, tSpace + .15));
   $("aS1").style.opacity = k2; $("aS2").style.opacity = k2;
-  $("aS2").style.boxShadow = `0 0 0 2px rgba(235,98,99,${.7 * eOut(P(t, tSpace + .25, tSpace + .55))}) inset`;
-  // badges centred as a row
-  const bs = [["aB1", tCrash], ["aB2", tTests], ["aB3", tBug]];
+  $("aS2").style.boxShadow = `0 0 0 2px rgba(235,98,99,${.7 * eOut(P(t, tSpace + .3, tSpace + .6))}) inset`;
+  const bs = [["aB1", tCrash], ["aB2", tWarn], ["aB3", tUsers]];
   let total = 0; bs.forEach(([id]) => total += $(id).offsetWidth + 22); total -= 22;
   let x = (1920 - total) / 2;
   bs.forEach(([id, tw]) => { const e = $(id); e.style.left = x + "px"; x += e.offsetWidth + 22;
     show(e, eBack(P(t, tw - .05, tw - .05 + IN)), 26); });
 }
 
-// ---------- B ----------
+// ---------- B: logo ----------
 const LANGS = ["C", "C++", "Python", "JavaScript", "TypeScript", "Go", "Java"];
 const chipEls = LANGS.map(l => el("div", "chip", $("bChips"), l));
 const curves = LANGS.map(() => { const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
   p.setAttribute("fill", "none"); p.setAttribute("stroke-width", "2"); $("bCurves").appendChild(p); return p; });
 const bA = SC.B[0];
-const tReveal = bA + .75; // Rust box lands in the gap, before the narrator speaks
-cue(bA + .02, "swell", .75); cue(tReveal, "bloom", .9);
+const tReveal = bA + .7;
+cue(bA + .02, "swell", .75); cue(tReveal, "hit", .7); cue(tReveal + .02, "bloom", .8);
 function B(t) {
   if (!scene(t, "B")) return;
   const cx = 1190, top = 310, gap = 68;
   chipEls.forEach((c, i) => {
-    const a0 = bA + .05 + i * .05; const x = eOut(P(t, a0, a0 + IN));
+    const a0 = bA + .05 + i * .04; const x = eOut(P(t, a0, a0 + IN));
     const w = c.offsetWidth, y = top + i * gap;
     c.style.left = (cx - w - (1 - x) * 60) + "px"; c.style.top = y + "px"; c.style.opacity = x;
-    const d = eInOut(P(t, bA + .25 + i * .04, bA + .75 + i * .04));
+    const d = eInOut(P(t, bA + .2 + i * .035, bA + .65 + i * .035));
     const x0 = cx + 8, y0 = y + 29, x1 = 1498, y1 = 540;
     curves[i].setAttribute("d", `M${x0},${y0} C${x0 + 150},${y0} ${x1 - 150},${y1} ${x1},${y1}`);
     const L = curves[i].getTotalLength(); curves[i].setAttribute("stroke-dasharray", L);
     curves[i].setAttribute("stroke-dashoffset", L * (1 - d));
     curves[i].setAttribute("stroke", d >= 1 ? "#c2410c" : "#3a4554"); curves[i].setAttribute("opacity", d >= 1 ? .75 : 1);
+    c.style.opacity = x * lerp(1, 0, eInOut(P(t, S.intro - .2, S.intro + .2)));
+    curves[i].style.opacity = lerp(1, 0, eInOut(P(t, S.intro - .2, S.intro + .2)));
   });
   const rb = eBack(P(t, tReveal - .15, tReveal + .3)); const box = $("bRust");
   box.style.opacity = clamp(rb * 1.4); box.style.transform = `scale(${lerp(.7, 1, rb)})`;
@@ -320,40 +404,40 @@ function B(t) {
   const k = eOut(P(t, S.intro - .1, S.intro + .45)); const tt2 = $("bTitle");
   tt2.style.opacity = k; tt2.style.transform = `translateX(${(1 - k) * -36}px)`;
   tt2.style.clipPath = `inset(0 ${(1 - eExpo(P(t, S.intro - .1, S.intro + .7))) * 100}% 0 0)`;
+  show($("bS1"), eOut(P(t, W("intro", "free") - .1, W("intro", "free") + .3)), 14);
+  show($("bS2"), eOut(P(t, W("intro", "prove") - .1, W("intro", "prove") + .3)), 14);
 }
 
-// ---------- C ----------
+// ---------- C: how ----------
 const ROWS1 = ["Total → $7.50", "“blue shoes ” → 12 results", "Empty cart → $0.00", "Bad input → error E42"];
 const r1 = ROWS1.map((txt, i) => { const d = el("div", "abs", $("stg1"),
   `<span style="color:var(--green)">●</span>&nbsp;&nbsp;${txt}`);
   d.style.left = "36px"; d.style.top = (40 + i * 62) + "px"; d.style.font = "500 23px var(--sans)"; d.style.color = "#cbd3dd"; return d; });
 const BLK = 6;
 const blocks = Array.from({ length: BLK }, () => el("div", "blk", $("stg2")));
-const tRec = S.record, tMove = S.move, tProve = S.prove;
+const tRec = W("how", "records") - .2, tMove = W("how", "Moves") - .15, tProve = W("how", "side") - .3;
 function C(t) {
   if (!scene(t, "C")) return;
   [["st1", tRec], ["st2", tMove], ["st3", tProve]].forEach(([id, ts], i) => {
-    const e = $(id); const k = eOut(P(t, SC.C[0] + .1 + i * .08, SC.C[0] + .1 + i * .08 + IN));
-    const act = t >= ts ? 1 : 0;
+    const e = $(id); const k = eOut(P(t, SC.C[0] + .1 + i * .07, SC.C[0] + .1 + i * .07 + IN));
     show(e, k * lerp(.38, 1, eOut(P(t, ts - .1, ts + .25))), 30);
-    e.querySelector(".stage").style.borderColor = act ? "rgba(251,146,60,.55)" : "";
+    e.querySelector(".stage").style.borderColor = t >= ts ? "rgba(251,146,60,.55)" : "";
   });
-  ROWS1.forEach((_, i) => show(r1[i], eOut(P(t, tRec + .5 + i * .32, tRec + .5 + i * .32 + IN)), 14));
-  // blocks move one by one from left stack to right stack
-  const dur = VO.durations.move;
+  const recDur = tMove - tRec;
+  ROWS1.forEach((_, i) => { const a = tRec + .3 + i * (recDur - .5) / 4; show(r1[i], eOut(P(t, a, a + IN)), 14); });
+  const dur = Math.max(1.2, tProve - tMove);
   blocks.forEach((b, i) => {
     const k = BLK - 1 - i; // top block leaves first and lands at the bottom
     const y0 = 230 - i * 34, x0 = 40, x1 = 356;
-    const m = eInOut(P(t, tMove + .35 + k * (dur - .6) / BLK, tMove + .35 + k * (dur - .6) / BLK + .45));
-    const yTarget = 230 - k * 34;
-    b.style.left = lerp(x0, x1, m) + "px"; b.style.top = (lerp(y0, yTarget, m) - Math.sin(m * Math.PI) * 50) + "px";
+    const s0 = tMove + .2 + k * (dur - .6) / BLK;
+    const m = eInOut(P(t, s0, s0 + .4));
+    b.style.left = lerp(x0, x1, m) + "px"; b.style.top = (lerp(y0, 230 - k * 34, m) - Math.sin(m * Math.PI) * 50) + "px";
     b.style.background = m > .5 ? "#c2410c" : "#334052";
-    b.style.width = "100px";
   });
-  const pc = eInOut(P(t, tProve + .6, END("prove") - .3));
+  const pc = eInOut(P(t, tProve + .4, END("how") - .2));
   $("cCount").textContent = fmt(2000000 * pc);
-  const done = eOut(P(t, END("prove") - .3, END("prove")));
-  $("cDiff").textContent = "0"; $("cDiff").style.transform = `scale(${1 + .15 * Math.sin(done * Math.PI)})`;
+  const done = eOut(P(t, END("how") - .2, END("how") + .1));
+  $("cDiff").style.transform = `scale(${1 + .15 * Math.sin(done * Math.PI)})`;
 }
 
 // ---------- D ----------
@@ -364,64 +448,124 @@ function D(t) {
   [["d1", tSeventeen, 17, v => fmt(v)], ["d2", tSeven, 7, v => fmt(v)], ["d3", tMillion, 33.6, v => v.toFixed(1) + "M"],
    ["d4", tZero, 0, () => "0"]].forEach(([id, tw, v, f]) => {
     show($(id), eBack(P(t, tw - .1, tw - .1 + IN)), 40);
-    $(id + "v").textContent = f(v * eOut(P(t, tw - .1, tw + .7)));
+    $(id + "v").textContent = f(v * eOut(P(t, tw - .1, tw + .6)));
   });
 }
 
 // ---------- E ----------
-const tMissed = W("planted", "missed"), tCaught = W("planted", "caught");
+const tFound1 = W("planted", "found"), tFound2 = W("planted", "found", 1);
 function E(t) {
   if (!scene(t, "E")) return;
   show($("eT"), eOut(P(t, SC.E[0] + .1, SC.E[0] + .1 + IN)), 20);
-  show($("eB1"), eOut(P(t, S.planted + .3, S.planted + .3 + IN)), 20);
-  show($("eB2"), eOut(P(t, tMissed + .4, tMissed + .4 + IN)), 20);
-  const f1 = eInOut(P(t, tMissed - .2, tMissed + .8)), f2 = eInOut(P(t, tCaught - .3, tCaught + .9));
+  show($("eB1"), eOut(P(t, W("planted", "projects") - .2, W("planted", "projects") + .15)), 20);
+  show($("eB2"), eOut(P(t, W("planted", "Port") - .2, W("planted", "Port") + .15)), 20);
+  const f1 = eInOut(P(t, tFound1 - .1, tFound1 + .8)), f2 = eInOut(P(t, tFound2 - .1, tFound2 + .9));
   $("eB1f").style.width = (100 * 18 / 56 * f1) + "%"; $("eB1v").textContent = `${Math.round(18 * f1)} of 56 found`;
   $("eB2f").style.width = (100 * f2) + "%"; $("eB2v").textContent = `${Math.round(56 * f2)} of 56 found`;
 }
 
 // ---------- F ----------
-const tTells = W("honest", "If");
+const tTells = W("honest", "tells");
 function F(t) {
   if (!scene(t, "F")) return;
-  show($("f1"), eOut(P(t, tTells - .2, tTells - .2 + IN)), 40);
-  show($("f2"), eOut(P(t, tTells + .2, tTells + .2 + IN)), 40);
+  show($("f1"), eOut(P(t, S.honest + .3, S.honest + .3 + IN)), 40);
+  show($("f2"), eOut(P(t, tTells - .2, tTells - .2 + IN)), 40);
 }
 
-// ---------- G ----------
-const AG = [["Claude Code", "Claude"], ["Codex", "Codex"], ["Cursor", "Cursor"], ["Gemini CLI", "Gemini"], ["GitHub Copilot", "GitHub"]];
-const agEls = AG.map(([n]) => el("div", "agent", $("gAgents"), n));
-function G(t) {
-  if (!scene(t, "G")) return;
-  let total = 0; agEls.forEach(a => total += a.offsetWidth + 20); total -= 20;
+// ---------- I: install ----------
+const L1 = [ // [kind, text, start, end]  kind: p = typed prompt line, o/ok = output line
+  ["p", "/plugin marketplace add FaridMahmudlu/port-to-rust", W("install1", "add") - .2, W("install1", "add") + 1.1],
+  ["p", "/plugin install port-to-rust@port-to-rust", W("install1", "add") + 1.25, END("install1") - .15],
+  ["ok", "✓ Installed port-to-rust. Restart Claude Code to use it.", END("install1") + .1, 0],
+];
+const tClone = W("install2", "Clone") - .1, tRun = W("install2", "run") - .1;
+const L2 = [
+  ["p", "git clone https://github.com/FaridMahmudlu/port-to-rust.git", tClone, tClone + 1.0],
+  ["p", "cd your-project", tRun, tRun + .35],
+  ["p", "../port-to-rust/install.sh", tRun + .45, END("install2") - .25],
+  ["o", "installed .agents/skills/port-to-rust", END("install2") - .05, 0],
+  ["o", "linked    .claude/skills/port-to-rust", END("install2") + .1, 0],
+  ["ok", "done. Restart your agent session so it discovers the skill.", END("install2") + .25, 0],
+];
+const AG2 = [["Codex", "Codex"], ["Cursor", "Cursor"], ["Gemini CLI", "Gemini"], ["Copilot", "Copilot"]];
+const ag2 = AG2.map(([n]) => el("div", "agent", $("iAgents"), n));
+function termText(t, lines, sym) {
+  let html = "";
+  for (const [kind, txt, a, b] of lines) {
+    if (t < a) break;
+    if (kind === "p") {
+      const n = Math.round(txt.length * eInOut(P(t, a, b)));
+      const typing = t < b;
+      html += `<span class="p">${sym} </span>${txt.slice(0, n)}${typing ? '<span class="caret"></span>' : ""}\n`;
+      if (typing) return html;
+    } else html += `<span class="${kind}">${txt}</span>\n`;
+  }
+  return html + `<span class="p">${sym} </span>${Math.floor(t * 2) % 2 ? '<span class="caret"></span>' : ""}`;
+}
+function I(t) {
+  if (!scene(t, "I")) return;
+  show($("iT"), eOut(P(t, SC.I[0] + .05, SC.I[0] + .05 + IN)), 16);
+  show($("iTerm"), eOut(P(t, SC.I[0] + .12, SC.I[0] + .12 + IN)), 40);
+  const second = t >= S.install2 - .3;
+  $("iTab1").className = "ttab" + (second ? "" : " on"); $("iTab2").className = "ttab" + (second ? " on" : "");
+  $("iBody").innerHTML = second ? termText(t, L2, "$") : termText(t, L1, ">");
+  let total = 0; ag2.forEach(a => total += a.offsetWidth + 18); total -= 18;
   let x = (1920 - total) / 2;
-  agEls.forEach((a, i) => { a.style.left = x + "px"; a.style.top = "490px"; x += a.offsetWidth + 20;
-    const tw = W("agents", AG[i][1]); show(a, eBack(P(t, tw - .08, tw - .08 + IN)), 30); });
+  ag2.forEach((a, i) => { a.style.left = x + "px"; a.style.top = "780px"; x += a.offsetWidth + 18;
+    const tw = W("install2", AG2[i][1]) - .08; show(a, eBack(P(t, tw, tw + IN)), 20); });
+  $("iWin").style.opacity = eOut(P(t, END("install2") + .2, END("install2") + .6));
 }
 
-// ---------- H ----------
-const tH = S.tagline;
-cue(END("tagline") + .15, "bloom", .6);
+// ---------- U: use ----------
+const ASK = "Port this project to Rust. Behavior must stay exactly the same.";
+const tAsk = W("use", "port") - .15, tPlan = W("use", "plan") - .2, tOk = W("use", "okay") - .1, tWork = W("use", "work") - .2;
+const MODS = ["money.ts", "search.ts", "cart.ts", "tax.ts", "format.ts"];
+const mods = MODS.map(m => el("div", "", $("uMods"), ""));
+function U(t) {
+  if (!scene(t, "U")) return;
+  const a = eOut(P(t, SC.U[0] + .1, SC.U[0] + .1 + IN)); show($("uAsk"), a, 20);
+  const typing = t < tAsk + 1.3;
+  $("uAskT").innerHTML = ASK.slice(0, Math.round(ASK.length * P(t, tAsk, tAsk + 1.3))) +
+    (typing ? '<span class="caret" style="height:34px"></span>' : "");
+  show($("uPlan"), eOut(P(t, tPlan - .1, tPlan + .25)), 30);
+  ["uI1", "uI2", "uI3"].forEach((id, i) => show($(id), eOut(P(t, tPlan + .1 + i * .18, tPlan + .1 + i * .18 + IN)), 12));
+  const ok = eOut(P(t, tOk, tOk + .25)); const b = $("uOk");
+  b.style.background = ok > .5 ? "var(--green)" : "var(--surface2)"; b.style.color = ok > .5 ? "#0b0f14" : "var(--ink)";
+  b.innerHTML = ok > .5 ? "✓ Approved" : "Approve plan"; b.style.transform = `scale(${1 + .08 * Math.sin(ok * Math.PI)})`;
+  show($("uProg"), eOut(P(t, tWork - .2, tWork + .15)), 30);
+  mods.forEach((m, i) => {
+    const s0 = tWork + .1 + i * .32; const d = t >= s0 + .25;
+    m.style.cssText = `font:500 22px/2.1 var(--mono); color:${d ? "var(--ink)" : "var(--ink3)"}; opacity:${eOut(P(t, s0 - .1, s0 + .1))}`;
+    m.innerHTML = `${d ? '<span style="color:var(--green)">✓</span>' : '<span style="color:var(--rust)">●</span>'} ${MODS[i].replace(".ts", ".rs")}`;
+  });
+}
+
+// ---------- H: end ----------
+const tH = S.cta;
+cue(SC.H[0] + .3, "hit", .55); cue(SC.H[0] + .32, "bloom", .7);
 function H(t) {
-  if (!scene(t, "H", 1.2)) return;
-  const k = eOut(P(t, tH - .3, tH + .3)); $("hT").style.opacity = k;
-  $("hT").style.transform = `scale(${lerp(1.05, 1, k)})`;
-  $("hT").style.letterSpacing = lerp(6, -4, eExpo(P(t, tH - .3, tH + .8))) + "px";
-  show($("hS"), eOut(P(t, W("tagline", "Move") - .1, W("tagline", "Move") + .3)), 16);
-  const c = eOut(P(t, W("tagline", "prove") - .1, W("tagline", "prove") + .35));
+  if (!scene(t, "H", 1.0)) return;
+  const k = eOut(P(t, SC.H[0] + .2, SC.H[0] + .6)); $("hT").style.opacity = k;
+  $("hT").style.transform = `scale(${lerp(1.06, 1, k)})`;
+  $("hT").style.letterSpacing = lerp(6, -4, eExpo(P(t, SC.H[0] + .2, SC.H[0] + 1))) + "px";
+  const tg = W("cta", "GitHub") - .1;
+  const c = eOut(P(t, tg, tg + .3));
   $("hCmd").style.opacity = c; $("hCmd").style.transform = `translateX(-50%) translateY(${(1 - c) * 16}px)`;
-  show($("hM"), eOut(P(t, W("tagline", "prove") + .15, W("tagline", "prove") + .55)), 12);
+  show($("hStar"), eBack(P(t, tg + .25, tg + .25 + IN)), 16);
+  show($("hM"), eOut(P(t, W("cta", "free") - .1, W("cta", "free") + .3)), 12);
+  show($("hS"), eOut(P(t, W("cta", "Move") - .1, W("cta", "Move") + .3)), 16);
 }
 
 // ---------- background ----------
 function BG(t) {
   $("grid").style.transform = `translate(${(t * 6) % 64}px, ${(t * 3) % 64}px)`;
   const g = $("glow"); g.style.left = (200 + 640 * Math.sin(t * .09)) + "px"; g.style.top = (-320 + 220 * Math.cos(t * .07)) + "px";
-  document.body.style.opacity = Math.min(eOut(P(t, 0, .5)), 1 - eInOut(P(t, DURATION - .9, DURATION)));
+  g.style.opacity = t < MUSIC ? .3 : 1;
+  document.body.style.opacity = Math.min(eOut(P(t, 0, .35)), 1 - eInOut(P(t, DURATION - .9, DURATION)));
 }
 
-window.render = t => { BG(t); A(t); B(t); C(t); D(t); E(t); F(t); G(t); H(t); };
-window.META = { duration: DURATION, cues: CUES.sort((a, b) => a.t - b.t),
+window.render = t => { BG(t); K(t); A(t); B(t); C(t); D(t); E(t); F(t); I(t); U(t); H(t); };
+window.META = { duration: DURATION, music: +MUSIC.toFixed(4), cues: CUES.sort((a, b) => a.t - b.t),
   speech: SPEECH.map(([a, b, id]) => ({ id, start: +a.toFixed(4), end: +b.toFixed(4) })) };
 window.render(0);
 </script>

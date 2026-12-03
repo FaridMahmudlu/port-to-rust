@@ -68,28 +68,36 @@ def smooth(x, attack, release):
 
 # ---------- harmony: the bed and the chimes share one progression ----------
 
-CHORD_LEN = 4.8
+BPM = 96
+BEAT = 60 / BPM
+CHORD_LEN = 8 * BEAT  # two bars per chord
 CHORDS = [  # Am - F - C - G, warm low voicings
     (110.00, 164.81, 220.00, 261.63, 329.63),
     (87.31, 130.81, 220.00, 261.63, 349.23),
     (130.81, 196.00, 261.63, 329.63, 392.00),
     (98.00, 146.83, 196.00, 246.94, 293.66),
 ]
+START = 0.0  # music start (set from META); the chord grid is anchored here
 
 
 def chord_at(t, final_from):
-    return CHORDS[0] if t >= final_from else CHORDS[int(t // CHORD_LEN) % len(CHORDS)]
+    if t >= final_from:
+        return CHORDS[0]
+    return CHORDS[int(max(0.0, t - START) // CHORD_LEN) % len(CHORDS)]
+
+
+def regions(start, final_from, duration):
+    b = list(np.arange(start, final_from, CHORD_LEN)) + [final_from, duration]
+    b = sorted(set(round(x, 4) for x in b if start <= x <= duration))
+    return list(zip(b[:-1], b[1:]))
 
 
 def bed(duration, final_from):
+    """Warm detuned pad following the progression from START to the end."""
     t = t_axis(duration)
     out = np.zeros((len(t), 2))
-    # chord regions with raised-cosine crossfades
-    bounds = list(np.arange(0, final_from, CHORD_LEN)) + [final_from, duration]
-    bounds = sorted(set(round(b, 4) for b in bounds if b <= duration))
-    xf = 1.2
-    for i in range(len(bounds) - 1):
-        a, b = bounds[i], bounds[i + 1]
+    xf = 0.8
+    for a, b in regions(START, final_from, duration):
         notes = chord_at(a + 1e-3, final_from)
         w = np.clip((t - (a - xf / 2)) / xf, 0, 1) * np.clip(((b + xf / 2) - t) / xf, 0, 1)
         w = np.sin(w * np.pi / 2) ** 2
@@ -102,14 +110,63 @@ def bed(duration, final_from):
                 tone = np.sin(ph) + 0.22 * np.sin(2 * ph) + 0.06 * np.sin(3 * ph)
                 swell = 1 + 0.18 * np.sin(2 * np.pi * (0.11 + 0.03 * j) * tt + j)
                 out[lo:hi, k] += amp * tone * swell * w[lo:hi]
-    out = lp(out, 1400, 4)
-    air = lp(hp(rng.standard_normal((len(t), 2)), 400), 2500) * 0.015
-    out = out + air
-    fade = np.minimum(1, t / 2.5) * np.minimum(1, (duration - t) / 3.0)
-    return norm(out * fade[:, None], 1.0)
+    out = lp(out, 1500, 4)
+    gate = np.clip((t - START + 0.02) / 0.06, 0, 1) * np.minimum(1, (duration - t) / 3.0)
+    return norm(out * gate[:, None], 1.0)
 
 
-# ---------- motion sounds (soft, airy, never percussive) ----------
+def drone(duration):
+    """Low, quiet tension under the hook, before the music drops in."""
+    t = t_axis(duration)
+    x = np.sin(2 * np.pi * 55 * t) + 0.5 * np.sin(2 * np.pi * 82.41 * t + 1) + 0.25 * np.sin(2 * np.pi * 110.3 * t)
+    x = x * (1 + 0.3 * np.sin(2 * np.pi * 0.7 * t))
+    air = lp(hp(rng.standard_normal(len(t)), 300), 1500) * 0.25
+    env = np.clip(t / 0.4, 0, 1) * (t < START) + (t >= START) * np.exp(-np.maximum(0, t - START) / 0.25)
+    return mono(norm((lp(x, 400) + air) * env, 1.0))
+
+
+def pulse(duration, final_from):
+    """Soft rhythmic layer: an eighth-note pluck arpeggio and a gentle low kick."""
+    t = t_axis(duration)
+    out = np.zeros((len(t), 2))
+    step = BEAT / 2
+    pat = [0, 2, 3, 4, 3, 2, 1, 2]
+    n_steps = int((final_from - START) / step)
+    pd = int(0.5 * SR)
+    pt = np.arange(pd) / SR
+    kd = int(0.4 * SR)
+    kt = np.arange(kd) / SR
+    kick = np.sin(2 * np.pi * np.cumsum(45 + 55 * np.exp(-kt / 0.03)) / SR) * np.exp(-kt / 0.16)
+    kick *= np.clip(kt / 0.004, 0, 1)
+    for i in range(n_steps):
+        at = START + i * step
+        notes = chord_at(at + 1e-3, final_from)
+        f = notes[pat[i % 8]] * 2
+        a = int(at * SR)
+        if a + pd > len(t):
+            break
+        x = (np.sin(2 * np.pi * f * pt) + 0.3 * np.sin(4 * np.pi * f * pt)) * np.exp(-pt / 0.16) * np.clip(pt / 0.003, 0, 1)
+        acc = 1.0 if i % 2 == 0 else 0.7
+        out[a:a + pd] += mono(x * acc * 0.5, 0.35 * np.sin(i * 0.9))
+        if i % 4 == 0:
+            out[a:a + kd] += mono(kick * 0.9)
+    out = lp(out, 2600)
+    # build in over the first two bars, out over the last bar
+    env = np.clip((t - START) / (4 * BEAT), 0.35, 1) * np.clip((final_from - t) / (2 * BEAT), 0, 1)
+    return norm(out * env[:, None], 1.0)
+
+
+# ---------- motion sounds (soft and airy; one low hit for the big moments) ----------
+
+def hit(var, notes):
+    """Low cinematic thump: pitched-down sub with a short filtered body."""
+    d = 1.6
+    t = t_axis(d)
+    sub = np.sin(2 * np.pi * np.cumsum(38 + 70 * np.exp(-t / 0.06)) / SR) * env_exp(d, 0.45, 0.003)
+    body = lp(rng.standard_normal(len(t)), 500) * env_exp(d, 0.09, 0.002)
+    x = np.tanh(1.4 * (sub + 0.4 * body))
+    return mono(norm(x, 0.2)), 0.45, 0.0
+
 
 def swish(var, notes):
     """Airy lowpassed whoosh that sweeps gently left to right."""
@@ -160,7 +217,7 @@ def bloom(var, notes):
     return norm(lp(out, 6000), 0.17), 0.7, 0.0
 
 
-DESIGNS = dict(swish=swish, swell=swell, bloom=bloom)
+DESIGNS = dict(swish=swish, swell=swell, bloom=bloom, hit=hit)
 
 
 def reverb_ir(dur=2.2, decay=0.6):
@@ -190,7 +247,9 @@ def main(meta_path, vo_dir, out_path):
     dur = meta["duration"] + 0.2
     n = int(dur * SR)
     speech = meta["speech"]
-    final_from = next(s["start"] for s in speech if s["id"] == "tagline") - 0.6
+    global START
+    START = meta.get("music", 0.0)
+    final_from = speech[-1]["start"] - 0.6  # the last line rests on the home chord
 
     # voice-over: high-passed, centred, a touch of room
     vo = np.zeros(n)
@@ -229,7 +288,7 @@ def main(meta_path, vo_dir, out_path):
     # music bed, ducked under the voice
     duck_env = smooth(np.maximum(in_speech, pre), 0.25, 0.7)
     duck = 10 ** (-9 * duck_env / 20)
-    music = bed(dur, final_from) * duck[:, None]
+    music = (bed(dur, final_from) + 0.55 * pulse(dur, final_from)) * duck[:, None] + 0.5 * drone(dur)
 
     room = np.stack([signal.fftconvolve(vo, reverb_ir(0.8, 0.18)[:, k])[:n] for k in range(2)], axis=1)
     mix = mono(vo) * np.sqrt(2) * 0.72 + 0.035 * room + 0.075 * music + 0.55 * sfx
