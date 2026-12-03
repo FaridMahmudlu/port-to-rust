@@ -1,0 +1,16 @@
+[package]
+name = "tinyaes-ffi"
+version = "0.1.0"
+description = "Drop-in C ABI over the tiny-AES-c port, one symbol set per key size"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+tinyaes = { path = "../rust" }
+
+[lints]
+workspace = true

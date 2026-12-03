@@ -1,0 +1,81 @@
+{
+ "project": "kazuho/picojson",
+ "url": "https://github.com/kazuho/picojson",
+ "commit": "111c9be",
+ "language": "cpp",
+ "strategy": "rewrite: header-only C++ templates have no ABI to replace, so the value tree, parser contexts and serializer are ported to Rust; test.cc is translated assertion by assertion",
+ "ported_source_lines": 1200,
+ "original_tests": {
+  "passed": 254,
+  "total": 254,
+  "unmodified": false,
+  "how": "test.cc translated to rust/tests/upstream_test_cc.rs, same assertions in the same order; the count (113 double build + 141 PICOJSON_USE_INT64 build) is checked against the C++ run"
+ },
+ "fuzz": null,
+ "differential": {
+  "cases": 2000000,
+  "diffs": 0,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "generator": "harness/gen_cases.py (random JSON with awkward numbers, escapes, deep nesting, byte damage)",
+  "how": "each input parsed by upstream picojson.h and by Rust, in the double and INT64 builds, with the default and null contexts and 9 depth limits; status, stop offset, error text, serialize() and serialize(true) compared"
+ },
+ "mutation": [
+  {
+   "bug": "objects use up depth like arrays (the 'obvious fix' of an upstream quirk)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~10k diffs per 100k cases)"
+  },
+  {
+   "bug": "numbers serialized with Rust's shortest format instead of %.17g",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~27k diffs per 100k cases)"
+  },
+  {
+   "bug": "DEL (0x7f) not escaped in strings",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~7.7k diffs per 100k cases)"
+  },
+  {
+   "bug": "error context drops bytes >= 0x80",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~57k diffs per 100k cases)"
+  }
+ ],
+ "bench": [
+  {
+   "name": "parse 158 KB",
+   "original_ns": 1059870,
+   "rust_ns": 910625
+  },
+  {
+   "name": "serialize",
+   "original_ns": 861148,
+   "rust_ns": 612426
+  },
+  {
+   "name": "serialize (prettify)",
+   "original_ns": 1026706,
+   "rust_ns": 652906
+  }
+ ],
+ "bench_note": "g++ -O2 vs Rust release, best of 5 x 50, same document.",
+ "findings": [
+  "Depth limit: the default context never decrements for objects (only arrays use up depth); the null context decrements per object and gives a level back per member. Both kept.",
+  "A number that overflows to infinity makes value(double) throw std::overflow_error out of parse(); modeled as ParseError::Overflow.",
+  "Number grammar is 'any run of [0-9+-eE.] that strtod consumes fully': 01, 1. and -.5 are accepted; in INT64 mode -0 becomes the integer 0.",
+  "Integral doubles below 2^53 print with %.f, everything else with %.17g (not shortest round-trip).",
+  "Trailing input is not an error; parse reports where it stopped. A failed parse leaves the partial tree in the output value.",
+  "Strings are bytes: raw bytes >= 0x80 pass through unvalidated; object keys sort bytewise."
+ ]
+}

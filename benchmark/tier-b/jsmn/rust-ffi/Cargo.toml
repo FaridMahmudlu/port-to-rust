@@ -1,0 +1,16 @@
+[package]
+name = "jsmn-ffi"
+version = "0.1.0"
+description = "Drop-in C ABI over the jsmn port: jsmn_init/jsmn_parse for each build configuration"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+jsmn = { path = "../rust" }
+
+[lints]
+workspace = true

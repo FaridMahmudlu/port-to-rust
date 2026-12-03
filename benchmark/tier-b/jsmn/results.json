@@ -1,0 +1,77 @@
+{
+ "project": "zserge/jsmn",
+ "url": "https://github.com/zserge/jsmn",
+ "commit": "25647e6",
+ "language": "c",
+ "strategy": "drop-in C ABI: jsmn_init/jsmn_parse exported once per build configuration (default, STRICT, PARENT_LINKS, both); C callers switch with -D renames and -DJSMN_HEADER, no source changes",
+ "ported_source_lines": 471,
+ "original_tests": {
+  "passed": 64,
+  "total": 64,
+  "unmodified": true,
+  "how": "upstream test/tests.c (16 tests), byte-identical (hash-printed), compiled in the 4 configurations of the upstream Makefile and linked against the Rust staticlib only"
+ },
+ "fuzz": null,
+ "differential": {
+  "cases": 2000000,
+  "diffs": 0,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "generator": "harness/gen_cases.py (random JSON + byte damage)",
+  "parse_calls": 29833793,
+  "how": "C and Rust in one process, 4 configurations per case; counting mode, small token buffers (NOMEM), lengths past a NUL, and incremental parsing in random chunks; return value, parser state and all token bytes compared"
+ },
+ "mutation": [
+  {
+   "bug": "input read as a plain slice (no stop at the first NUL)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~35k diffs per 100k cases)"
+  },
+  {
+   "bug": "strict mode: 'object can't be a key' checked before allocating the token",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~660 diffs per 100k cases)"
+  },
+  {
+   "bug": "\\u escape requires exactly four hex digits (short escape at end is INVAL, not PART)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~33k diffs per 100k cases)"
+  }
+ ],
+ "bench": [
+  {
+   "name": "parse 158 KB, default",
+   "original_ns": 1730400,
+   "rust_ns": 1796600
+  },
+  {
+   "name": "parse 158 KB, strict+links",
+   "original_ns": 212200,
+   "rust_ns": 229400
+  },
+  {
+   "name": "count tokens 158 KB",
+   "original_ns": 248700,
+   "rust_ns": 204800
+  }
+ ],
+ "bench_note": "Same process, C -O2 vs Rust release, best of 5 x 50 parses. The default configuration is quadratic in jsmn itself (closing brackets scan back through all tokens); the port keeps that.",
+ "findings": [
+  "jsmn stops at the first NUL even when len is larger; a slice-based port silently reads on.",
+  "In strict mode the token for '{'/'[' is allocated before the 'object can't be a key' check fails, so toknext has moved on the error path.",
+  "A \\u escape cut off by the end of input is PART (more data may come), a bad hex digit is INVAL.",
+  "char is signed on x86: bytes >= 0x80 in a primitive are INVAL, the same as control bytes.",
+  "The C struct is the parser state: the port works on it in place, so incremental parsing and the tokens==NULL counting mode keep working across the ABI.",
+  "Performance: the C loop is byte-at-a-time; matching its speed needed slice scans (memchr for the NUL, position() for string and primitive ends) with identical results."
+ ]
+}

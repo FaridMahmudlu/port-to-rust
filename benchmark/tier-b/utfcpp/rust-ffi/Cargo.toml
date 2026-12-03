@@ -1,0 +1,16 @@
+[package]
+name = "utf8cpp-ffi"
+version = "0.1.0"
+description = "C ABI over the utfcpp port, called by the generated C++ shim headers"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+utf8cpp = { path = "../rust" }
+
+[lints]
+workspace = true

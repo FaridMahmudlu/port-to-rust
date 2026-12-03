@@ -1,0 +1,10 @@
+[package]
+name = "tinyaes"
+version = "0.1.0"
+description = "Rust port of kokke/tiny-AES-c (AES-128/192/256; ECB, CBC, CTR)"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

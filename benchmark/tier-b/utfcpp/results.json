@@ -1,0 +1,60 @@
+{
+ "project": "nemtrif/utfcpp",
+ "url": "https://github.com/nemtrif/utfcpp",
+ "commit": "161c216",
+ "language": "cpp",
+ "strategy": "strangler shim for header-only C++: harness/make_shim.py copies the upstream headers and replaces the bodies of the 19 checked-API functions with calls into the Rust C ABI, so upstream's tests compile unmodified against Rust",
+ "ported_source_lines": 876,
+ "original_tests": {
+  "passed": 76,
+  "total": 76,
+  "unmodified": true,
+  "how": "tests/*.cpp (negative, apitests, C++11/17/20) compiled against the shim and linked with the Rust static library; sha256 of the test files is printed; the 22 test cases of the unchecked API (not ported) run against C++ and are reported separately"
+ },
+ "fuzz": null,
+ "differential": {
+  "cases": 2000000,
+  "diffs": 0,
+  "seeds": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "generator": "harness/gen_cases.py (valid UTF-8 mixed with overlongs, surrogates, out-of-range, truncated and stray bytes)",
+  "how": "one driver calls every checked-API function on each input and prints results, exception type and payload, partial output and where iterators ended; compiled against upstream headers and against the shim, outputs compared byte for byte"
+ },
+ "mutation": [
+  {
+   "bug": "next(): overlong 2-byte lead rejected before reading the trail (one decoder for both paths)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~3.6k diffs per 100k cases)"
+  },
+  {
+   "bug": "prior(): iterator restored when it fails (C++ leaves it moved)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~84k diffs per 100k cases)"
+  },
+  {
+   "bug": "replace_invalid: a truncated sequence at the end skips one byte instead of ending",
+   "original_suite": "caught (3 failing test cases)",
+   "differential": "caught (~9.1k diffs per 100k cases)"
+  },
+  {
+   "bug": "invalid_code_point carries the decoded code point (C++ reports 0)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~20.6k diffs per 100k cases)"
+  }
+ ],
+ "bench": [
+  {"name": "is_valid 1 MB", "original_ns": 1878576, "rust_ns": 2148913},
+  {"name": "replace_invalid 1 MB", "original_ns": 5178948, "rust_ns": 4371548},
+  {"name": "utf8to16 1 MB", "original_ns": 3694916, "rust_ns": 3250216},
+  {"name": "utf16to8 1 MB", "original_ns": 3008172, "rust_ns": 2711312},
+  {"name": "distance 1 MB", "original_ns": 2586328, "rust_ns": 3011368}
+ ],
+ "bench_note": "g++ -O2 vs Rust release, same 1 MB mixed-script text, best of several runs. is_valid and distance are slower (0.87x, 0.86x): the C++ loops are already tight and std's from_utf8 validates more than the ASCII-heavy input needs.",
+ "findings": [
+  "Two UTF-8 decoders disagree on purpose: the validator rejects overlong 2-byte leads before reading the trail, the decoder reads the trail first, so \"\\xC0\" is an overlong sequence to one and not_enough_room to the other.",
+  "prior() leaves the iterator wherever the lead-byte search stopped when it throws; callers can observe it.",
+  "invalid_code_point is thrown with payload 0 in the validating path, not the decoded value.",
+  "Conversions write their output as they go: on an exception the partial output is already in the destination.",
+  "find_invalid equals std::str::from_utf8's valid_up_to on every input tried (reference implementation kept and cross-checked).",
+  "A header-only template library has no ABI; a shim that keeps upstream's headers and routes function bodies to Rust lets the original tests run unmodified."
+ ]
+}

@@ -1,0 +1,85 @@
+{
+ "project": "kokke/tiny-AES-c",
+ "url": "https://github.com/kokke/tiny-AES-c",
+ "commit": "2385675",
+ "language": "c",
+ "strategy": "drop-in C ABI: all 8 AES_* functions exported once per key size (__128/__192/__256); C callers switch with -D renames and link the staticlib instead of compiling aes.c",
+ "ported_source_lines": 572,
+ "original_tests": {
+  "passed": 19,
+  "total": 19,
+  "unmodified": true,
+  "how": "upstream test.c, byte-identical (hash-printed), built for AES-128/192/256 against the Rust staticlib only: 18 SUCCESS/FAILURE verdicts plus the verbose ECB output compared with the C build for AES-128"
+ },
+ "fuzz": null,
+ "differential": {
+  "cases": 6000000,
+  "diffs": 0,
+  "seeds": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "generator": "harness/diff_driver.c (random API call sequences)",
+  "api_calls": 26999427,
+  "how": "C and Rust in one process, 3 key sizes; random sequences of init/set_iv/ECB/CBC/CTR calls with zero and non-block lengths and IVs at the counter wrap; the whole context and buffer compared after every call"
+ },
+ "mutation": [
+  {
+   "bug": "CTR counter carried only within the low 64 bits",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~22k diffs per 100k cases)"
+  },
+  {
+   "bug": "CBC length rounded down to whole blocks (C rounds up)",
+   "original_suite": "passed (missed the bug)",
+   "differential": "caught (~69k diffs per 100k cases)"
+  },
+  {
+   "bug": "CTR counter incremented little-endian",
+   "original_suite": "caught (6 of 19 fail)",
+   "differential": "caught (~194k diffs per 100k cases)"
+  }
+ ],
+ "bench": [
+  {
+   "name": "AES-128 CBC encrypt, 1 MiB",
+   "original_ns": 15218809.9,
+   "rust_ns": 13025788.8
+  },
+  {
+   "name": "AES-128 CBC decrypt, 1 MiB",
+   "original_ns": 24160737.3,
+   "rust_ns": 19673095.7
+  },
+  {
+   "name": "AES-128 CTR, 1 MiB",
+   "original_ns": 15650388.1,
+   "rust_ns": 12409183.4
+  },
+  {
+   "name": "AES-256 CTR, 1 MiB",
+   "original_ns": 18927364.6,
+   "rust_ns": 17742402.7
+  },
+  {
+   "name": "AES-256 key setup",
+   "original_ns": 55.6,
+   "rust_ns": 64.8
+  }
+ ],
+ "bench_note": "Same process, C -O2 vs Rust release, best of 5. Neither side is constant-time; this is a port, not a recommendation.",
+ "findings": [
+  "Upstream test bug: test_encrypt_ecb_verbose passes a 16-byte key array to AES-192/256 (reads 24/32 bytes; ASan: stack-buffer-overflow), so its output is undefined there.",
+  "CBC/ECB buffer functions round a non-multiple length up and touch the bytes past it; the safe Rust API rejects such lengths, the C ABI keeps C's footprint.",
+  "CTR: 128-bit big-endian counter that wraps to zero; every call starts a fresh keystream block, so leftover keystream from a partial block is dropped.",
+  "Performance: a 4-byte word written to memory and read back each iteration made key setup 4-8x slower than C; keeping it in a local fixed the loop-carried dependency."
+ ]
+}
